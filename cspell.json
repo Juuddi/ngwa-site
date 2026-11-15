@@ -1,0 +1,26 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": ["node_modules", ".next", "package-lock.json", "AGENTS.md"],
+  "words": [
+    "cacheable",
+    "clsx",
+    "cmdk",
+    "dvh",
+    "favicon",
+    "Geist",
+    "httpie",
+    "KHTML",
+    "lucide",
+    "oklch",
+    "opengraph",
+    "prerender",
+    "prerendered",
+    "satori",
+    "shadcn",
+    "subsetted",
+    "tailwindcss",
+    "webmanifest",
+    "wght"
+  ]
+}
