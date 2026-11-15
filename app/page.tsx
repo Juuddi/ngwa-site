@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
-import { PhotoSlot } from '@/components/photo-slot';
+import { Photo } from '@/components/photo';
 import { WalkingPath } from '@/components/walking-path';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -34,16 +34,14 @@ const rows = [
     title: 'Safety, well-being & community',
     body: 'The mission of No Girl Walks Alone is to promote women’s safety, well-being, & community building through consistent, accessible walks that foster connection and belonging.',
     cta: { label: 'Read our story', href: '/about' },
-    photo: 'Group walk at golden hour',
-    shape: 'arch',
+    photo: { src: '/photos/home-mission.jpg', alt: 'A crowd of women walking the trail at sunset' },
   },
   {
     eyebrow: 'Connect offline',
     title: 'Tuck your phone away',
     body: 'Our walks are a chance to tuck your phone away, get outside, and connect without the noise of the digital world. Show up exactly as you are.',
     cta: { label: 'Find a walk', href: '/walk-with-us' },
-    photo: 'Walkers mid-conversation',
-    shape: 'soft',
+    photo: { src: '/photos/home-offline.jpg', alt: 'Two friends laughing as they walk across a bridge' },
   },
   {
     eyebrow: 'Who walks with us',
@@ -54,8 +52,7 @@ const rows = [
       'First time walkers & weekly regulars',
     ],
     cta: { label: 'Join this Wednesday', href: '/walk-with-us' },
-    photo: 'Wednesday crowd at the start line',
-    shape: 'arch',
+    photo: { src: '/photos/home-who.jpg', alt: 'Four walkers with matching pink bags' },
   },
 ] as const;
 
@@ -70,8 +67,25 @@ const journeys = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero. The WordPress site plays a drone video here; drop a <video> behind the scrim when it's sourced. */}
+      {/* Hero. Drone footage over Lady Bird Lake, as on the WordPress site; the poster stands in for reduced motion. */}
       <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-charcoal text-cream">
+        <Image src="/video/austin-drone-poster.jpg" alt="" fill priority sizes="100vw" className="-z-40 object-cover" />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/video/austin-drone-poster.jpg"
+          aria-hidden
+          className="absolute inset-0 -z-30 size-full object-cover motion-reduce:hidden"
+        >
+          <source src="/video/austin-drone.mp4" type="video/mp4" />
+        </video>
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-20 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/45"
+        />
         <WalkingPath className="absolute inset-0 -z-10 size-full" />
         <div
           aria-hidden
@@ -99,8 +113,10 @@ export default function HomePage() {
                 Volunteer with us <ArrowRightIcon />
               </Button>
             </div>
-            <Link
-              href="/upcoming-walks"
+            <a
+              href={nextWalk.rsvp}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-2xl border border-cream/20 bg-cream/5 p-4 pr-5 backdrop-blur-sm transition-colors hover:border-pink"
             >
               <span className="relative flex size-3">
@@ -114,7 +130,7 @@ export default function HomePage() {
                 </span>
               </span>
               <ArrowUpRightIcon className="size-5 text-cream/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -168,7 +184,7 @@ export default function HomePage() {
               i % 2 === 1 && 'md:[&>*:first-child]:order-last'
             )}
           >
-            <PhotoSlot label={row.photo} shape={row.shape} className="aspect-[4/5] w-full" />
+            <Photo src={row.photo.src} alt={row.photo.alt} className="aspect-[4/5] w-full" />
             <div className="flex flex-col gap-6">
               <p className="eyebrow flex items-center gap-3 text-berry dark:text-pink">
                 <span className="text-muted-foreground">0{i + 1}</span>

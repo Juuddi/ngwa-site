@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { donateEntry, extraEntries, navEntries } from '@/lib/nav';
+import { donateEntry, navEntries } from '@/lib/nav';
 import { siteEmail, siteLinks, siteName } from '@/lib/site';
 
 const linkClass = 'transition-colors hover:text-pink';
@@ -52,7 +52,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-4">
             <p className="eyebrow text-cream/50">Site</p>
             <ul className="flex flex-col gap-2">
-              {[...navEntries, donateEntry, ...extraEntries].map(entry => (
+              {[...navEntries, donateEntry].map(entry => (
                 <li key={entry.path}>
                   <Link href={entry.path} className={linkClass}>
                     {entry.label}

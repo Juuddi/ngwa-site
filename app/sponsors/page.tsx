@@ -62,7 +62,11 @@ const sponsorFaq: readonly FaqItem[] = [
 export default function SponsorsPage() {
   return (
     <>
-      <PageHero eyebrow="Sponsor a walk" title="We love working with mission-aligned brands.">
+      <PageHero
+        eyebrow="Sponsor a walk"
+        title="We love working with mission-aligned brands."
+        image={{ src: '/photos/hero-sponsors.jpg', position: 'center 40%' }}
+      >
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
           Partner with a community built around wellness, connection, and empowering women.
         </p>

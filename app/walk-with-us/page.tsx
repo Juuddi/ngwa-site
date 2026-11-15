@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon, MapPinIcon } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Faq } from '@/components/faq';
 import { PageHero } from '@/components/page-hero';
@@ -67,7 +68,11 @@ export default function WalkWithUsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: eventJsonLd }} />
 
-      <PageHero eyebrow="Rain or shine" title={page.title}>
+      <PageHero
+        eyebrow="Rain or shine"
+        title={page.title}
+        image={{ src: '/photos/hero-walk.jpg', position: 'center 65%' }}
+      >
         <p className="max-w-3xl font-heading text-3xl leading-tight md:text-4xl">
           We walk every <em>Wednesday</em> at 6:30 pm.
         </p>
@@ -76,9 +81,6 @@ export default function WalkWithUsPage() {
         </p>
         <div className="flex flex-wrap gap-3">
           <RsvpButton />
-          <Button size="xl" variant="onDark" render={<Link href="/upcoming-walks" />} nativeButton={false}>
-            See upcoming walks
-          </Button>
         </div>
       </PageHero>
 
@@ -152,13 +154,22 @@ export default function WalkWithUsPage() {
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-10 rounded-3xl border border-border bg-card p-7 transition-colors hover:border-pink"
+              className="group flex flex-col gap-6 overflow-hidden rounded-3xl border border-border bg-card pb-7 transition-colors hover:border-pink"
             >
-              <span className="flex items-start justify-between font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
+              <span className="relative aspect-[3/2] overflow-hidden bg-clay">
+                <Image
+                  src={p.photo}
+                  alt={p.name}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </span>
+              <span className="flex items-start justify-between px-7 font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
                 P{i + 1}
                 <ArrowUpRightIcon className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
               </span>
-              <span className="flex flex-col gap-3">
+              <span className="flex flex-col gap-3 px-7">
                 <span className="font-heading text-3xl">{p.name}</span>
                 <span className="text-muted-foreground">{p.detail}</span>
                 <span className="font-semibold underline decoration-pink decoration-2 underline-offset-4">

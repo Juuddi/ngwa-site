@@ -49,7 +49,7 @@ export function DonationPicker() {
           {current.presets.map(amount => (
             <li
               key={amount}
-              className="rounded-2xl border-2 border-charcoal/15 py-4 text-center font-heading text-3xl md:text-4xl"
+              className="rounded-2xl bg-pink py-4 text-charcoal text-center font-heading text-3xl md:text-4xl"
             >
               ${amount}
             </li>

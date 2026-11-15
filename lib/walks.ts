@@ -36,18 +36,21 @@ export const parking = [
     name: 'Seaholm Garage',
     detail: '2 hours free with validation · 2-minute walk to the meeting spot.',
     address: '211 Walter Seaholm Dr',
+    photo: '/photos/parking-seaholm.jpg',
     href: 'https://maps.app.goo.gl/q2mq1oRr6PAzoXT96',
   },
   {
     name: 'Whole Foods Garage',
     detail: 'Free customer parking · 10-minute walk to the meeting spot.',
     address: '525 N Lamar Blvd',
+    photo: '/photos/parking-whole-foods.jpg',
     href: 'https://maps.app.goo.gl/kYCuZHweFv746LWt8',
   },
   {
     name: 'Metered street parking',
     detail: 'Rates vary along nearby streets. Check signage for time limits.',
     address: 'Electric Drive',
+    photo: '/photos/parking-street.jpg',
     href: 'https://maps.app.goo.gl/tHMpoqnnqv7bLL6K8',
   },
 ] as const;

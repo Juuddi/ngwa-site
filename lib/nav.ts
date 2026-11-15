@@ -43,14 +43,6 @@ export const navEntries: readonly NavEntry[] = [
     priority: 0.9,
   },
   {
-    path: '/events',
-    label: 'Events',
-    title: 'Education walks',
-    description: 'Guest speaker walks on women’s health, safety, and mental wellbeing, on our usual Wednesday route.',
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  },
-  {
     path: '/volunteer',
     label: 'Volunteer',
     title: 'Volunteer',
@@ -78,8 +70,17 @@ export const donateEntry: NavEntry = {
   priority: 0.8,
 };
 
-// Real pages that stay out of the header (linked from the footer and elsewhere).
-export const extraEntries: readonly NavEntry[] = [
+// Unlisted pages: live at their URLs (and in the sitemap) but deliberately not linked from the header, footer,
+// or other pages, matching the WordPress site. /upcoming-walks is the Instagram link-in-bio page.
+export const unlistedEntries: readonly NavEntry[] = [
+  {
+    path: '/events',
+    label: 'Events',
+    title: 'Education walks',
+    description: 'Guest speaker walks on women’s health, safety, and mental wellbeing, on our usual Wednesday route.',
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  },
   {
     path: '/upcoming-walks',
     label: 'Upcoming walks',
@@ -98,7 +99,10 @@ export const extraEntries: readonly NavEntry[] = [
   },
 ];
 
-export const allEntries: readonly NavEntry[] = [homeEntry, ...navEntries, donateEntry, ...extraEntries];
+// Every page linked from the site's navigation.
+export const listedEntries: readonly NavEntry[] = [homeEntry, ...navEntries, donateEntry];
+
+export const allEntries: readonly NavEntry[] = [...listedEntries, ...unlistedEntries];
 
 export function navEntry(path: string): NavEntry {
   const entry = allEntries.find(e => e.path === path);

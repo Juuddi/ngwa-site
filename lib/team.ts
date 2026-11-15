@@ -3,13 +3,14 @@
 
 const ig = (handle: string) => `https://www.instagram.com/${handle}/`;
 
-export type Person = { name: string; role?: string; hometown?: string; href?: string };
+export type Person = { name: string; role?: string; hometown?: string; href?: string; photo?: string };
 
 export const founder = {
   name: 'Maddie Scales',
   role: 'Founder & Executive Director',
   hometown: 'Franklin, TN',
   href: ig('maddie.scales'),
+  photo: '/photos/team-maddie-scales.jpg',
   quote: 'a feeling in my gut that I wasn’t the only one needing community.',
   bio: [
     'In July 2022, I packed up my life in Oxford, Mississippi, and moved to Austin, ready for a fresh start. While I was excited for a new chapter, I quickly realized how much I missed the sense of belonging I’d left behind.',
@@ -26,24 +27,26 @@ export const board: readonly Person[] = [
     role: 'Board Member · Fundraising Committee',
     hometown: 'Seattle, WA',
     href: ig('meganpartymooney'),
+    photo: '/photos/team-megan-mooney.jpg',
   },
   {
     name: 'Katie McKie',
     role: 'Board Member · Fundraising Committee',
     hometown: 'Austin, TX',
     href: ig('katie_mckie34'),
+    photo: '/photos/team-katie-mckie.jpg',
   },
 ];
 
 export const walkLeaders: readonly Person[] = [
-  { name: 'Maria Bascou', href: ig('merii_bascou') },
-  { name: 'Chloe Britton', href: ig('chloebrittt') },
+  { name: 'Maria Bascou', href: ig('merii_bascou'), photo: '/photos/team-maria-bascou.jpg' },
+  { name: 'Chloe Britton', href: ig('chloebrittt'), photo: '/photos/team-chloe-britton.jpg' },
   { name: 'Keanna Scott', href: ig('keanna.marie') },
-  { name: 'Yumi Doung', href: ig('du._.my') },
-  { name: 'Chelliece Connor', href: ig('chelliece.art') },
-  { name: 'Jess Licha', href: ig('jjlicha') },
-  { name: 'Martee Hathorn' },
-  { name: 'Kierra Brie', href: ig('kierrabrie') },
+  { name: 'Yumi Doung', href: ig('du._.my'), photo: '/photos/team-yumi-doung.jpg' },
+  { name: 'Chelliece Connor', href: ig('chelliece.art'), photo: '/photos/team-chelliece-connor.jpg' },
+  { name: 'Jess Licha', href: ig('jjlicha'), photo: '/photos/team-jess-licha.jpg' },
+  { name: 'Martee Hathorn', photo: '/photos/team-martee-hathorn.jpg' },
+  { name: 'Kierra Brie', href: ig('kierrabrie'), photo: '/photos/team-kierra-brie.jpg' },
   { name: 'Apoorva Pillutla', href: ig('apillutla') },
   { name: 'Chelsea Pendleton' },
   { name: 'Mukta Valluru' },
@@ -52,10 +55,10 @@ export const walkLeaders: readonly Person[] = [
 ];
 
 export const marketingCommittee: readonly Person[] = [
-  { name: 'Riana Bodine', href: ig('thisisriana') },
-  { name: 'Tori Serna', href: ig('toriserna_') },
-  { name: 'Miranda Garza', href: ig('mirandagarzal') },
-  { name: 'Samhita Miriyala', href: ig('samhitamiriyala') },
-  { name: 'Caitlin Hunt', href: ig('caitlin.hunt06') },
-  { name: 'Mackenzie Munnerlyn', href: ig('mackenzie.skyyy') },
+  { name: 'Riana Bodine', href: ig('thisisriana'), photo: '/photos/team-riana-bodine.jpg' },
+  { name: 'Tori Serna', href: ig('toriserna_'), photo: '/photos/team-tori-serna.jpg' },
+  { name: 'Miranda Garza', href: ig('mirandagarzal'), photo: '/photos/team-miranda-garza.jpg' },
+  { name: 'Samhita Miriyala', href: ig('samhitamiriyala'), photo: '/photos/team-samhita-miriyala.jpg' },
+  { name: 'Caitlin Hunt', href: ig('caitlin.hunt06'), photo: '/photos/team-caitlin-hunt.jpg' },
+  { name: 'Mackenzie Munnerlyn', href: ig('mackenzie.skyyy'), photo: '/photos/team-mackenzie-munnerlyn.jpg' },
 ];

@@ -13,7 +13,7 @@ Tailwind CSS v4, shadcn/ui on Base UI.
 - **Brand:** tokens in `app/globals.css` (hot pink `#fe64c2`, berry, cream, charcoal, clay); Hawkins (licensed,
   `app/fonts/` + a TTF copy in `lib/fonts/` for OG images), DM Mono for eyebrows, Helvetica for body. Wrap a word in
   `<em>` inside a heading or paragraph for the pink signature emphasis.
-- **Photos:** not migrated yet. `components/photo-slot.tsx` marks every slot; swap each for `next/image`.
+- **Photos:** `public/photos/` (resized from the WordPress uploads, metadata stripped) and the hero drone clip in `public/video/`. `components/photo.tsx` frames them.
 - **Redirects** from the old WordPress URLs are in `next.config.ts`.
 
 ## Getting started

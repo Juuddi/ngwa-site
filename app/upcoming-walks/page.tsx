@@ -15,7 +15,11 @@ export const metadata: Metadata = navMetadata(page);
 export default function UpcomingWalksPage() {
   return (
     <>
-      <PageHero eyebrow="Upcoming walks 👟 🩷" title={page.title}>
+      <PageHero
+        eyebrow="Upcoming walks 👟 🩷"
+        title={page.title}
+        image={{ src: '/photos/hero-upcoming.jpg', position: 'center 60%' }}
+      >
         <p className="max-w-xl text-lg text-cream/75">
           We ask that everyone please RSVP so we can plan accordingly and create the best experience possible!
         </p>
@@ -23,7 +27,7 @@ export default function UpcomingWalksPage() {
 
       <section className="on-pink bg-pink text-charcoal">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-5 py-16 md:py-24">
-          <div className="flex flex-col gap-3 rounded-3xl border-2 border-charcoal p-6">
+          <div className="flex flex-col gap-3 rounded-3xl bg-charcoal p-6 text-cream">
             <p className="eyebrow">Announcement 📣</p>
             <p className="font-heading text-2xl leading-snug">{announcement}</p>
           </div>

@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon, CheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/page-hero';
-import { PhotoSlot } from '@/components/photo-slot';
+import { Photo } from '@/components/photo';
 import { Section, SectionIntro } from '@/components/section';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
@@ -55,7 +55,11 @@ function ApplyButton({ variant }: { variant?: 'onPink' }) {
 export default function VolunteerPage() {
   return (
     <>
-      <PageHero eyebrow="Volunteer" title="Want to be part of something bigger?">
+      <PageHero
+        eyebrow="Volunteer"
+        title="Want to be part of something bigger?"
+        image={{ src: '/photos/hero-volunteer.jpg' }}
+      >
         <div>
           <ApplyButton />
         </div>
@@ -152,10 +156,10 @@ export default function VolunteerPage() {
             </ul>
             <ApplyButton variant="onPink" />
           </div>
-          <PhotoSlot
-            label="Volunteers at a Wednesday walk"
-            shape="arch"
-            className="aspect-[4/5] w-full max-w-md justify-self-center bg-cream"
+          <Photo
+            src="/photos/volunteer-welcome.jpg"
+            alt="A volunteer hugging a walker at the welcome table"
+            className="aspect-[4/5] w-full max-w-md justify-self-center"
           />
         </div>
       </section>

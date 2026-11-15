@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { allEntries } from '@/lib/nav';
+import { allEntries, listedEntries } from '@/lib/nav';
 import { sweatpalsUrl, upcomingWalks, weeklyWalk } from '@/lib/walks';
 import { siteDescription, siteEmail, siteLinks, siteName, siteUrl } from '@/lib/site';
 
@@ -47,8 +47,8 @@ const extras: Record<string, () => string[]> = {
 };
 
 function index(): string[] {
-  const width = Math.max(...allEntries.map(e => e.path.length));
-  return ['pages', '', ...allEntries.map(e => `  ${pad(e.path, width)}  ${e.description}`), ''];
+  const width = Math.max(...listedEntries.map(e => e.path.length));
+  return ['pages', '', ...listedEntries.map(e => `  ${pad(e.path, width)}  ${e.description}`), ''];
 }
 
 export function GET(request: NextRequest) {

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { DonationPicker } from '@/components/donation-picker';
 import { Faq } from '@/components/faq';
 import { PageHero } from '@/components/page-hero';
-import { PhotoSlot } from '@/components/photo-slot';
+import { Photo } from '@/components/photo';
 import { Section, SectionIntro } from '@/components/section';
 import { navEntry, navMetadata } from '@/lib/nav';
 import type { FaqItem } from '@/lib/walks';
@@ -59,7 +59,7 @@ const link = 'underline decoration-2 underline-offset-4';
 export default function DonatePage() {
   return (
     <>
-      <PageHero eyebrow="Help us keep walking" title={page.title} />
+      <PageHero eyebrow="Help us keep walking" title={page.title} image={{ src: '/photos/hero-donate.jpg' }} />
 
       <section className="on-pink bg-pink text-charcoal">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
@@ -101,7 +101,11 @@ export default function DonatePage() {
             support helps us continue showing up, week after week, in the same spirit that started it all.
           </p>
         </SectionIntro>
-        <PhotoSlot label="Three walkers mid-stride" shape="arch" className="aspect-[4/5] w-full" />
+        <Photo
+          src="/photos/donate-walkers.jpg"
+          alt="Three walkers laughing on the trail"
+          className="aspect-[4/5] w-full"
+        />
       </Section>
 
       <Section className="bg-charcoal text-cream">
@@ -113,7 +117,7 @@ export default function DonatePage() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {impact.map((item, i) => (
-            <div key={item.title} className="flex flex-col gap-4 rounded-3xl border border-cream/15 p-8">
+            <div key={item.title} className="flex flex-col gap-4 rounded-3xl bg-cream/10 p-8">
               <span className="font-heading text-6xl text-pink">0{i + 1}</span>
               <h3 className="text-3xl">{item.title}</h3>
               <p className="leading-relaxed text-cream/75">{item.body}</p>

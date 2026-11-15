@@ -15,7 +15,11 @@ export const metadata: Metadata = navMetadata(page);
 export default function EventsPage() {
   return (
     <>
-      <PageHero eyebrow="Upcoming events · 2026 guest speaker walks" title={page.title}>
+      <PageHero
+        eyebrow="Upcoming events · 2026 guest speaker walks"
+        title={page.title}
+        image={{ src: '/photos/hero-events.jpg', position: 'center 70%' }}
+      >
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
           No Girl Walks Alone hosts monthly Education Walks that combine movement, community, and expert-led
           conversations on topics that impact women&apos;s safety, health, and wellbeing.

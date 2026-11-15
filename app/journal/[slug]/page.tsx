@@ -2,6 +2,7 @@ import { ArrowLeftIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { PageHero } from '@/components/page-hero';
 import { Button } from '@/components/ui/button';
 import { getPost, posts } from '@/lib/journal';
@@ -31,7 +32,17 @@ export async function generateMetadata({ params }: PageProps<'/journal/[slug]'>)
   };
 }
 
-export default async function PostPage({ params }: PageProps<'/journal/[slug]'>) {
+// Reading params inside <Suspense> keeps client navigation instant under Cache Components; every slug is in
+// generateStaticParams, so the whole post is still prerendered at build time.
+export default function PostPage({ params }: PageProps<'/journal/[slug]'>) {
+  return (
+    <Suspense>
+      <Post params={params} />
+    </Suspense>
+  );
+}
+
+async function Post({ params }: { params: PageProps<'/journal/[slug]'>['params'] }) {
   const post = getPost((await params).slug);
   if (!post) notFound();
 

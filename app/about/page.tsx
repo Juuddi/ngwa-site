@@ -1,11 +1,13 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { PageHero } from '@/components/page-hero';
-import { PhotoSlot } from '@/components/photo-slot';
+import { Photo } from '@/components/photo';
 import { Section, SectionIntro } from '@/components/section';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
+import { cn } from '@/lib/utils';
 import { board, founder, marketingCommittee, type Person, walkLeaders } from '@/lib/team';
 
 const page = navEntry('/about');
@@ -27,15 +29,33 @@ const initials = (name: string) =>
     .join('')
     .slice(0, 2);
 
+// Team photo in a pink ring, or initials when we don't have a photo yet.
+function Face({ person, className }: { person: Person; className: string }) {
+  return person.photo ? (
+    <Image
+      src={person.photo}
+      alt=""
+      width={160}
+      height={160}
+      className={cn('shrink-0 rounded-full object-cover ring-2 ring-pink', className)}
+    />
+  ) : (
+    <span
+      aria-hidden
+      className={cn(
+        'flex shrink-0 items-center justify-center rounded-full bg-pink font-heading text-charcoal',
+        className
+      )}
+    >
+      {initials(person.name)}
+    </span>
+  );
+}
+
 function PersonChip({ person }: { person: Person }) {
   const inner = (
     <>
-      <span
-        aria-hidden
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-pink font-heading text-lg text-charcoal"
-      >
-        {initials(person.name)}
-      </span>
+      <Face person={person} className="size-20 text-2xl" />
       <span className="flex flex-1 flex-col">
         <span className="font-medium">{person.name}</span>
         {person.href ? <span className="text-sm text-muted-foreground">Connect with me</span> : null}
@@ -63,7 +83,7 @@ function PersonChip({ person }: { person: Person }) {
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="Our story · Since 2022" title={page.title}>
+      <PageHero eyebrow="Our story · Since 2022" title={page.title} image={{ src: '/photos/hero-about.jpg' }}>
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">{page.description}</p>
       </PageHero>
 
@@ -77,7 +97,12 @@ export default function AboutPage() {
               </>
             }
           />
-          <PhotoSlot label="First walks, 2022" shape="arch" className="hidden aspect-[4/5] w-full max-w-sm lg:flex" />
+          <Photo
+            src="/photos/about-first-walks.jpg"
+            alt="A group of women walking downtown together"
+            sizes="24rem"
+            className="hidden aspect-[4/5] w-full max-w-sm lg:block"
+          />
         </div>
         <div className="flex flex-col gap-6 text-lg leading-relaxed">
           {story.map(p => (
@@ -91,19 +116,33 @@ export default function AboutPage() {
 
       {/* Founder. */}
       <section className="on-pink bg-pink text-charcoal">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 md:px-8 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-32">
-          <div className="flex flex-col gap-6">
-            <p className="eyebrow">Meet the founder</p>
-            <blockquote className="font-heading text-4xl leading-[1.05] md:text-6xl">
-              &ldquo;{founder.quote}&rdquo;
-            </blockquote>
-            <div className="flex flex-col gap-1">
-              <p className="font-heading text-2xl">{founder.name}</p>
-              <p className="eyebrow opacity-75">
-                {founder.role} · Hometown — {founder.hometown}
-              </p>
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 md:px-8 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-32">
+          <Photo
+            src="/photos/about-founder.jpg"
+            alt="Maddie Scales, founder of No Girl Walks Alone"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            position="center 35%"
+            className="aspect-[4/5] w-full max-w-md shadow-[0_24px_60px_-30px_rgb(43_37_32/0.6)] lg:sticky lg:top-28 lg:max-w-none lg:self-start"
+          />
+          <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-6">
+              <p className="eyebrow">Meet the founder</p>
+              <blockquote className="font-heading text-4xl leading-[1.05] md:text-5xl">
+                &ldquo;{founder.quote}&rdquo;
+              </blockquote>
             </div>
-            <div>
+            <div className="flex max-w-2xl flex-col gap-5 text-lg leading-relaxed">
+              {founder.bio.map(p => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="flex flex-col gap-6 border-t-2 border-charcoal/80 pt-8 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-1">
+                <p className="font-heading text-3xl">{founder.name}</p>
+                <p className="eyebrow opacity-75">
+                  {founder.role} · Hometown — {founder.hometown}
+                </p>
+              </div>
               <Button
                 size="xl"
                 variant="onPink"
@@ -113,11 +152,6 @@ export default function AboutPage() {
                 Connect with Maddie <ArrowUpRightIcon />
               </Button>
             </div>
-          </div>
-          <div className="flex flex-col gap-5 rounded-[2rem] bg-cream p-8 text-lg leading-relaxed md:p-12 dark:bg-card dark:text-card-foreground">
-            {founder.bio.map(p => (
-              <p key={p}>{p}</p>
-            ))}
           </div>
         </div>
       </section>
@@ -134,32 +168,34 @@ export default function AboutPage() {
         <div className="flex flex-col gap-6">
           <h3 className="text-3xl">Board of directors</h3>
           <div className="grid gap-4 md:grid-cols-3">
-            {[{ name: founder.name, role: founder.role, hometown: founder.hometown, href: founder.href }, ...board].map(
-              person => (
-                <a
-                  key={person.name}
-                  href={person.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col gap-6 rounded-3xl bg-charcoal p-7 text-cream transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <span className="flex items-start justify-between">
-                    <span
-                      aria-hidden
-                      className="flex size-16 items-center justify-center rounded-full bg-pink font-heading text-2xl text-charcoal"
-                    >
-                      {initials(person.name)}
-                    </span>
-                    <ArrowUpRightIcon className="size-5 text-cream/50 transition-colors group-hover:text-pink" />
-                  </span>
-                  <span className="flex flex-col gap-1">
-                    <span className="font-heading text-3xl">{person.name}</span>
-                    <span className="text-sm text-cream/70">{person.role}</span>
-                    <span className="eyebrow mt-2 text-pink">Hometown — {person.hometown}</span>
-                  </span>
-                </a>
-              )
-            )}
+            {[
+              {
+                name: founder.name,
+                role: founder.role,
+                hometown: founder.hometown,
+                href: founder.href,
+                photo: founder.photo,
+              },
+              ...board,
+            ].map(person => (
+              <a
+                key={person.name}
+                href={person.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col gap-6 rounded-3xl bg-charcoal p-7 text-cream transition-transform duration-300 hover:-translate-y-1"
+              >
+                <span className="flex items-start justify-between">
+                  <Face person={person} className="size-20 text-2xl" />
+                  <ArrowUpRightIcon className="size-5 text-cream/50 transition-colors group-hover:text-pink" />
+                </span>
+                <span className="flex flex-col gap-1">
+                  <span className="font-heading text-3xl">{person.name}</span>
+                  <span className="text-sm text-cream/70">{person.role}</span>
+                  <span className="eyebrow mt-2 text-pink">Hometown — {person.hometown}</span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
 
@@ -171,7 +207,7 @@ export default function AboutPage() {
             ))}
             <Link
               href="/volunteer"
-              className="flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-pink p-3 pr-5 pl-5 font-medium transition-colors hover:bg-pink hover:text-charcoal"
+              className="flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-pink bg-pink/10 p-3 pr-5 pl-5 font-medium transition-colors hover:bg-pink hover:text-charcoal"
             >
               Open position · Apply here
               <ArrowUpRightIcon className="size-4" />
@@ -220,9 +256,24 @@ export default function AboutPage() {
           </div>
         </SectionIntro>
         <div className="grid grid-cols-2 gap-4">
-          <PhotoSlot label="Group photo, pedestrian bridge" className="col-span-2 aspect-[16/9]" />
-          <PhotoSlot label="Walk leaders" shape="arch" className="aspect-[3/4]" />
-          <PhotoSlot label="Wednesday crowd" className="aspect-[3/4] rotate-2" />
+          <Photo
+            src="/photos/about-group.jpg"
+            alt="A big crowd of walkers gathered on the lawn"
+            position="center 60%"
+            className="col-span-2 aspect-[16/9]"
+          />
+          <Photo
+            src="/photos/about-leaders.jpg"
+            alt="Three walk leaders in front of a food truck"
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            className="aspect-[3/4]"
+          />
+          <Photo
+            src="/photos/about-crowd.jpg"
+            alt="Walkers chatting at the Wednesday meetup"
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            className="aspect-[3/4] rotate-2"
+          />
         </div>
       </Section>
     </>
