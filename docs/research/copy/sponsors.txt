@@ -1,0 +1,86 @@
+TITLE Sponsor &#8211; No Girl Walks Alone
+DESC Sponsor a walk We love working with mission-aligned brands. Partner with a community built around wellness, connection, and empowering women. See sponsorship options ↓ Why partner Wellness, community, empowerment. No Girl Walks Alone isn't your average walking club. At our core, we're focused on wellness, community, and most importantly empowering women. If your brand aligns… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 Sponsor
+Sponsor a walk
+#2 We love working with mission-aligned brands.
+Partner with a community built around wellness, connection, and empowering women.
+[→#sponsor-interest] See sponsorship options ↓
+Why partner
+#3 Wellness, community, empowerment.
+No Girl Walks Alone isn’t your average walking club. At our core, we’re focused on wellness, community, and most importantly empowering women.
+If your brand aligns with our core ideas and mission — or you just make something our community would love — we’d love to connect and explore sponsorship opportunities.
+Partnership
+#2 How we work with brands
+Different ways your brand can get involved:
+#4 Product handouts
+#4 Social media partnership
+#4 In-person activations
+#4 Sampling stations
+#4 Featured guest walks
+#4 & more
+#4 Let’s connect
+#2 Interested in Sponsoring a Walk?
+Reach out for more information on how to sponsor a walk.
+[→/sponsors/] ← Back
+#4 Thank you for your response. ✨
+Thanks for your interest in sponsoring No Girl Walks Alone!
+ [→context.submission.url] 
+[IMG alt= src=context.image.src]
+[IMG alt= src=data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=]
+[input type='hidden' name='jetpack_contact_form_jwt' value='eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbmNyeXB0ZWRfYXR0cmlidXRlcyI6Ikc2VHp1eG4rVGFpYmorbnBKMGR]
+[input type='hidden' name='jetpack_form_fill_duration' value='' /]
+[label for='g197-name' style="font-style:normal;font-weight:400" class="grunion-field-label name wp-block-jetpack-label has-text-color has-theme-1-color" ]Name(required)
+[input type='text' name='g197-name' id='g197-name' value='' data-wp-bind--aria-invalid='state.fieldAriaInvalid' data-wp-bind--value='state.getFieldValue' ar]
+[label for='g197-email' style="font-style:normal;font-weight:400" class="grunion-field-label email wp-block-jetpack-label has-text-color has-theme-1-color" ]Email(required)
+[input type='email' name='g197-email' id='g197-email' value='' data-wp-bind--aria-invalid='state.fieldAriaInvalid' data-wp-bind--value='state.getFieldValue']
+[label for='contact-form-comment-g197-message' style="font-style:normal;font-weight:400" class="grunion-field-label textarea wp-block-jetpack-label has-text]Message
+[textarea style='' name='g197-message' id='contact-form-comment-g197-message' rows='20' data-wp-text='state.getFieldValue' data-wp-on--input='actions.onFieldCh]
+ [→context.item.anchor] 
+[button data-wp-bind--disabled="state.isAriaDisabled" class="wp-block-button__link" style="border-style:solid;border-width:3px;" data-id-attr="placeholder" t]Submit
+Submitting form
+[input type='hidden' name='contact-form-id' value='197' /]
+[input type='hidden' name='action' value='grunion-contact-form' /]
+[input type='hidden' name='contact-form-hash' value='7e215dde3edea1042e8ff1229b01e5ea4e540a5b' /]
+[label ]Δ
+[textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"]
+[input type="hidden" id="ak_js_1" name="ak_js" value="75"/]
+#2 Sponsorship FAQ
+What type of sponsors do you accept?
+We are open to creative partnerships with brands that align with our mission. Reach out with your ideas or let’s brainstorm together!
+I want to give product to be handed out. How can I do that?
+Thanks for thinking of us! We welcome product donations through our sponsorship program. If you think your brand is a fit for our community, reach out and we’ll share our sponsorship options.
+Do we have to be present?
+Nope! We’re happy to collaborate even if your team can’t attend in person.
+Is this tax deductible?
+Yes! No Girl Walks Alone is a non-profit, tax-exempt charitable organization under Section 501(c)(3) of the Internal Revenue Code.
+I own my own business & want to promote my services at your walks. Can I do that?
+We love supporting women-owned businesses, and we occasionally welcome aligned partnerships with brands from time to time. That said, our weekly walks aren’t a space for ongoing self-promotion — they’re built for connection, presence, and community. The best way to get involved is simply to show up, walk with us, and meet people naturally.
+We want to invite your community to our upcoming event.
+Thanks for thinking of us! At this time, we’re focused on our weekly walks and typically don’t take on outside events. We’d still be happy to connect and stay in touch for future possibilities.
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

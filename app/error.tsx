@@ -2,18 +2,12 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { PageHeading } from '@/components/page-heading';
-import { PageShell } from '@/components/page-shell';
+import { PageHero } from '@/components/page-hero';
 import { Button } from '@/components/ui/button';
 
 type Props = {
   error: Error & { digest?: string };
   reset: () => void;
-};
-
-const entry = {
-  title: 'Something broke',
-  description: 'An unexpected error interrupted the page. You can retry, or head home.',
 };
 
 export default function ErrorPage({ error, reset }: Props) {
@@ -22,19 +16,23 @@ export default function ErrorPage({ error, reset }: Props) {
   }, [error]);
 
   return (
-    <PageShell>
-      <PageHeading entry={entry} />
-      <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={reset}>Retry</Button>
-        <Button variant="outline" render={<Link href="/" />} nativeButton={false}>
+    <PageHero eyebrow="Something broke" title="We tripped on the trail.">
+      <p className="max-w-xl text-lg text-cream/75">
+        An unexpected error interrupted the page. You can retry, or head home.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <Button size="xl" onClick={reset}>
+          Retry
+        </Button>
+        <Button size="xl" variant="onDark" render={<Link href="/" />} nativeButton={false}>
           Back home
         </Button>
       </div>
       {error.digest ? (
-        <p className="text-xs text-muted-foreground">
-          digest: <code className="font-mono">{error.digest}</code>
+        <p className="font-mono text-xs text-cream/50">
+          digest: <code>{error.digest}</code>
         </p>
       ) : null}
-    </PageShell>
+    </PageHero>
   );
 }

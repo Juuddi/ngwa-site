@@ -1,0 +1,42 @@
+TITLE &#8220;Made me feel at home.&#8221; — Sam, South Congress &#8211; No Girl Walks Alone
+DESC "I moved to Austin for a job and didn't know anyone. The walk club filled my social calendar with kind, grounded people. It's low-pressure, high-vibes — exactly what I needed." | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 “Made me feel at home.” — Sam, South Congress
+ Posted 
+October 3, 2025
+ in 
+ by 
+ Tags: 
+“I moved to Austin for a job and didn’t know anyone. The walk club filled my social calendar with kind, grounded people. It’s low-pressure, high-vibes — exactly what I needed.”
+[→https://nogirlwalksalone.com/testimonial/made-me-feel-at-home-sam-south-congress/?share=bluesky&nb=1] Share on Bluesky (Opens in new window)Bluesky
+[→https://nogirlwalksalone.com/testimonial/made-me-feel-at-home-sam-south-congress/?share=facebook&nb=1] Share on Facebook (Opens in new window)Facebook
+[→https://nogirlwalksalone.com/testimonial/made-me-feel-at-home-sam-south-congress/?share=linkedin&nb=1] Share on LinkedIn (Opens in new window)LinkedIn
+[→https://nogirlwalksalone.com/testimonial/made-me-feel-at-home-sam-south-congress/?share=tumblr&nb=1] Share on Tumblr (Opens in new window)Tumblr
+[→mailto:?subject=%5BShared%20Post%5D%20%22Made%20me%20feel%20at%20home.%22%20%E2%80%94%20Sam%2C%20South%20Congress&body=https%3A%2F%2Fnogirlwalksalone.com%2Ftestimonial%2Fmade-me-feel-at-home-sam-south-congress%2F&share=email] Share on Mail (Opens in new window)Mail
+Loading…
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { posts } from './lib/journal';
 
 const nextConfig: NextConfig = {
   // Cache Components: data is dynamic by default and you opt into caching with `use cache` + cacheLife().
@@ -12,6 +13,21 @@ const nextConfig: NextConfig = {
         as: '*.css',
       },
     },
+  },
+  // Permanent redirects from the WordPress site's URLs, so old links, Instagram bios, and search results land.
+  async redirects() {
+    return [
+      { source: '/about-us', destination: '/about', permanent: true },
+      { source: '/walk-faq', destination: '/walk-with-us#faq', permanent: true },
+      { source: '/sponsoring-faq', destination: '/sponsors#faq', permanent: true },
+      { source: '/walking-education-series', destination: '/events', permanent: true },
+      { source: '/blog', destination: '/journal', permanent: true },
+      { source: '/testimonials', destination: '/about', permanent: true },
+      { source: '/testimonial/:slug*', destination: '/about', permanent: true },
+      { source: '/community-guide', destination: '/', permanent: true },
+      { source: '/team/:slug*', destination: '/about', permanent: true },
+      ...posts.map(post => ({ source: post.legacyPath, destination: `/journal/${post.slug}`, permanent: true })),
+    ];
   },
   images: {
     // Add hosts for any external images rendered with next/image.

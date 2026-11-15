@@ -1,0 +1,48 @@
+TITLE Sponsoring FAQ &#8211; No Girl Walks Alone
+DESC Frequently Asked Questions About Sponsoring A Walk What type of sponsors do you accept? (insert answer here) How big are your walks? (insert answer here) Can we just donate product? (insert answer here) Do we have to be present? (insert answer here) Is this tax deductible? (insert answer here) Can we join your waitlist? (insert… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 Sponsoring FAQ
+#3 Frequently Asked Questions About Sponsoring A Walk
+What type of sponsors do you accept?
+(insert answer here)
+How big are your walks?
+(insert answer here)
+Can we just donate product?
+(insert answer here)
+Do we have to be present?
+(insert answer here)
+Is this tax deductible?
+(insert answer here)
+Can we join your waitlist?
+(insert answer here)
+#4 Looking to move forward?
+For more information on donation tiers & sponsorship options please email us at [→mailto:nogirlwalksalone@gmail.com] nogirlwalksalone@gmail.com with the following information:
+Tell about your brand & how you see your mission aligning with ours
+Tell us about your ideas for activation
+What is your favorite color?
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

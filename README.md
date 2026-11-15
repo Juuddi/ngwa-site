@@ -1,27 +1,20 @@
-# site-template
+# No Girl Walks Alone — site
 
-A Next.js starter for personal sites, carrying the SEO, metadata, OG image, and tooling conventions from
-judi.solutions and trip.judi.solutions. Fork it, edit one file, deploy.
+A rebuild of [nogirlwalksalone.com](https://nogirlwalksalone.com) (currently WordPress) on our Next.js site framework
+(forked from `site-template`). Stack: Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript,
+Tailwind CSS v4, shadcn/ui on Base UI.
 
-Stack: Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript, Tailwind CSS v4, shadcn/ui on
-Base UI, `next-themes`. Deploys to Vercel with no configuration.
+## Where things live
 
-## What you get
-
-- **One config file.** `lib/site.ts` holds the name, description, author, email, links, and production URL.
-- **One page registry.** `lib/nav.ts` entries drive the header, page headings, `<title>`, descriptions, og/twitter
-  cards, OG image alt text, the sitemap, and the plain-text renderer.
-- **Full metadata.** `metadataBase`, title template, canonical, robots directives, referrer policy, Open Graph,
-  Twitter cards, JSON-LD `Person` + `WebSite`, viewport theme colors.
-- **Generated assets.** Per-route OG images from a shared card renderer with glyph-subsetted Google Fonts, an
-  `apple-icon`, an SVG favicon, and a web manifest, all prerendered at build time.
-- **SEO routes.** `robots.txt` that blocks preview deploys, `sitemap.xml` built from the page registry.
-- **Error surfaces.** `not-found`, `error`, and a Tailwind-free `global-error`.
-- **Terminal mode.** `curl https://your-site/about` returns plain text via `proxy.ts`.
-- **Light/dark** with system detection, oklch tokens, and a reduced-motion guard.
-- **Tooling.** Prettier, ESLint flat config, husky + lint-staged, cspell, exact-pinned dependencies.
-- **Claude Code setup.** `CLAUDE.md`, `AGENTS.md`, shadcn rules and skill, a `new-page` skill, and the shadcn MCP
-  server in `.mcp.json`.
+- **Research:** `docs/research/live-site-report.md` (crawl of the live site, with screenshots and verbatim copy in
+  `docs/research/copy/`) and `docs/research/wordpress-theme-report.md` (audit of the WordPress theme and its design brief).
+- **Content data:** `lib/walks.ts` (weekly walk, upcoming dates, parking, route, FAQs, education walks), `lib/team.ts`,
+  `lib/journal.ts`. Update the upcoming walks list in `lib/walks.ts` each week.
+- **Brand:** tokens in `app/globals.css` (hot pink `#fe64c2`, berry, cream, charcoal, clay); Hawkins (licensed,
+  `app/fonts/` + a TTF copy in `lib/fonts/` for OG images), DM Mono for eyebrows, Helvetica for body. Wrap a word in
+  `<em>` inside a heading or paragraph for the pink signature emphasis.
+- **Photos:** not migrated yet. `components/photo-slot.tsx` marks every slot; swap each for `next/image`.
+- **Redirects** from the old WordPress URLs are in `next.config.ts`.
 
 ## Getting started
 

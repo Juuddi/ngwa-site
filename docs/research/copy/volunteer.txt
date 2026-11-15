@@ -1,0 +1,72 @@
+TITLE Volunteer &#8211; No Girl Walks Alone
+DESC Want to be part of something bigger? Join the movement. Volunteer with us. Are you someone who? Is organized, reliable, and follows through Cares deeply about building community Brings positive energy and creative ideas to the table Can commit time and show up consistently No Girl Walks Alone thrives because of the people who give… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 Volunteer
+Want to be part of something bigger?
+#2 Join the movement. Volunteer with us.
+Are you someone who?
+Is organized, reliable, and follows through
+Cares deeply about building community
+Brings positive energy and creative ideas to the table
+Can commit time and show up consistently
+No Girl Walks Alone thrives because of the people who give their time, energy, and ideas to make it happen. If you’re someone who follows through, brings creative energy, and believes in the power of showing up, you’ll fit right in here.
+We welcome people from all backgrounds and skill sets to apply. Whether you’re drawn to event planning, marketing, or leading walks, there’s a place for you on one of our committees.
+[→https://docs.google.com/forms/d/e/1FAIpQLSdW67YHbQvnY5mY-HMB539H_nwXPFPBoCSdCBuKpnByRRauFA/viewform] Apply Here!
+#2 Our Non-Profit Structure
+No Girl Walks Alone is a 501(c)(3) nonprofit organization built entirely by volunteers. Every walk, event, and initiative is made possible by people who give their time and heart to the mission. While we’re still in our early stages of fundraising and growth, our focus remains on building a strong foundation for the future.
+At this time, our organization is completely volunteer-run. We ask that all volunteers commit a minimum of five hours each month, though many choose to be more involved as they grow with the community.
+#4 How We’re Organized
+No Girl Walks Alone is organized to be simple and collaborative. At the top is our Board of Directors. The board provides leadership, oversight, and guidance for the organization. Our committees work alongside the board to bring the No Girl Walks Alone mission to life with hands-on work, creativity, direct community interaction.
+#4 Committees
+Together, these three committees form the backbone of No Girl Walks Alone, each playing a key role in creating spaces where women feel seen, connected, and never alone. Each committee focuses on different needs within our organization.
+#3 Walk Operations
+This committee leads our weekly walks, supports on-site coordination, and ensures every woman feels welcomed and supported from start to finish.
+#3 Fundraising & Events
+This committee builds partnerships, plans community events, and develops creative ways to sustain and grow our mission.
+#3 Marketing
+This committee shares our story, manages communications, and helps our community stay informed, inspired, and connected.
+#2 Interested in joining a committee?
+We are specifically looking for volunteers in the following areas:
+Walk Leaders
+Social Media
+Event Planning
+Operations
+Email Marketing
+And more…
+[→https://docs.google.com/forms/d/e/1FAIpQLSdW67YHbQvnY5mY-HMB539H_nwXPFPBoCSdCBuKpnByRRauFA/viewform] Apply Here!
+[IMG alt= src=rlwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-93.jpg]
+[IMG alt= src=rlwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-75.jpg]
+[IMG alt= src=nogirlwalksalone.com/wp-content/uploads/2024/11/img_1490.jpg]
+[IMG alt= src=alksalone.com/wp-content/uploads/2025/09/2yearaniwalk-23.jpg]
+[IMG alt= src=nogirlwalksalone.com/wp-content/uploads/2024/11/img_1492.jpg]
+[IMG alt= src=alksalone.com/wp-content/uploads/2025/11/2YearAniWalk-43.jpg]
+[IMG alt= src=irlwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-2.jpg]
+[IMG alt= src=nogirlwalksalone.com/wp-content/uploads/2025/10/NGWA-145.jpg]
+[IMG alt= src=lwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-141.jpg]
+[IMG alt= src=lwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-107.jpg]
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

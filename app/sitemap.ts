@@ -1,14 +1,23 @@
 import type { MetadataRoute } from 'next';
+import { posts } from '@/lib/journal';
 import { allEntries } from '@/lib/nav';
 import { siteUrl } from '@/lib/site';
 
-// Every NavEntry is a sitemap row. `lastModified` is left off on purpose: a build-time `new Date()` is both
-// meaningless to crawlers and a prerender error under Cache Components. Set it from real content dates
-// when a route has them.
+// Every NavEntry is a sitemap row, plus journal posts with their real dates. `lastModified` is left off the
+// pages on purpose: a build-time `new Date()` is meaningless to crawlers and a prerender error under Cache
+// Components.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return allEntries.map(entry => ({
-    url: `${siteUrl}${entry.path === '/' ? '' : entry.path}`,
-    changeFrequency: entry.changeFrequency,
-    priority: entry.priority,
-  }));
+  return [
+    ...allEntries.map(entry => ({
+      url: `${siteUrl}${entry.path === '/' ? '' : entry.path}`,
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
+    })),
+    ...posts.map(post => ({
+      url: `${siteUrl}/journal/${post.slug}`,
+      lastModified: post.date,
+      changeFrequency: 'yearly' as const,
+      priority: 0.4,
+    })),
+  ];
 }

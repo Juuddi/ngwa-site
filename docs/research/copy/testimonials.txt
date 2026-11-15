@@ -1,0 +1,71 @@
+TITLE Testimonials &#8211; No Girl Walks Alone
+DESC We wouldn't be here without you. Stories from our community... | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 Testimonials
+#3 We wouldn’t be here without you. Stories from our community…
+#2 [→https://nogirlwalksalone.com/testimonial/found-my-people-emma-austin/] “Found my people.” — Emma, Austin
+ “I used to dread evenings alone — now I look forward to Wednesdays. The walk is equal parts silly, supportive, and surprisingly healing. Maddie holds such a warm space; I’ve made friends I actually call on weekends.”
+ [→https://nogirlwalksalone.com/testimonial/found-my-people-emma-austin/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/safe-joyful-priya-south-austin/] “Safe + joyful.” — Priya, South Austin
+ “As someone who’s new to the city, NGWA made Austin feel like home fast. The route along Lady Bird Lake is gorgeous and I always feel seen and safe. The community energy is unmatched.”
+ [→https://nogirlwalksalone.com/testimonial/safe-joyful-priya-south-austin/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/my-weekly-reset-taylor-east-austin/] “My weekly reset.” — Taylor, East Austin
+ “This group helped me leave work at work. A brisk walk, laughing with strangers-turned-friends, and a little heart-to-heart afterward — it’s become my favorite self-care ritual.”
+ [→https://nogirlwalksalone.com/testimonial/my-weekly-reset-taylor-east-austin/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/real-kindness-ana-north-loop/] “Real kindness.” — Ana, North Loop
+ “I brought my rescued dog once and everyone welcomed us. The leaders are thoughtful, the playlists are fun, and the small rituals (hello sign-in stickers!) make it feel special every time.”
+ [→https://nogirlwalksalone.com/testimonial/real-kindness-ana-north-loop/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/confidence-booster-jordan-mueller/] “Confidence booster.” — Jordan, Mueller
+ “Walking with this crew helped me rebuild my confidence after a tough breakup. No judgment, just steady encouragement. I’ve started leading a few walks — didn’t think I could, but here I am.”
+ [→https://nogirlwalksalone.com/testimonial/confidence-booster-jordan-mueller/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/more-than-exercise-rosa-zilker/] “More than exercise.” — Rosa, Zilker
+ “It’s movement with meaning. We talk about safety, mental health, and random joy. I left one walk inspired to start journaling again. Maddie creates space for real conversations.”
+ [→https://nogirlwalksalone.com/testimonial/more-than-exercise-rosa-zilker/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/a-village-in-sneakers-cassidy-downtown/] “A village in sneakers.” — Cassidy, Downtown
+ “Whether I show up early or late, someone always notices. I’ve gotten career advice, plant swaps, and a weekend coffee buddy out of this group. Community in action.”
+ [→https://nogirlwalksalone.com/testimonial/a-village-in-sneakers-cassidy-downtown/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/perfect-for-introverts-mei-barton-hills/] “Perfect for introverts.” — Mei, Barton Hills
+ “I’m shy, but NGWA’s gentle vibe made it easy to connect. The walk gives plenty of room for quiet reflection while also offering small, meaningful interactions.”
+ [→https://nogirlwalksalone.com/testimonial/perfect-for-introverts-mei-barton-hills/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/fun-safe-and-empowering-latoya-westlake/] “Fun, safe, and empowering.” — Latoya, Westlake
+ “From guided grounding exercises to silly icebreakers, every walk feels intentional. I leave feeling lighter, braver, and more connected to my city.”
+ [→https://nogirlwalksalone.com/testimonial/fun-safe-and-empowering-latoya-westlake/] 
+ Keep reading 
+#2 [→https://nogirlwalksalone.com/testimonial/made-me-feel-at-home-sam-south-congress/] “Made me feel at home.” — Sam, South Congress
+ “I moved to Austin for a job and didn’t know anyone. The walk club filled my social calendar with kind, grounded people. It’s low-pressure, high-vibes — exactly what I needed.”
+ [→https://nogirlwalksalone.com/testimonial/made-me-feel-at-home-sam-south-congress/] 
+ Keep reading 
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

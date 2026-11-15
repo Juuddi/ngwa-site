@@ -1,0 +1,79 @@
+TITLE Donate &#8211; No Girl Walks Alone
+DESC Make a gift. Every gift keeps our walks free for every woman who needs them. Make a one-time donationYour contribution is greatly appreciated.DonateMake a monthly donationYour contribution is greatly appreciated.Donate monthlyMake a yearly donationYour contribution is greatly appreciated.Donate yearly Can't give right now? Volunteer with us or share our story with a friend — every… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#5 Help us keep walking
+#1 Donate
+#2 Make a gift.
+Every gift keeps our walks free for every woman who needs them.
+ One-Time
+Monthly
+Yearly
+#4 Make a one-time donation
+#4 Make a monthly donation
+#4 Make a yearly donation
+ Choose an amount
+ $50.00
+$25.00
+$10.00
+$10.00
+$25.00
+$100.00
+$25.00
+$50.00
+$100.00
+ Or enter a custom amount
+ $
+ Your contribution is greatly appreciated.
+Your contribution is greatly appreciated.
+Your contribution is greatly appreciated.
+ [→https://subscribe.wordpress.com/memberships/?blog=222743744&plan=979&lang=en_US&pid=199&redirect=https%3A%2F%2Fnogirlwalksalone.com%2Fdonate] Donate
+[→https://subscribe.wordpress.com/memberships/?blog=222743744&plan=980&lang=en_US&pid=199&redirect=https%3A%2F%2Fnogirlwalksalone.com%2Fdonate] Donate monthly
+[→https://subscribe.wordpress.com/memberships/?blog=222743744&plan=981&lang=en_US&pid=199&redirect=https%3A%2F%2Fnogirlwalksalone.com%2Fdonate] Donate yearly
+Can’t give right now? [→/volunteer/] Volunteer with us or share our story with a friend — every act of support helps keep this community going.
+#2 Your Support Keeps Women Walking Together.
+Help Keep Our Walks Free for Every Woman.
+For the past four years, No Girl Walks Alone has been powered by passion….built from countless volunteer hours, late-night planning, and a shared belief that movement and connection should be accessible to everyone. As our community has grown, so has the responsibility of keeping it alive – both in time and in cost.
+Becoming a 501(c)(3) nonprofit was a natural next step. A way to create a sustainable foundation that protects what makes this community special while keeping our walks free for every woman who needs them. Your support helps us continue showing up, week after week, in the same spirit that started it all.
+Impact
+#2 What your donation makes possible.
+#4 Keeping walks safe
+Insurance, permits, signage, and the logistics that make every walk feel effortless.
+#4 Supporting our leaders
+Software and tools our volunteer leaders use to coordinate weekly walks across Austin.
+#4 Growing the movement
+Paid roles over time and new free programs focused on connection, safety, and mental health.
+#3 Donation FAQ
+Why does No Girl Walks Alone need donations if the walks are free?
+Even though our walks don’t cost participants anything, they take time, coordination, and resources to host safely. Your support helps remove financial barriers so we can continue offering this experience to anyone who needs it.
+Is my donation tax-deductible?
+Yes! No Girl Walks Alone is a non-profit, tax-exempt charitable organization under Section 501(c)(3) of the Internal Revenue Code.
+Can I set up a recurring donation?
+Yes — monthly giving helps us plan ahead and sustain our mission year-round, ensuring walks remain free and consistent for the community.
+How else can I support if I can’t give financially?
+Show up, share our story, or [→/volunteer/] volunteer with us. Every act of support helps keep the spirit of No Girl Walks Alone alive.
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

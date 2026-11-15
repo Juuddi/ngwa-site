@@ -1,0 +1,60 @@
+TITLE Community Guide &#8211; No Girl Walks Alone
+DESC For our community More than just walks You can always count on No Girl Walks Alone for movement, connection, and new friendships. But we also know that navigating a city, especially one as fast moving as Austin, can feel overwhelming sometimes. Whether you just moved here last week or have lived here for years, this… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 Community Guide
+For our community
+#2 More than just walks
+You can always count on No Girl Walks Alone for movement, connection, and new friendships. But we also know that navigating a city, especially one as fast moving as Austin, can feel overwhelming sometimes.
+Whether you just moved here last week or have lived here for years, this guide was created to help you feel more connected to the city around you.
+#3 Our favorite places in Austin
+This is our intentionally curated collection of local recommendations, experiences, and businesses that make Austin feel a little softer, safer, more inspiring, and more welcoming. From coffee shops and wellness spaces to walk friendly spots, creative events, hidden gems, and women owned businesses, these are the places our community genuinely loves.
+We are not trying to show you everything in Austin. Just the places that actually feel good to be in.
+#3 Built by community
+Many of these recommendations come directly from women within the NGWA community and reflect the places we return to again and again. Some featured businesses are community partners who help support the mission of No Girl Walks Alone.
+Every feature is thoughtfully selected to align with our values of connection, wellbeing, inclusivity, creativity, and community.
+Featured spots
+#2 A few places to start
+#4 Suhka Yoga
+Donation-based yoga in a sunlit studio. Welcoming to every level, with classes designed for stillness and recovery.
+[→https://example.com] Visit website →
+#4 Merit Coffee
+A neighborhood spot for slow mornings and good light. Excellent espresso and pastries from local bakers.
+[→https://example.com] Visit website →
+#4 Breeze Dental
+A women-owned practice that actually feels calming. Modern, gentle, and easy to book.
+[→https://example.com] Visit website →
+#4 Swedish Hill
+Classic European bakery with cardamom buns, sandwiches, and an outdoor patio worth lingering on.
+[→https://example.com] Visit website →
+#4 Pool Burger
+Backyard tiki energy with a cult-favorite burger menu. Best on a warm Wednesday after a walk.
+[→https://example.com] Visit website →
+#4 Clark's Oyster Bar
+Crisp white cottage in Clarksville with oysters, martinis, and the prettiest sidewalk patio in town.
+[→https://example.com] Visit website →
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

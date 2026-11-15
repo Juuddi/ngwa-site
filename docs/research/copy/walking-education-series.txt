@@ -1,0 +1,58 @@
+TITLE Upcoming Events &#8211; No Girl Walks Alone
+DESC 2026 Guest Speaker Walks No Girl Walks Alone hosts monthly Education Walks that combine movement, community, and expert-led conversations on topics that impact women’s safety, health, and wellbeing. 2026 Walk Calendar Join Us on April 8th for a Women's Health Education Walk This walk will feature an local Austin OBGYN guest speaker, who will speak… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 Upcoming Events
+#1 2026 Guest Speaker Walks
+No Girl Walks Alone hosts monthly Education Walks that combine movement, community, and expert-led conversations on topics that impact women’s safety, health, and wellbeing.
+2026 Walk Calendar
+#2 Join Us on April 8th for a Women’s Health Education Walk
+This walk will feature an local Austin OBGYN guest speaker, who will speak on the importance of community in women’s health and how connection impacts physical, hormonal, and emotional wellbeing. We’ll walk together, learn, and create space for meaningful conversation around women supporting women in real, practical ways.
+Same walking day & time! Wednesday Evening at Manana Coffee
+#4 Mark your calendar for our future education walks! 
+2026 Guest Speaker Education Walks 
+Wednesday April 8th
+Women’s Health & Community Walk
+A guided walk featuring a women’s health professional discussing how community and connection impact women’s physical and emotional health.
+Wednesday April 22nd 
+Women’s Safety Education Walk
+A safety-focused walk with education from local safety professionals, covering awareness, prevention, and resources for women in Austin.
+Wednesday May 20th 
+Mental Health Promotion Walk
+A community walk centered on mental health education, stress management, and the role of movement and connection in supporting mental wellbeing.
+#2 
+Have a topic or speaker suggestion?
+Education is a core part of our walks. Share ideas for guest speakers or topics you’d like to learn more about at future No Girl Walks Alone walks.
+[→mailto:nogirlwalksalone@gmail.com] Submit a suggestion!
+#2 FAQ 
+What are Education Walks?
+Education Walks are guided community walks that include learning opportunities led by guest speakers. Each walk focuses on topics related to women’s health, safety, mental wellbeing, or community support.
+Who are the guest speakers?
+Guest speakers vary by walk and may include healthcare professionals, mental health experts, safety professionals, or other educators with experience in topics that impact women’s wellbeing.
+Do I need to register or have prior knowledge to attend?
+Yes. While all walks focus on community and movement, Education Walks include a dedicated educational component led by a guest speaker or facilitator.
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

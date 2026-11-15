@@ -17,7 +17,7 @@ export type NavEntry = {
 
 export const homeEntry: NavEntry = {
   path: '/',
-  label: 'home',
+  label: 'Home',
   title: siteName,
   description: siteDescription,
   changeFrequency: 'monthly',
@@ -28,23 +28,77 @@ export const homeEntry: NavEntry = {
 export const navEntries: readonly NavEntry[] = [
   {
     path: '/about',
-    label: 'about',
-    title: 'About',
-    description: 'Who I am and what I work on.',
+    label: 'About',
+    title: 'About us',
+    description: 'How a simple weekly walk in Austin grew into a nonprofit community where no woman walks alone.',
     changeFrequency: 'monthly',
     priority: 0.8,
   },
   {
-    path: '/contact',
-    label: 'contact',
-    title: 'Contact',
-    description: 'How to get in touch.',
-    changeFrequency: 'yearly',
+    path: '/walk-with-us',
+    label: 'Walk With Us',
+    title: 'Walk with us',
+    description: 'Free walks every Wednesday at 6:30 pm in downtown Austin. Come as you are; most people come alone.',
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/events',
+    label: 'Events',
+    title: 'Education walks',
+    description: 'Guest speaker walks on women’s health, safety, and mental wellbeing, on our usual Wednesday route.',
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  },
+  {
+    path: '/volunteer',
+    label: 'Volunteer',
+    title: 'Volunteer',
+    description: 'Lead walks, plan events, or tell our story. No Girl Walks Alone is run entirely by volunteers.',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  },
+  {
+    path: '/sponsors',
+    label: 'Sponsor',
+    title: 'Sponsor a walk',
+    description: 'Partner with a community built around wellness, connection, and empowering women in Austin.',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  },
+];
+
+// The header CTA. Not in the nav list, but a full page with its own metadata and OG card.
+export const donateEntry: NavEntry = {
+  path: '/donate',
+  label: 'Donate',
+  title: 'Donate',
+  description: 'Help us keep walking. Every gift keeps our walks free for every woman who needs them.',
+  changeFrequency: 'monthly',
+  priority: 0.8,
+};
+
+// Real pages that stay out of the header (linked from the footer and elsewhere).
+export const extraEntries: readonly NavEntry[] = [
+  {
+    path: '/upcoming-walks',
+    label: 'Upcoming walks',
+    title: 'Upcoming walks',
+    description: 'The next No Girl Walks Alone walks, with RSVP links. Please RSVP so we can plan for the group.',
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  },
+  {
+    path: '/journal',
+    label: 'Journal',
+    title: 'Journal',
+    description: 'Walk recaps and notes from the No Girl Walks Alone community.',
+    changeFrequency: 'monthly',
     priority: 0.5,
   },
 ];
 
-export const allEntries: readonly NavEntry[] = [homeEntry, ...navEntries];
+export const allEntries: readonly NavEntry[] = [homeEntry, ...navEntries, donateEntry, ...extraEntries];
 
 export function navEntry(path: string): NavEntry {
   const entry = allEntries.find(e => e.path === path);

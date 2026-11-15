@@ -1,0 +1,66 @@
+TITLE No Girl Walks Alone &#8211; Bringing women of all walks of life together.
+DESC Bringing women of all walks of life together. | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#5 No Girl Walks Alone
+#2 Bringing women together from all walks of life 
+[→/walk-with-us/] Join our next walk!
+[→/volunteer/] Volunteer with us →
+#2 4 years
+Of Weekly Walks
+#2 200+
+Walks Hosted
+#2 10,000+
+Cumulative Attendees
+#2 45k+
+Social Media Community
+#4 An Austin, TX based 501(c)(3) nonprofit.
+#1 More than a walk.
+We believe meaningful connection should be accessible to everyone. What started as a simple weekly walk has grown into a community where women find friendship, belonging, and a place to show up exactly as they are.
+As a nonprofit, we’re committed to keeping these opportunities free, welcoming, and available for years to come.
+Our weekly walks will remain free 🤍
+#3 Our Mission
+The mission of No Girl Walks Alone is to promote women’s safety, well-being, & community building through consistent, accessible walks that foster connection and belonging.
+[→/about/] Read our story →
+#3 Connect Offline
+Our walks are a chance to tuck your phone away, get outside, and connect without the noise of the digital world. Show up exactly as you are.
+[→/walk-with-us/] Find a walk →
+#3 Who Walks With Us
+Women of all ages, races, body types, and backgrounds
+Locals, newcomers, solo attendees, & friend groups
+First time walkers & weekly regulars
+#2 Start Your Journey
+There are many ways you can get involved and support our mission:
+[IMG alt= src=/nogirlwalksalone.com/wp-content/uploads/2025/10/NGWA-18.jpg]
+[→/walk-with-us/] Walks
+[IMG alt= src=/nogirlwalksalone.com/wp-content/uploads/2025/10/NGWA-18.jpg]
+[→/volunteer/] Volunteers
+[IMG alt= src=/nogirlwalksalone.com/wp-content/uploads/2025/10/NGWA-18.jpg]
+[→/sponsors/] Sponsors
+[IMG alt= src=/nogirlwalksalone.com/wp-content/uploads/2025/10/NGWA-18.jpg]
+[→/sponsors/] Brands & Partnerships
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved

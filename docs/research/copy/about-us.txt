@@ -1,0 +1,115 @@
+TITLE About Us &#8211; No Girl Walks Alone
+DESC About Us Our Story No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly walks. What started in 2022 as a simple invitation to get outside and meet new people has grown into something much bigger: a place where strangers become friends, connections happen naturally, and women find a sense… | OG None | IMG None
+
+[→/] 
+[button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data]
+[button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick" ]
+ [→https://nogirlwalksalone.com/about-us] About Us
+[→https://nogirlwalksalone.com/walk-with-us/] Walk With Us
+Get Involved
+[button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Get Involved submenu" class="wp-block-nav]
+[→https://nogirlwalksalone.com/volunteer/] Volunteer
+[→https://nogirlwalksalone.com/sponsors/] Sponsor
+[→/donate] Donate
+#2 About Us
+About Us
+#2 Our Story
+No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly walks. What started in 2022 as a simple invitation to get outside and meet new people has grown into something much bigger: a place where strangers become friends, connections happen naturally, and women find a sense of belonging in their city.
+We believe making friends as an adult doesn’t have to be complicated. Sometimes all it takes is showing up, stepping outside your comfort zone, and saying hello.
+Our walks aren’t about exercise, keeping pace, or showing up a certain way. They’re about good conversations, familiar faces, fresh air, and the little moments that remind us how meaningful human connection can be.
+Every week, we create space for women from all walks of life to come together, exactly as they are. Whether you’re new to Austin, navigating a new chapter, looking to make friends, or simply wanting to get outside, there’s a place for you here.
+Four years later, our mission remains simple: to make meaningful connection more accessible and remind women that no one has to navigate life alone.
+Come as you are. We can’t wait to meet you.
+#2 Meet The Team
+#3 Board Of Directors
+Founder & Executive Director
+#4 Maddie Scales
+Hometown — Franklin, TN
+“a feeling in my gut that I wasn’t the only one needing community.”
+In July 2022, I packed up my life in Oxford, Mississippi, and moved to Austin, ready for a fresh start. While I was excited for a new chapter, I quickly realized how much I missed the sense of belonging I’d left behind.
+Back in Oxford, I had experienced the magic of a community built around something simple: showing up. I found friendship, support, and a place where everyone was welcomed exactly as they were. I wanted to recreate that feeling in Austin.
+With a background in public health and a passion for bringing people together, I started No Girl Walks Alone with a simple idea: What if making friends could be as easy as going on a walk?
+I created an Instagram page, invited women to join me, and hoped someone would show up. They did. And they kept showing up.
+Four years later, No Girl Walks Alone has grown into a nonprofit bringing women together every week through free, welcoming walks. What started as my own search for connection has become something much bigger: a reminder that no matter where you are in life, you don’t have to navigate it alone..
+[→https://www.instagram.com/maddie.scales/] Connect With Me →
+Board Member
+Fundraising Committee
+#4 Megan Mooney
+Hometown — Seattle, WA
+[→https://www.instagram.com/meganpartymooney/] Connect With Me →
+Board Member
+Fundraising Committee
+#4 Katie McKie
+Hometown — Austin, TX
+[→https://www.instagram.com/katie_mckie34/] Connect With Me →
+#3 Volunteer Walk Leaders
+#4 Maria Bascou
+[→https://www.instagram.com/merii_bascou/] Connect With Me →
+#4 Chloe Britton
+[→https://www.instagram.com/chloebrittt/] Connect With Me →
+#4 Keanna Scott
+[→https://www.instagram.com/keanna.marie/] Connect With Me →
+#4 Yumi Doung
+[→https://www.instagram.com/du._.my/] Connect With Me →
+#4 Chelliece Connor
+[→https://www.instagram.com/chelliece.art/] Connect With Me →
+#4 Jess Licha
+[→https://www.instagram.com/jjlicha/] Connect With Me →
+#4 Martee Hathorn
+[→#] Connect With Me →
+#4 Kierra Brie
+[→https://www.instagram.com/kierrabrie/] Connect With Me →
+#4 Apoorva Pillutla
+[→https://www.instagram.com/apillutla/] Connect With Me →
+#4 Chelsea Pendleton
+[→https://nogirlwalksalone.com/] Connect With Me →
+#4 Mukta Valluru
+[→https://nogirlwalksalone.com/] Connect With Me →
+#4 Yarely Ortiz
+[→https://nogirlwalksalone.com] Connect With Me →
+#4 Srividya Prakhya
+[→https://nogirlwalksalone.com/] Connect With Me →
+#4 Open Position
+[→https://nogirlwalksalone.com/volunteer/] Apply Here →
+#3 Marketing Volunteer Committee
+#4 Riana Bodine
+[→https://www.instagram.com/thisisriana/] Connect With Me →
+#4 Tori Serna
+[→https://www.instagram.com/toriserna_/] Connect With Me →
+#4 Miranda Garza 
+[→https://www.instagram.com/mirandagarzal/] Connect With Me →
+#4 Samhita Miriyala
+[→https://www.instagram.com/samhitamiriyala/] Connect With Me →
+#4 Caitlin Hunt
+[→https://www.instagram.com/caitlin.hunt06/] Connect With Me →
+#4 Mackenzie Munnerlyn
+[→https://www.instagram.com/mackenzie.skyyy/] Connect With Me →
+Get involved
+#2 Volunteer with us
+No Girl Walks Alone wouldn’t be what it is without the people who show up week after week, behind the scenes and beside one another. Our volunteers are the heartbeat of this community, turning ideas into action and helping every walk, event, and initiative come to life. We’re endlessly grateful for the time, care, and energy they pour into making this mission real.
+If you’re inspired to get involved, visit our [→https://nogirlwalksalone.com/volunteer/] Volunteer page to learn more about volunteer opportunities. Or, if you’d like to support our work in another way, head to the [→https://nogirlwalksalone.com/donate/] Donate page to help us keep building spaces where women never have to walk alone.
+[IMG alt= src=ogirlwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP.jpg]
+[IMG alt= src=nogirlwalksalone.com/wp-content/uploads/2024/11/img_1491.jpg]
+[IMG alt= src=nogirlwalksalone.com/wp-content/uploads/2025/09/img_1469.jpg]
+[IMG alt= src=ogirlwalksalone.com/wp-content/uploads/2025/10/NGWA-70-1.jpg]
+[IMG alt= src=rlwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-94.jpg]
+[IMG alt= src=rlwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-99.jpg]
+[IMG alt= src=lwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-111.jpg]
+[IMG alt= src=lwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-140.jpg]
+[IMG alt= src=lwalksalone.com/wp-content/uploads/2025/10/NGWAGROUP-186.jpg]
+#2 Walk With Us!
+Every week.
+Every Wednesday.
+We can’t wait to meet you!
+Connect
+[→https://www.tiktok.com/@nogirlwalksalone] Tiktok
+[→https://www.instagram.com/nogirlwalksalone/] Instagram
+[→mailto:nogirlwalksalone@gmail.com] Email
+Site
+[→/about-us/] About Us
+[→/walk-with-us/] Walk With Us
+[→/volunteer/] Volunteer
+[→/sponsors/] Sponsor
+[→/donate/] Donate
+©2025 No Girl Walks Alone
+All Rights Reserved
