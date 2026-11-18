@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
+import { NewsletterModal } from '@/components/newsletter-modal';
 import { Photo } from '@/components/photo';
 import { WalkingPath } from '@/components/walking-path';
 import { Button } from '@/components/ui/button';
@@ -253,6 +254,8 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      <NewsletterModal />
     </>
   );
 }
