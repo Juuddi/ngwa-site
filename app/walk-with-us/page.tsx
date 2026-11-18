@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Faq } from '@/components/faq';
 import { PageHero } from '@/components/page-hero';
 import { Section, SectionIntro } from '@/components/section';
+import { SweatpalsEvents } from '@/components/sweatpals-events';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { siteEmail, siteName, siteUrl } from '@/lib/site';
@@ -97,8 +98,12 @@ export default function WalkWithUsPage() {
         </dl>
       </section>
 
-      {/* Meeting spot. */}
+      {/* Upcoming walks (embedded from Sweatpals), then the meeting spot. */}
       <Section innerClassName="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div id="upcoming" className="flex scroll-mt-24 flex-col gap-10 lg:col-span-2">
+          <SectionIntro eyebrow="RSVP" title="Upcoming walks" />
+          <SweatpalsEvents />
+        </div>
         <a
           href={weeklyWalk.spot.mapsUrl}
           target="_blank"
