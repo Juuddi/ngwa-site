@@ -61,7 +61,12 @@ const journeys = [
   { title: 'Walks', note: 'Lace up and show up', href: '/walk-with-us', tone: 'bg-pink text-charcoal' },
   { title: 'Volunteers', note: 'Lead, welcome, sweep', href: '/volunteer', tone: 'bg-charcoal text-cream' },
   { title: 'Sponsors', note: 'Keep walks free', href: '/sponsors', tone: 'bg-clay text-charcoal' },
-  { title: 'Brands & Partnerships', note: 'Reach 45k+ women', href: '/sponsors', tone: 'bg-berry text-cream' },
+  {
+    title: 'Brands & Partnerships',
+    note: 'Reach 45k+ women',
+    href: '/brand-partnerships',
+    tone: 'bg-berry text-cream',
+  },
 ] as const;
 
 // The root layout already carries the home metadata, so this page exports none.

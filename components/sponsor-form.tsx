@@ -6,13 +6,13 @@ import { siteEmail } from '@/lib/site';
 
 // No mail backend yet, so submitting opens a pre-filled email to NGWA. Swap the handler for a server action
 // (e.g. Resend) when one is set up; the fields match the WordPress form (Name*, Email*, Message).
-export function SponsorForm() {
+export function SponsorForm({ topic = 'Sponsorship inquiry' }: { topic?: string }) {
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const subject = `Sponsorship inquiry from ${data.get('name')}`;
+    const subject = `${topic} from ${data.get('name')}`;
     const body = `${data.get('message') || ''}\n\n${data.get('name')} · ${data.get('email')}`;
     window.location.href = `mailto:${siteEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);

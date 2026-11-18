@@ -58,6 +58,14 @@ export const navEntries: readonly NavEntry[] = [
     changeFrequency: 'monthly',
     priority: 0.7,
   },
+  {
+    path: '/brand-partnerships',
+    label: 'Brands',
+    title: 'Brand partnerships',
+    description: 'Put your brand in the hands of Austin women through community activations at our weekly walks.',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  },
 ];
 
 // The header CTA. Not in the nav list, but a full page with its own metadata and OG card.
