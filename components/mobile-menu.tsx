@@ -6,8 +6,9 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
-import { donateEntry, navEntries } from '@/lib/nav';
+import { donateEntry, isNavGroup, navItems, type NavEntry } from '@/lib/nav';
 import { siteLinks } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 // Full-screen pink sheet below `lg`. Closes on link click and on Escape, and locks page scroll while open.
 // Portaled to <body> because the header's backdrop-filter would otherwise contain a fixed child.
@@ -25,6 +26,18 @@ export function MobileMenu() {
       document.documentElement.style.overflow = '';
     };
   }, [open]);
+
+  const link = (entry: NavEntry, className: string) => (
+    <Link
+      key={entry.path}
+      href={entry.path}
+      aria-current={pathname === entry.path ? 'page' : undefined}
+      onClick={() => setOpen(false)}
+      className={cn(className, 'aria-[current=page]:underline')}
+    >
+      {entry.label}
+    </Link>
+  );
 
   return (
     <div className="lg:hidden">
@@ -46,7 +59,7 @@ export function MobileMenu() {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="on-pink fixed inset-0 z-50 flex flex-col justify-between bg-pink px-6 pt-28 pb-10 text-charcoal animate-in fade-in slide-in-from-top-4 duration-300"
+              className="on-pink fixed inset-0 z-50 flex flex-col justify-between gap-10 overflow-y-auto bg-pink px-6 pt-28 pb-10 text-charcoal animate-in fade-in slide-in-from-top-4 duration-300"
             >
               <Button
                 variant="ghost"
@@ -59,17 +72,20 @@ export function MobileMenu() {
                 <XIcon className="size-6" />
               </Button>
               <nav aria-label="Mobile" className="flex flex-col gap-2">
-                {navEntries.map(entry => (
-                  <Link
-                    key={entry.path}
-                    href={entry.path}
-                    aria-current={pathname === entry.path ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
-                    className="font-heading text-5xl leading-tight aria-[current=page]:underline"
-                  >
-                    {entry.label}
-                  </Link>
-                ))}
+                {navItems.map(item =>
+                  isNavGroup(item) ? (
+                    <div key={item.label} className="flex flex-col gap-3">
+                      <p className="font-heading text-5xl leading-tight">{item.label}</p>
+                      <ul className="flex flex-col gap-2 border-l-2 border-charcoal/30 pl-5">
+                        {item.entries.map(entry => (
+                          <li key={entry.path}>{link(entry, 'text-xl font-medium')}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    link(item, 'font-heading text-5xl leading-tight')
+                  )
+                )}
               </nav>
               <div className="flex flex-col gap-8">
                 <Button

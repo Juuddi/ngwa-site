@@ -60,7 +60,12 @@ const rows = [
 const journeys = [
   { title: 'Walks', note: 'Lace up and show up', href: '/walk-with-us', tone: 'bg-pink text-charcoal' },
   { title: 'Volunteers', note: 'Lead, welcome, sweep', href: '/volunteer', tone: 'bg-charcoal text-cream' },
-  { title: 'Sponsors', note: 'Keep walks free', href: '/sponsors', tone: 'bg-clay text-charcoal' },
+  {
+    title: 'Local Partnerships',
+    note: 'For Austin businesses',
+    href: '/local-partnerships',
+    tone: 'bg-clay text-charcoal',
+  },
   {
     title: 'Brands & Partnerships',
     note: 'Reach 45k+ women',

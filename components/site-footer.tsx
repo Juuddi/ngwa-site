@@ -2,10 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { donateEntry, navEntries } from '@/lib/nav';
+import { donateEntry, isNavGroup, navItems, type NavEntry, type NavGroup } from '@/lib/nav';
 import { siteEmail, siteLinks, siteName } from '@/lib/site';
 
 const linkClass = 'transition-colors hover:text-pink';
+
+// "Site" holds the top-level pages; each nav dropdown gets a column of its own.
+const columns: readonly NavGroup[] = [
+  { label: 'Site', entries: [...navItems.filter((item): item is NavEntry => !isNavGroup(item)), donateEntry] },
+  ...navItems.filter(isNavGroup),
+];
 
 export function SiteFooter() {
   return (
@@ -24,7 +30,7 @@ export function SiteFooter() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 border-t border-cream/15 pt-12 md:grid-cols-[1fr_auto_auto] md:gap-20">
+        <div className="grid grid-cols-2 gap-10 border-t border-cream/15 pt-12 md:grid-cols-[1fr_auto_auto_auto] md:gap-20">
           <Image
             src="/ngwa-logo.png"
             alt={siteName}
@@ -49,18 +55,20 @@ export function SiteFooter() {
               </li>
             </ul>
           </div>
-          <div className="flex flex-col gap-4">
-            <p className="eyebrow text-cream/50">Site</p>
-            <ul className="flex flex-col gap-2">
-              {[...navEntries, donateEntry].map(entry => (
-                <li key={entry.path}>
-                  <Link href={entry.path} className={linkClass}>
-                    {entry.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {columns.map(column => (
+            <div key={column.label} className="flex flex-col gap-4">
+              <p className="eyebrow text-cream/50">{column.label}</p>
+              <ul className="flex flex-col gap-2">
+                {column.entries.map(entry => (
+                  <li key={entry.path}>
+                    <Link href={entry.path} className={linkClass}>
+                      {entry.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs tracking-widest text-cream/50 uppercase">

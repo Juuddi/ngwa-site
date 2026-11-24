@@ -17,7 +17,8 @@ using an API you have not seen in this repo. Cache Components is on, so do not e
 
 ## Step 1: Register the page
 
-Add a `NavEntry` to `navEntries` in `lib/nav.ts`, in the position it should appear in the header:
+Add a `NavEntry` to `navItems` in `lib/nav.ts`, in the position it should appear in the header (or inside a group's
+`entries` to put it in that dropdown):
 
 ```ts
 {
@@ -30,7 +31,7 @@ Add a `NavEntry` to `navEntries` in `lib/nav.ts`, in the position it should appe
 },
 ```
 
-If the page should exist but stay out of the header, add it to `allEntries` without adding it to `navEntries`.
+If the page should exist but stay out of the header, add it to `unlistedEntries` instead of `navItems`.
 
 ## Step 2: Page — `app/<slug>/page.tsx`
 
