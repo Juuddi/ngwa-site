@@ -166,7 +166,27 @@
   }
 }
 
-/* Slow drift for the hero's walking-path line and marquee. */
+/* The hero's next-walk ticket: sits at its --tilt, slaps on after --delay, and lifts a corner on hover. */
+.sticker {
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: sticker-slap 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) var(--delay, 0s) backwards;
+}
+.sticker:hover {
+  rotate: calc(var(--tilt, 0deg) * -0.4);
+  scale: 1.05;
+}
+@keyframes sticker-slap {
+  from {
+    opacity: 0;
+    scale: 1.7;
+    rotate: calc(var(--tilt, 0deg) + 16deg);
+  }
+}
+
+/* Draw-in for the walking-path line on inner page heroes. */
 @keyframes path-draw {
   from {
     stroke-dashoffset: var(--path-length, 2000);

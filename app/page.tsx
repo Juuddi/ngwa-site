@@ -5,7 +5,6 @@ import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
 import { NewsletterModal } from '@/components/newsletter-modal';
 import { Photo } from '@/components/photo';
-import { WalkingPath } from '@/components/walking-path';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { upcomingWalks, weeklyWalk } from '@/lib/walks';
@@ -95,24 +94,14 @@ export default function HomePage() {
         </video>
         <div
           aria-hidden
-          className="absolute inset-0 -z-20 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/45"
+          className="absolute inset-0 -z-20 bg-gradient-to-t from-charcoal/95 via-charcoal/55 to-charcoal/15"
         />
-        <WalkingPath className="absolute inset-0 -z-10 size-full" />
         <div
           aria-hidden
           className="absolute -right-24 -bottom-40 -z-20 size-[38rem] rounded-full bg-pink/25 blur-[120px]"
         />
-        <Image
-          src="/ngwa-logo.png"
-          alt=""
-          width={420}
-          height={420}
-          priority
-          className="absolute top-24 right-6 -z-10 hidden size-56 animate-[spin_60s_linear_infinite] rounded-full lg:block xl:right-16 xl:size-72"
-        />
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 pt-40 pb-16 md:px-8 md:pb-24">
-          <p className="eyebrow text-pink">No Girl Walks Alone · Austin, TX</p>
-          <h1 className="max-w-5xl text-[clamp(3.25rem,8.5vw,8rem)] leading-[0.92] lg:max-w-[min(64rem,72%)]">
+          <h1 className="max-w-5xl text-[clamp(3.25rem,8.5vw,8rem)] leading-[0.92] [text-shadow:0_2px_28px_rgb(43_37_32/0.5)] lg:max-w-[min(64rem,72%)]">
             Bringing women together from all <em>walks</em> of life
           </h1>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -128,19 +117,23 @@ export default function HomePage() {
               href={nextWalk.rsvp}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-2xl border border-cream/20 bg-cream/5 p-4 pr-5 backdrop-blur-sm transition-colors hover:border-pink"
+              className="sticker flex w-fit items-stretch rounded-2xl bg-cream text-charcoal shadow-[0_14px_24px_-8px_rgb(0_0_0/0.5)] outline-offset-4 outline-pink [--delay:800ms] [--tilt:3deg] focus-visible:outline-3"
             >
-              <span className="relative flex size-3">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-pink opacity-75" />
-                <span className="relative inline-flex size-3 rounded-full bg-pink" />
-              </span>
-              <span className="flex flex-col">
-                <span className="eyebrow text-cream/60">Next walk</span>
-                <span className="font-heading text-xl">
-                  {nextWalk.date} · {weeklyWalk.time}
+              <span className="flex flex-col gap-0.5 py-3 pr-5 pl-5">
+                <span className="flex items-center gap-2 text-sm font-semibold text-berry">
+                  <span className="relative flex size-2.5">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-pink opacity-75" />
+                    <span className="relative inline-flex size-2.5 rounded-full bg-pink" />
+                  </span>
+                  Next walk
+                </span>
+                <span className="font-heading text-2xl leading-tight">
+                  {nextWalk.date}, {weeklyWalk.time}
                 </span>
               </span>
-              <ArrowUpRightIcon className="size-5 text-cream/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
+              <span className="flex items-center gap-1 border-l-2 border-dashed border-charcoal/25 px-4 font-semibold">
+                RSVP <ArrowUpRightIcon className="size-4.5" />
+              </span>
             </a>
           </div>
         </div>
