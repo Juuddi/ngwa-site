@@ -1,10 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { HeaderCta } from '@/components/header-cta';
 import { HeaderFrame } from '@/components/header-frame';
+import { MainNav } from '@/components/main-nav';
 import { MobileMenu } from '@/components/mobile-menu';
-import { NavLink } from '@/components/nav-link';
-import { Button } from '@/components/ui/button';
-import { donateEntry, navEntries } from '@/lib/nav';
 import { siteName } from '@/lib/site';
 
 // Every page opens on a dark band, so the header starts transparent with cream type and turns into a frosted
@@ -23,15 +22,9 @@ export function SiteHeader() {
             className="size-12 rounded-full bg-white transition-transform duration-700 hover:rotate-[360deg] md:size-14"
           />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-          {navEntries.map(entry => (
-            <NavLink key={entry.path} entry={entry} />
-          ))}
-        </nav>
+        <MainNav />
         <div className="flex items-center gap-2">
-          <Button size="lg" className="px-5" render={<Link href={donateEntry.path} />} nativeButton={false}>
-            {donateEntry.label}
-          </Button>
+          <HeaderCta />
           <MobileMenu />
         </div>
       </div>

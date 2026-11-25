@@ -15,6 +15,13 @@ export type NavEntry = {
   priority?: number;
 };
 
+/** A header dropdown: a label that opens a list of pages. It is not a page itself. */
+export type NavGroup = { label: string; entries: readonly NavEntry[] };
+
+export type NavItem = NavEntry | NavGroup;
+
+export const isNavGroup = (item: NavItem): item is NavGroup => 'entries' in item;
+
 export const homeEntry: NavEntry = {
   path: '/',
   label: 'Home',
@@ -24,11 +31,13 @@ export const homeEntry: NavEntry = {
   priority: 1,
 };
 
-// Pages that appear in the header, in order.
-export const navEntries: readonly NavEntry[] = [
+// The navigation, in order: the header, the mobile menu, and the footer all render from this list. A NavGroup
+// becomes a dropdown in the header, an indented list in the mobile menu, and its own column in the footer.
+export const navItems: readonly NavItem[] = [
+  homeEntry,
   {
     path: '/about',
-    label: 'About',
+    label: 'About Us',
     title: 'About us',
     description: 'How a simple weekly walk in Austin grew into a nonprofit community where no woman walks alone.',
     changeFrequency: 'monthly',
@@ -43,28 +52,34 @@ export const navEntries: readonly NavEntry[] = [
     priority: 0.9,
   },
   {
-    path: '/volunteer',
-    label: 'Volunteer',
-    title: 'Volunteer',
-    description: 'Lead walks, plan events, or tell our story. No Girl Walks Alone is run entirely by volunteers.',
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  },
-  {
-    path: '/sponsors',
-    label: 'Sponsor',
-    title: 'Sponsor a walk',
-    description: 'Partner with a community built around wellness, connection, and empowering women in Austin.',
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  },
-  {
-    path: '/brand-partnerships',
-    label: 'Brands',
-    title: 'Brand partnerships',
-    description: 'Put your brand in the hands of Austin women through community activations at our weekly walks.',
-    changeFrequency: 'monthly',
-    priority: 0.7,
+    label: 'Get Involved',
+    entries: [
+      {
+        path: '/volunteer',
+        label: 'Volunteer',
+        title: 'Volunteer',
+        description: 'Lead walks, plan events, or tell our story. No Girl Walks Alone is run entirely by volunteers.',
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
+      {
+        path: '/brand-partnerships',
+        label: 'Brand Partnerships',
+        title: 'Brand partnerships',
+        description:
+          'Meet hundreds of women face to face. Partner with our weekly walks for sampling, activations and events.',
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
+      {
+        path: '/local-partnerships',
+        label: 'Local Partnerships',
+        title: 'Local partnerships',
+        description: 'Ways for Austin businesses and nonprofits to partner with us, plus our local guide to the city.',
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
+    ],
   },
 ];
 
@@ -108,7 +123,10 @@ export const unlistedEntries: readonly NavEntry[] = [
 ];
 
 // Every page linked from the site's navigation.
-export const listedEntries: readonly NavEntry[] = [homeEntry, ...navEntries, donateEntry];
+export const listedEntries: readonly NavEntry[] = [
+  ...navItems.flatMap(item => (isNavGroup(item) ? item.entries : [item])),
+  donateEntry,
+];
 
 export const allEntries: readonly NavEntry[] = [...listedEntries, ...unlistedEntries];
 

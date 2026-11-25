@@ -19,12 +19,13 @@ const nextConfig: NextConfig = {
     return [
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/walk-faq', destination: '/walk-with-us#faq', permanent: true },
-      { source: '/sponsoring-faq', destination: '/sponsors#faq', permanent: true },
+      { source: '/sponsors', destination: '/brand-partnerships', permanent: true },
+      { source: '/sponsoring-faq', destination: '/brand-partnerships#faq', permanent: true },
       { source: '/walking-education-series', destination: '/events', permanent: true },
       { source: '/blog', destination: '/journal', permanent: true },
       { source: '/testimonials', destination: '/about', permanent: true },
       { source: '/testimonial/:slug*', destination: '/about', permanent: true },
-      { source: '/community-guide', destination: '/', permanent: true },
+      { source: '/community-guide', destination: '/local-partnerships#guide', permanent: true },
       { source: '/team/:slug*', destination: '/about', permanent: true },
       ...posts.map(post => ({ source: post.legacyPath, destination: `/journal/${post.slug}`, permanent: true })),
     ];
