@@ -5,6 +5,7 @@ import { BrandInquiryForm } from '@/components/brand-inquiry-form';
 import { Faq } from '@/components/faq';
 import { Marquee } from '@/components/marquee';
 import { PageHero } from '@/components/page-hero';
+import { type CaseStudy, PartnerCarousel } from '@/components/partner-carousel';
 import { Section, SectionIntro } from '@/components/section';
 import { StatBar } from '@/components/stat-bar';
 import { Button } from '@/components/ui/button';
@@ -26,7 +27,7 @@ const tbd = {
 };
 
 // Wordmarks until NGWA supplies one-color logo files. Each brand must OK being listed before launch.
-const brands = ['Chewy Vet Care', 'Pepsi', 'Aston Martin F1', 'Grace & Stella'];
+const brands = ['Chewy Vet Care', 'Pepsi', 'Aston Martin F1', 'Grace & Stella', 'NOBULL'];
 
 const stats = [
   { value: '10,000+', label: 'women reached in person' },
@@ -77,8 +78,42 @@ const ways = [
   },
 ];
 
-// TBD (client): a photo, the brand's logo, and a results line (attendees / reach / units) for each.
-const caseStudies = [
+// TBD (client): Maddie is rewriting this copy. Still missing: photos for Chewy, Grace & Stella and NOBULL, logos
+// for all but Aston Martin, copy for NOBULL, and a results line (attendees / reach / units) for each.
+const caseStudies: readonly CaseStudy[] = [
+  {
+    tag: 'Custom event',
+    name: 'Aston Martin Aramco Formula One Team',
+    logo: { src: '/logos/aston-martin-wide.png', width: 2560, height: 1039 },
+    body: (
+      <>
+        A fully custom event, separate from our regular walks. We managed outside vendors, including a{' '}
+        <strong>matcha cart</strong>, and the team brought one of their <strong>Formula One cars</strong> on-site for
+        our community to experience.
+      </>
+    ),
+    points: ['Custom standalone event', 'Vendor management', 'On-site car display'],
+    photos: [
+      {
+        src: '/photos/partner-aston-martin-car.jpg',
+        alt: 'Walkers gathered around the Aston Martin Aramco Formula One car on display before the walk',
+        wide: true,
+      },
+      {
+        src: '/photos/partner-aston-martin-skyline.jpg',
+        alt: 'A large group photo of the race-week walk at night with the downtown Austin skyline behind',
+        wide: true,
+      },
+    ],
+    links: [
+      {
+        label: 'Read the Aston Martin F1 feature',
+        href: 'https://www.astonmartinf1.com/en-GB/news/feature/i-am-austin-for-the-new-generation-of-fans',
+      },
+      { label: 'See the group photo', href: 'https://www.instagram.com/p/DevcviSBArL/' },
+      { label: 'Aston Martin F1 on X', href: 'https://x.com/AstonMartinF1/status/2112982818037084329' },
+    ],
+  },
   {
     tag: 'Multi-walk partnership',
     name: 'Chewy Vet Care',
@@ -89,6 +124,11 @@ const caseStudies = [
       </>
     ),
     points: ['4 walks', 'On-site tabling + brand ambassadors', 'Swag bags', 'Social promotion'],
+    links: [
+      { label: 'Watch the reel', href: 'https://www.instagram.com/reel/DGMGianBaAK/' },
+      { label: 'See the post', href: 'https://www.instagram.com/p/DUjBUzOgXyJ/' },
+      { label: 'See another post', href: 'https://www.instagram.com/p/DX7oB2wB7FX/' },
+    ],
   },
   {
     tag: 'Product sampling + content',
@@ -100,18 +140,10 @@ const caseStudies = [
       </>
     ),
     points: ['Summer walk', 'New product sampling', 'Original content delivered to the brand'],
-  },
-  {
-    tag: 'Custom event',
-    name: 'Aston Martin Aramco Formula One Team',
-    body: (
-      <>
-        A fully custom event, separate from our regular walks. We managed outside vendors, including a{' '}
-        <strong>matcha cart</strong>, and the team brought one of their <strong>Formula One cars</strong> on-site for
-        our community to experience.
-      </>
-    ),
-    points: ['Custom standalone event', 'Vendor management', 'On-site car display'],
+    photos: [
+      { src: '/photos/partner-pepsi-cooler.jpg', alt: 'A cooler of iced Pepsi Prebiotic Cola cans with an NGWA cap' },
+      { src: '/photos/partner-pepsi-walker.jpg', alt: 'A smiling walker holds up a Pepsi can on the downtown trail' },
+    ],
   },
   {
     tag: 'Brand-hosted walk',
@@ -123,6 +155,11 @@ const caseStudies = [
       </>
     ),
     points: ['Dedicated Saturday walk', 'Fully branded experience'],
+  },
+  {
+    tag: 'Brand collab',
+    name: 'NOBULL',
+    links: [{ label: 'Watch the reel', href: 'https://www.instagram.com/reel/DC2VBeHyJaY/' }],
   },
 ];
 
@@ -269,22 +306,24 @@ export default function BrandPartnershipsPage() {
 
       <Section id="past-partnerships" className="bg-muted">
         <SectionIntro eyebrow="Past partnerships" title="What we’ve built with brands" />
-        <ul className="grid gap-4 lg:grid-cols-2">
-          {caseStudies.map(study => (
-            <li key={study.name} className="flex flex-col gap-5 rounded-3xl bg-card p-6 ring-1 ring-border md:p-10">
-              <p className="eyebrow text-berry dark:text-pink">{study.tag}</p>
-              <h3 className="text-4xl leading-tight">{study.name}</h3>
-              <p className="text-lg leading-relaxed text-muted-foreground">{study.body}</p>
-              <ul className="flex flex-wrap gap-2">
-                {study.points.map(point => (
-                  <li key={point} className="rounded-full bg-muted px-4 py-1.5 text-sm font-medium">
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+        <PartnerCarousel studies={caseStudies} />
+        <figure className="flex flex-col gap-4 border-l-4 border-pink pl-6 md:pl-8">
+          <p className="eyebrow text-muted-foreground">As seen in</p>
+          <blockquote className="font-heading text-2xl leading-snug md:text-3xl">
+            &ldquo;No Girl Walks Alone is an Austin community built around connection and showing up as you are.&rdquo;
+          </blockquote>
+          <figcaption className="text-muted-foreground">
+            <a
+              href="https://www.astonmartinf1.com/en-GB/news/feature/i-am-austin-for-the-new-generation-of-fans"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-2 underline-offset-4"
+            >
+              Aston Martin Aramco F1 Team, &ldquo;I / AM Austin&rdquo; race-week feature
+            </a>
+            , October 2026
+          </figcaption>
+        </figure>
       </Section>
 
       <Section className="bg-charcoal text-cream" innerClassName="items-center text-center">
