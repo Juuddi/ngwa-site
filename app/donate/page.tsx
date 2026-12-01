@@ -1,17 +1,19 @@
 import { ArrowDownIcon, CheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import { DonationForm, GiveButton } from '@/components/donation-form';
+import { JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
 import { Section, SectionIntro } from '@/components/section';
 import { StatBar } from '@/components/stat-bar';
+import { StoryGlobe } from '@/components/story-globe';
 import { Button } from '@/components/ui/button';
 import { campaign, getCampaignRaised } from '@/lib/donations';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { siteEmail, siteName } from '@/lib/site';
 import { founder } from '@/lib/team';
 
-// Built from NGWA's Donate page brief: the end-of-year 2026 / 2027 Foundation campaign.
+// Built from NGWA's Donate page brief and the client's walkthrough: The Next Mile, the 2027 campaign.
 
 const page = navEntry('/donate');
 
@@ -24,63 +26,80 @@ const tbd = {
   majorGiftsLink: `mailto:${siteEmail}`, // "Let's Talk": an email address or a calendar booking link
 };
 
-// TBD (client): confirm the exact walk count, and keep "never cancelled" only if it is true.
 const stats = [
-  { value: '4.5 years', label: 'of weekly walks' },
-  { value: '230+', label: 'Wednesdays, never cancelled' },
+  { value: '4+ years', label: 'of weekly walks' },
+  { value: '200+', label: 'Wednesday walks' },
   { value: '10,000+', label: 'women reached' },
-  { value: '$0', label: 'in operating funding' },
+  { value: '∞', label: 'connections made' },
 ];
 
-// TBD (client): all amounts are working estimates. They must add up to campaign.goal.
-const budget = [
+// The two founding gift levels. A bullet set to null is still bracketed in the client's copy and stays hidden.
+const founding = [
   {
-    amount: 40_000,
-    title: 'Leadership & Staffing',
-    body: 'A modest salary for our founder, so leading this organization stops being an unpaid second job.',
+    amount: '$100,000',
+    title: 'Founding Partner',
+    summary:
+      'One partner. One year. One shared mission. Fund our full 2027 campaign as an individual, family, foundation or company.',
+    perks: [
+      <>
+        Recognition as the <strong className="text-cream">Founding Partner of {siteName}</strong> throughout 2027
+      </>,
+      <>
+        <strong className="text-cream">A co-created 2027 initiative:</strong> we&apos;ll design a mission-aligned event
+        or program together, built around your goals and our community
+      </>,
+      null, // TBD (client): "Recognition at our walks, on our website and in our communications"
+      <>A direct line to our founder as we plan what&apos;s next</>,
+    ],
   },
   {
-    amount: 12_000,
-    title: 'Walk Leader Stipends',
-    body: 'Paying the women who lead our walks every week, rain or shine. They’ve done it for free long enough.',
+    amount: '$10,000+',
+    title: 'Founding Circle',
+    summary: 'A small, invite-only group of supporters who help us reach our 2027 goal.',
+    perks: [
+      <>
+        An invitation to our <strong className="text-cream">annual Founding Circle celebration</strong>, a private
+        gathering with our team and fellow founding supporters
+      </>,
+      <>
+        A seat at our <strong className="text-cream">yearly Founding Circle roundtable</strong> to share your
+        perspective as we plan the year ahead
+      </>,
+      <>First look at new walks, cities and initiatives before they&apos;re announced</>,
+      <>
+        Recognition as a founding supporter <em>(optional)</em>
+      </>,
+    ],
+  },
+];
+
+const goals = [
+  {
+    title: 'A Team to Grow With',
+    body: 'Supporting the people who make every walk happen.',
+    items: ['Walk leader stipends', 'Our first paid team roles', 'Safety and first-aid training'],
   },
   {
-    amount: 12_000,
-    title: 'A Home Base',
-    body: 'Our first office or workspace. No more kitchen floors. A place to plan, meet and grow.',
+    title: 'Walks Done Right',
+    body: 'Keeping every walk safe, legal and covered.',
+    items: [
+      'Legal, accounting and compliance',
+      'City event permits',
+      'Liability insurance',
+      'Equipment and walk materials',
+    ],
   },
   {
-    amount: 8_000,
-    title: 'Legal, Accounting & Compliance',
-    body: 'An accountant, a lawyer, annual nonprofit filings. The unglamorous work that keeps us trustworthy and protected.',
-  },
-  {
-    amount: 8_000,
-    title: 'Technology & Website',
-    body: 'Website development, domains, email and donor software, design tools. The digital backbone of everything we do.',
-  },
-  {
-    amount: 7_000,
-    title: 'Event Permits & Insurance',
-    body: 'City permits and liability insurance so every walk is legal, safe and covered.',
-  },
-  {
-    amount: 5_000,
-    title: 'Safety & Training',
-    body: 'CPR/first-aid certification and training for walk leaders.',
-  },
-  { amount: 5_000, title: 'Community Outreach', body: 'Reaching more women who need this community.' },
-  {
-    amount: 3_000,
-    title: 'Equipment & Materials',
-    body: 'First-aid kits, signage, walk leader gear and supplies for team meetings.',
+    title: 'Room to Grow',
+    body: 'The space and tools to reach more women.',
+    items: ['Our first office or workspace', 'Technology and website', 'Community outreach'],
   },
 ];
 
 const costs = [
   ['City permits', ' for group gatherings in public spaces'],
   ['Liability insurance', ' for every event'],
-  ['Legal and accounting fees', ' just to stay a compliant nonprofit'],
+  ['Legal and accounting fees', ' to stay a compliant nonprofit'],
   ['Software subscriptions', ' to email you, manage RSVPs and process donations'],
   ['Website hosting and development', ' to keep everything running'],
 ] as const;
@@ -95,6 +114,33 @@ const gifts = [
   { amount: 5000, impact: 'Covers our legal and compliance needs for the year' },
 ];
 
+const note = {
+  entries: [
+    `I started ${siteName} because I wanted women to feel safe, seen and connected. I never expected more than 10,000 of them to show up.`,
+    'This community has grown beyond anything I imagined, built by an incredible team of volunteers who show up every single week.',
+    'Now it’s time to build the team and support this community deserves, so we can reach more women in more places. I’d love for you to be part of it.',
+  ],
+  signoff: 'xo, Maddie',
+};
+
+const quotes = [
+  {
+    quote:
+      'I didn’t have any friends when I moved to Austin. One year later, these girls are my best friends, and I even met my roommate through the walks.',
+    by: 'Jackie, 25',
+  },
+  {
+    quote:
+      'I’m very shy when it comes to making friends. For as long as I’d lived here, I felt very alone. Honestly, now I don’t.',
+    by: 'Ams, 24',
+  },
+  {
+    quote:
+      'I went alone, and it was so fun to just start chatting and meet people from all different walks of life, from all over the country and the world.',
+    by: 'Maddie, 23',
+  },
+];
+
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 const tile =
   'flex items-baseline gap-5 rounded-3xl bg-card p-5 ring-1 ring-border transition-colors hover:bg-pink hover:text-charcoal md:p-6';
@@ -105,19 +151,22 @@ export default async function DonatePage() {
   return (
     <>
       <PageHero
-        eyebrow="The 2027 Foundation campaign"
-        title="10,000+ women have walked with us. We’ve never had an operating budget."
+        eyebrow="The Next Mile · Our 2027 campaign"
+        title="Thousands of women found their people here. We’re just getting started."
         image={{ src: '/photos/hero-donate.jpg' }}
       >
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
-          For 4.5 years, {siteName} has hosted a free walk{' '}
-          <strong className="text-cream">every single Wednesday</strong>, with no salaries, no office and no funding.
-          Now we&apos;re raising <strong className="text-cream">$100,000 to build the foundation for 2027</strong> and
-          everything that comes after.
+          Since 2022, {siteName} has brought <strong className="text-cream">more than 10,000 women</strong> together,
+          every single Wednesday, led entirely by volunteers. In 2027, we&apos;re raising{' '}
+          <strong className="text-cream">{usd(campaign.goal)}</strong> to build the team and support that will carry
+          this community into its next chapter.
         </p>
-        <div>
+        <div className="flex flex-wrap gap-3">
           <Button size="xl" render={<a href="#give" />} nativeButton={false}>
-            Donate now <ArrowDownIcon />
+            Walk the next mile with us <ArrowDownIcon data-icon="inline-end" />
+          </Button>
+          <Button size="xl" variant="onDark" render={<a href="#founding" />} nativeButton={false}>
+            Become a Founding Partner
           </Button>
         </div>
       </PageHero>
@@ -127,67 +176,112 @@ export default async function DonatePage() {
       </section>
 
       <Section innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <SectionIntro eyebrow="Behind the curtain" title="What you don’t see from the outside" />
+        <div className="flex flex-col gap-10">
+          <SectionIntro eyebrow="Where we are" title="Built by volunteers. Ready for more." />
+          <figure className="flex flex-col gap-4">
+            <div className="grid grid-cols-2 gap-3">
+              <Photo
+                src="/photos/alumni-06.jpg"
+                alt="Five volunteers smiling together before a walk"
+                sizes="(min-width: 1024px) 22vw, 50vw"
+                className="aspect-[4/5]"
+              />
+              <Photo
+                src="/photos/donate-volunteers-night.jpg"
+                alt="Volunteers cheering on a night walk"
+                sizes="(min-width: 1024px) 22vw, 50vw"
+                className="aspect-[4/5]"
+              />
+            </div>
+            <figcaption className="eyebrow text-muted-foreground">
+              Some of the volunteers who make every walk happen.
+            </figcaption>
+          </figure>
+        </div>
         <div className="flex flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
           <p>
-            From the outside, it looks like we have a full staff, an office and a budget.{' '}
-            <strong className="text-foreground">We don&apos;t.</strong>
+            Every weekly walk, every event and every friendship that&apos;s started here has been made possible by a{' '}
+            <strong className="text-foreground">volunteer team</strong>, without a full-time staff or an office of our
+            own. In 2025, we became an official <strong className="text-foreground">501(c)(3) nonprofit</strong>.
           </p>
           <p>
-            What we have is a <strong className="text-foreground">team of volunteers</strong> who give their evenings
-            and weekends. We have a founder who has{' '}
-            <strong className="text-foreground">personally funded this organization from her own savings</strong> to
-            keep it going. And we&apos;ve built this whole thing{' '}
-            <strong className="text-foreground">on our kitchen floors, on our personal laptops</strong>, because we
-            believed it mattered too much to stop.
+            And the community keeps growing.{' '}
+            <strong className="text-foreground">
+              New walkers, new followers and new supporters find us every single week.
+            </strong>{' '}
+            To keep up with that growth, and to keep these walks going strong, we need support.
           </p>
-          <p>
-            We became an official <strong className="text-foreground">501(c)(3) nonprofit in 2025</strong>. Brand
-            partnerships have helped, but they don&apos;t cover what it takes to run a real organization.
-          </p>
-          <p className="font-heading text-3xl leading-tight text-foreground md:text-4xl">
-            This isn&apos;t a story about struggling. It&apos;s a story about what&apos;s been built with nothing, and
-            what comes next.
+          <p className="mt-2 font-heading text-3xl leading-tight text-foreground md:text-4xl">
+            Your gift helps a <span className="text-berry dark:text-pink">movement</span> built by volunteers become an
+            organization{' '}
+            <span className="underline decoration-pink decoration-4 underline-offset-8">built to last.</span>
           </p>
         </div>
       </Section>
 
-      <Section className="bg-muted" innerClassName="grid items-center gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <Photo
-          src={founder.photo}
-          alt={founder.name}
-          sizes="(min-width: 1024px) 30vw, 100vw"
-          className="aspect-[4/5] w-full max-w-sm"
-        />
-        <figure className="flex flex-col gap-6">
-          <blockquote className="font-heading text-2xl leading-snug md:text-3xl">
-            &ldquo;I started {siteName} because I wanted women to feel safe, seen and connected. I never expected 10,000
-            of them to show up. For four years I&apos;ve done whatever it took to keep the walks going, including
-            emptying my own savings. I don&apos;t regret a dollar of it. But a movement can&apos;t run on one
-            person&apos;s bank account forever. 2027 is the year we build something that lasts, and I&apos;d love for
-            you to be part of it.&rdquo;
-          </blockquote>
-          <figcaption className="eyebrow">
-            {founder.name}, {founder.role}
-          </figcaption>
-        </figure>
+      <Section
+        id="founding"
+        className="bg-charcoal text-cream"
+        innerClassName="grid items-start gap-12 lg:grid-cols-2 lg:gap-20"
+      >
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6">
+            <p className="eyebrow text-pink">Founding opportunities</p>
+            <h2 className="text-5xl leading-[0.98] md:text-7xl">
+              Be the reason we <span className="text-pink">take off.</span>
+            </h2>
+            <p className="max-w-xl text-lg leading-relaxed text-cream/75">
+              This is a rare opportunity to be part of {siteName}&apos;s story from the very beginning, and to{' '}
+              <strong className="text-cream">help shape where it goes next</strong>. Our founding supporters will be the
+              people and partners who helped a weekly walk in Austin grow into something much bigger.
+            </p>
+          </div>
+          <Photo
+            src="/photos/donate-founding.jpg"
+            alt="A crowd of walkers crossing the bridge at sunset"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            position="50% 70%"
+            className="aspect-[4/3] w-full"
+          />
+        </div>
+        <div className="flex flex-col gap-6 rounded-[2rem] bg-cream/5 p-5 md:p-8">
+          {founding.map(level => (
+            <div key={level.title} className="flex flex-col gap-4 rounded-3xl p-6 ring-1 ring-cream/15 md:p-8">
+              <p className="text-4xl font-medium text-pink md:text-5xl">{level.amount}</p>
+              <h3 className="text-3xl">{level.title}</h3>
+              <p className="leading-relaxed text-cream/70">{level.summary}</p>
+              <ul className="flex list-disc flex-col gap-3 pl-5 leading-relaxed text-cream/80">
+                {level.perks.filter(Boolean).map((perk, i) => (
+                  <li key={i}>{perk}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="px-1 text-lg font-semibold">
+            Interested in a founding gift, a corporate partnership, stock, or giving through a Donor-Advised Fund?
+          </p>
+          <div className="px-1">
+            <Button size="xl" render={<a href={tbd.majorGiftsLink} />} nativeButton={false}>
+              Let&apos;s talk
+            </Button>
+          </div>
+        </div>
       </Section>
 
-      <Section>
-        <SectionIntro eyebrow="Where every dollar goes" title={`Our 2027 Foundation: ${usd(campaign.goal)}`}>
-          <p>
-            We know exactly where every dollar goes. Here&apos;s what it costs to turn a passion project into a lasting
-            organization:
-          </p>
-        </SectionIntro>
+      <Section innerClassName="items-center text-center">
+        <div className="flex flex-col items-center gap-4">
+          <p className="eyebrow text-berry dark:text-pink">Where your gift goes</p>
+          <h2 className="text-7xl leading-none text-berry md:text-9xl dark:text-pink">{usd(campaign.goal)}</h2>
+          <p className="text-lg text-muted-foreground">Our 2027 goal. Here&apos;s what it makes possible:</p>
+        </div>
         {raised !== null && (
-          <div className="flex flex-col gap-3">
-            <p className="font-heading text-3xl md:text-4xl">
+          <div className="flex w-full max-w-2xl flex-col gap-3">
+            <p className="font-heading text-2xl md:text-3xl">
               {usd(raised)} <span className="text-muted-foreground">raised of {usd(campaign.goal)}</span>
             </p>
             <div
               role="progressbar"
-              aria-label="Raised toward the 2027 Foundation goal"
+              aria-label="Raised toward the 2027 goal"
               aria-valuemin={0}
               aria-valuemax={campaign.goal}
               aria-valuenow={raised}
@@ -200,48 +294,62 @@ export default async function DonatePage() {
             </div>
           </div>
         )}
-        <dl className="flex flex-col border-t border-border">
-          {budget.map(line => (
-            <div
-              key={line.title}
-              className="grid gap-x-10 gap-y-2 border-b border-border py-6 md:grid-cols-[12rem_1fr]"
+        <ul className="grid w-full gap-5 text-left md:grid-cols-3">
+          {goals.map(goal => (
+            <li
+              key={goal.title}
+              className="flex flex-col gap-3 rounded-3xl border-t-4 border-berry bg-card p-7 ring-1 ring-border dark:border-pink"
             >
-              <dd className="font-heading text-4xl text-berry md:text-5xl dark:text-pink">{usd(line.amount)}</dd>
-              <dt className="flex flex-col gap-1">
-                <span className="font-heading text-2xl">{line.title}</span>
-                <span className="leading-relaxed text-muted-foreground">{line.body}</span>
-              </dt>
-            </div>
+              <h3 className="text-3xl">{goal.title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{goal.body}</p>
+              <ul className="flex list-disc flex-col gap-2 pl-5 text-lg">
+                {goal.items.map(item => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-          <div className="grid items-baseline gap-x-10 gap-y-2 py-6 md:grid-cols-[12rem_1fr]">
-            <dd className="font-heading text-4xl md:text-5xl">{usd(campaign.goal)}</dd>
-            <dt className="font-heading text-2xl">Total 2027 Foundation goal</dt>
-          </div>
-        </dl>
+        </ul>
         <div>
           <Button size="xl" render={<a href="#give" />} nativeButton={false}>
-            Fund the foundation <ArrowDownIcon />
+            Walk the next mile with us
           </Button>
         </div>
       </Section>
 
       <Section className="bg-muted">
-        <div className="flex flex-col gap-8 rounded-[2rem] bg-card p-8 ring-1 ring-border md:p-14">
-          <SectionIntro title="Wait, that costs money?">
-            <p>Most people are surprised to learn that a free walk requires:</p>
-          </SectionIntro>
-          <ul className="flex flex-col gap-4 text-lg">
-            {costs.map(([lead, rest]) => (
-              <li key={lead} className="flex gap-3">
-                <CheckIcon aria-hidden className="mt-1 size-5 shrink-0 text-berry dark:text-pink" />
-                <span>
-                  <strong>{lead}</strong>
-                  {rest}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="font-heading text-3xl md:text-4xl">Free for her. Not free to run.</p>
+        <div className="flex flex-col gap-8 rounded-[2rem] bg-card p-5 ring-1 ring-border md:p-10">
+          <Photo
+            src="/photos/donate-free-to-walk.jpg"
+            alt="Hundreds of women waving in a park under the Austin skyline"
+            sizes="(min-width: 1280px) 76rem, 100vw"
+            position="50% 70%"
+            className="aspect-[2/1] w-full md:aspect-[21/9]"
+          />
+          <div className="flex flex-col gap-8 md:px-4 md:pb-4">
+            <SectionIntro title="Free to walk. Always.">
+              <p>
+                It&apos;s important to us that our walks stay free, so{' '}
+                <strong className="text-foreground">cost is never a barrier</strong> for any woman who wants to show up.
+                But keeping them free takes real resources. Most people are surprised to learn that a free walk
+                requires:
+              </p>
+            </SectionIntro>
+            <ul className="flex flex-col gap-4 text-lg">
+              {costs.map(([lead, rest]) => (
+                <li key={lead} className="flex gap-3">
+                  <CheckIcon aria-hidden className="mt-1 size-5 shrink-0 text-berry dark:text-pink" />
+                  <span>
+                    <strong>{lead}</strong>
+                    {rest}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="font-heading text-3xl md:text-4xl">
+              Your gift keeps our walks free for every woman who needs them.
+            </p>
+          </div>
         </div>
       </Section>
 
@@ -257,7 +365,7 @@ export default async function DonatePage() {
             </li>
           ))}
           <li className="lg:col-span-2">
-            <a href="#founding-circle" className={tile}>
+            <a href="#founding" className={tile}>
               <span className="w-28 shrink-0 font-heading text-4xl md:w-40">$10,000+</span>
               <strong className="text-lg leading-snug">Become a Founding Circle member</strong>
             </a>
@@ -272,63 +380,80 @@ export default async function DonatePage() {
         </p>
       </Section>
 
-      <Section className="on-pink bg-pink text-charcoal" innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <h2 className="text-5xl leading-[0.98] md:text-7xl">Stability first. Then we grow.</h2>
-        <div className="flex flex-col gap-5 text-lg leading-relaxed">
-          <p>
-            Right now, all of our energy goes into <strong>keeping the walks going</strong>. When the basics are funded,
-            that energy can go toward <strong>growing the mission</strong>.
-          </p>
-          <p>
-            A stable foundation is what lets us start{' '}
-            <strong>exploring new cities, new programs and new ways to reach women</strong> who need this community. We
-            won&apos;t promise what we can&apos;t deliver yet. But we know this:{' '}
-            <strong>
-              everything we&apos;ve built so far was built with nothing. Imagine what we can do with a foundation.
-            </strong>
-          </p>
-        </div>
+      <Section className="bg-muted" innerClassName="grid items-center gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <Photo
+          src="/photos/donate-founder.jpg"
+          alt={`${founder.name} on a walk along the trail`}
+          sizes="(min-width: 1024px) 30vw, 100vw"
+          className="aspect-[4/5] w-full max-w-sm"
+        />
+        <figure className="flex flex-col gap-5">
+          <p className="eyebrow text-berry dark:text-pink">A note from our founder</p>
+          <JournalEntry entries={note.entries} signoff={note.signoff} className="rotate-1" />
+          <figcaption className="eyebrow">
+            {founder.name}, {founder.role}
+          </figcaption>
+        </figure>
       </Section>
 
-      <Section
-        id="founding-circle"
-        className="bg-charcoal text-cream"
-        innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-20"
-      >
-        <div className="flex flex-col gap-6">
-          <p className="eyebrow text-pink">Major gifts</p>
-          <h2 className="text-5xl leading-[0.98] md:text-7xl">
-            Join the <em>Founding Circle</em>
-          </h2>
-          <p className="max-w-xl text-lg leading-relaxed text-cream/75">
-            This is a rare chance to fund an organization <strong className="text-cream">before it takes off</strong>,
-            and to be part of the story from the beginning.
-          </p>
+      <Section className="on-pink bg-pink text-charcoal" innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="flex flex-col gap-10">
+          <h2 className="text-5xl leading-[0.98] md:text-7xl">A world where no girl walks alone.</h2>
+          <figure className="flex flex-col gap-6">
+            <StoryGlobe className="mx-auto w-full max-w-sm" />
+            <figcaption className="eyebrow">Women from all over the world, finding their people in Austin.</figcaption>
+          </figure>
         </div>
-        <div className="flex flex-col gap-6 rounded-3xl bg-cream/10 p-8 md:p-10">
-          <p className="text-lg">
-            Founding Circle members (<strong>gifts of $10,000+</strong>) receive:
+        <div className="flex flex-col gap-6 text-lg leading-relaxed">
+          <p>
+            Every week, we welcome new women into our community. We watch friendships form, hear stories of women
+            finding their people, and receive messages from those whose lives have changed because of this space.
           </p>
-          <ul className="flex flex-col gap-3 text-lg text-cream/85">
-            <li>A personal conversation with our founder</li>
-            <li>
-              Recognition as a founding supporter <em>(optional)</em>
-            </li>
-            <li>Annual impact updates on exactly what your gift built</li>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {quotes.map(q => (
+              <li key={q.by}>
+                <figure className="flex h-full flex-col justify-between gap-4 rounded-3xl bg-cream/40 p-5">
+                  <blockquote className="text-base leading-relaxed italic">&ldquo;{q.quote}&rdquo;</blockquote>
+                  <figcaption className="eyebrow">{q.by}</figcaption>
+                </figure>
+              </li>
+            ))}
           </ul>
-          <p className="font-semibold">
-            Interested in a larger gift, stock donation or giving through a Donor-Advised Fund?
+          <p>
+            It&apos;s a constant reminder of why this work matters and why we&apos;re so intentional about the future of
+            this organization.
+          </p>
+          <p>
+            <strong>We already bring together women from all over the world</strong>: women who just moved to Austin
+            from across the country, from abroad, or who are building a brand-new life far from home.
+          </p>
+          <p>
+            Our hope is to create opportunities for women to experience this same sense of connection and belonging{' '}
+            <strong>far beyond Austin</strong>. In cities across the country and, one day,{' '}
+            <strong>around the world</strong>.
+          </p>
+          <p className="font-heading text-3xl leading-tight md:text-4xl">
+            We&apos;re committed to building an organization capable of bringing that vision to life, and we&apos;d love
+            for you to be part of it.
           </p>
           <div>
-            <Button size="xl" render={<a href={tbd.majorGiftsLink} />} nativeButton={false}>
-              Let&apos;s talk
+            <Button size="xl" variant="onPink" render={<a href="#give" />} nativeButton={false}>
+              Walk the next mile with us
             </Button>
           </div>
         </div>
       </Section>
 
       <Section id="give" className="bg-muted" innerClassName="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
-        <SectionIntro eyebrow="Donate" title="Help us build what’s next." />
+        <div className="flex flex-col gap-10">
+          <SectionIntro eyebrow="Donate" title="Help us build what’s next." />
+          <Photo
+            src="/photos/donate-give.jpg"
+            alt="A walker smiling in the crowd at the two-year anniversary walk"
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            className="hidden aspect-[4/5] w-full max-w-sm lg:block"
+          />
+        </div>
         <div className="flex flex-col gap-5">
           <DonationForm />
           <p className="text-sm text-muted-foreground">

@@ -12,7 +12,7 @@ export function JournalEntry({
   signoff,
   className,
 }: {
-  dateline: string;
+  dateline?: string;
   entries: readonly string[];
   highlight?: string;
   signoff: string;
@@ -41,8 +41,8 @@ export function JournalEntry({
       )}
     >
       <span aria-hidden className="absolute inset-y-0 left-9 w-px bg-pink/70 md:left-14" />
-      <p className="text-lg text-berry dark:text-pink">{dateline}</p>
-      <div className="mt-3 flex flex-col gap-4 text-lg leading-relaxed md:text-xl">
+      {dateline ? <p className="mb-3 text-lg text-berry dark:text-pink">{dateline}</p> : null}
+      <div className="flex flex-col gap-4 text-lg leading-relaxed md:text-xl">
         {entries.map(entry => (
           <p key={entry}>{mark(entry)}</p>
         ))}
