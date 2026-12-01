@@ -117,13 +117,16 @@ export default function AboutPage() {
       {/* Founder. */}
       <section className="on-pink bg-pink text-charcoal">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 md:px-8 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-32">
-          <Photo
-            src="/photos/about-founder.jpg"
-            alt="Maddie Scales, founder of No Girl Walks Alone"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            position="center 35%"
-            className="aspect-[4/5] w-full max-w-md shadow-[0_24px_60px_-30px_rgb(43_37_32/0.6)] lg:sticky lg:top-28 lg:max-w-none lg:self-start"
-          />
+          {/* Sticky lives on a wrapper: next/image `fill` needs its own parent to stay `relative`. */}
+          <div className="w-full max-w-md lg:sticky lg:top-28 lg:max-w-none lg:self-start">
+            <Photo
+              src="/photos/about-founder.jpg"
+              alt="Maddie Scales, founder of No Girl Walks Alone"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              position="center 35%"
+              className="aspect-[4/5] w-full shadow-[0_24px_60px_-30px_rgb(43_37_32/0.6)]"
+            />
+          </div>
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-6">
               <p className="eyebrow">Meet the founder</p>
