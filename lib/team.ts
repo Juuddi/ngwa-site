@@ -45,7 +45,7 @@ export const walkLeaders: readonly Person[] = [
   { name: 'Yumi Doung', href: ig('du._.my'), photo: '/photos/team-yumi-doung.jpg' },
   { name: 'Chelliece Connor', href: ig('chelliece.art'), photo: '/photos/team-chelliece-connor.jpg' },
   { name: 'Jess Licha', href: ig('jjlicha'), photo: '/photos/team-jess-licha.jpg' },
-  { name: 'Martee Hathorn', photo: '/photos/team-martee-hathorn.jpg' },
+  { name: 'Martee Hathorn', href: ig('marteerenee_'), photo: '/photos/team-martee-hathorn.jpg' },
   { name: 'Kierra Brie', href: ig('kierrabrie'), photo: '/photos/team-kierra-brie.jpg' },
   { name: 'Apoorva Pillutla', href: ig('apillutla') },
   { name: 'Chelsea Pendleton' },
