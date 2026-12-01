@@ -37,7 +37,7 @@ export default function EventsPage() {
 
       <Section>
         <SectionIntro eyebrow="2026 walk calendar" title="Mark your calendar">
-          <p>Same walking day & time! Wednesday evening at Mañana Coffee.</p>
+          <p>Same walking day & time! Wednesday evening at Mattina Coffee.</p>
         </SectionIntro>
         <ol className="flex flex-col border-t border-border">
           {educationWalks.map((walk, i) => (
