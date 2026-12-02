@@ -17,7 +17,7 @@ export const metadata: Metadata = navMetadata(page);
 
 const facts = [
   { label: 'When', value: `${weeklyWalk.day}s`, note: `Gather ${weeklyWalk.time}, walk ${weeklyWalk.startsWalking}` },
-  { label: 'Where', value: 'Mañana Coffee', note: weeklyWalk.spot.address },
+  { label: 'Where', value: 'Mattina Coffee', note: weeklyWalk.spot.address },
   { label: 'How far', value: weeklyWalk.distance, note: 'Lady Bird Lake loop' },
   { label: 'How fast', value: 'Chatty', note: weeklyWalk.pace },
 ] as const;
@@ -38,7 +38,7 @@ const eventJsonLd = JSON.stringify({
   isAccessibleForFree: true,
   location: {
     '@type': 'Place',
-    name: 'Mañana Coffee (downtown)',
+    name: 'Mattina Coffee + Wine',
     address: {
       '@type': 'PostalAddress',
       streetAddress: weeklyWalk.spot.address,
@@ -138,13 +138,13 @@ export default function WalkWithUsPage() {
               rel="noopener noreferrer"
               className="text-foreground underline decoration-pink decoration-2 underline-offset-4"
             >
-              mananaaustin.com
+              mattinaatx.com
             </a>
           </p>
           <p>
             We gather on the right side of the building (facing the front doors) and start walking around 6:45 pm.{' '}
             <strong className="font-semibold text-berry dark:text-pink">Try to arrive early</strong> — 6:30 is peak
-            traffic. There are multiple Mañana Coffee locations in Austin — be careful not to go to the wrong one.
+            traffic.
           </p>
         </SectionIntro>
       </Section>

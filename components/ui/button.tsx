@@ -21,6 +21,8 @@ const buttonVariants = cva(
         onDark: 'border-cream/60 font-semibold text-cream hover:border-cream hover:bg-cream hover:text-charcoal',
         // Solid charcoal for pink backgrounds.
         onPink: 'bg-charcoal font-semibold text-cream hover:bg-berry hover:text-white',
+        // Solid cream for charcoal backgrounds.
+        onCharcoal: 'bg-cream font-semibold text-charcoal hover:bg-pink',
       },
       size: {
         default: 'h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',

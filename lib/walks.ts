@@ -12,12 +12,12 @@ export const weeklyWalk = {
   distance: '~2 miles',
   pace: 'Conversation pace',
   spot: {
-    name: 'Mañana Coffee, downtown Austin',
+    name: 'Mattina Coffee + Wine, downtown Austin',
     address: '111 Sandra Muraida Way',
     locality: 'Austin',
     region: 'TX',
-    url: 'https://mananaaustin.com/downtown-austin',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ma%C3%B1ana+Coffee+111+Sandra+Muraida+Way+Austin+TX',
+    url: 'https://mattinaatx.com/',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mattina+Coffee+111+Sandra+Muraida+Way+Austin+TX',
   },
 } as const;
 
@@ -61,8 +61,8 @@ export const walkFaq: readonly FaqItem[] = [
   {
     q: 'When & where do you walk?',
     a: [
-      'We walk every single week in downtown Austin on Wednesday at 6:30pm. Our meeting spot is Mañana Coffee at 111 Sandra Muraida Way — we gather outside on the right side of the building (facing the front doors).',
-      'Try to arrive early; 6:30 is peak traffic. Note there are multiple Mañana Coffee locations in town — make sure you’re at the downtown one.',
+      'We walk every single week in downtown Austin on Wednesday at 6:30pm. Our meeting spot is Mattina Coffee at 111 Sandra Muraida Way — we gather outside on the right side of the building (facing the front doors).',
+      'Try to arrive early; 6:30 is peak traffic.',
     ],
   },
   {
@@ -147,7 +147,7 @@ export const routes = [
       'Across 1st Street bridge',
       'Back along the water',
       'Stairs/ramps under the pedestrian bridge',
-      'Back to Mañana',
+      'Back to Mattina',
     ],
   },
   {
@@ -158,7 +158,7 @@ export const routes = [
       'Across 1st Street bridge',
       'Cross Cesar Chavez into downtown',
       '2nd Street, behind the library',
-      'Through Seaholm, back to Mañana',
+      'Through Seaholm, back to Mattina',
     ],
   },
 ] as const;

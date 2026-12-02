@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   // Route segment configs (`revalidate`, `dynamic`, `runtime`) are not available. See docs/recipes/cached-data.md.
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Off until vercel/next.js#100267 is fixed: a dev server restarted on the on-disk Turbopack cache can get stuck
+    // in an endless "HMR hash mismatch" reload loop. Costs a cold compile after each `next dev` restart.
+    turbopackFileSystemCacheForDev: false,
+  },
   turbopack: {
     rules: {
       '*.css': {

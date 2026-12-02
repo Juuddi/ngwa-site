@@ -101,6 +101,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang={siteLanguage}
       className={`${hawkins.variable} ${dmMono.variable} h-full antialiased`}
+      // Smooth scrolling is for in-page anchors; this tells Next.js to switch it off during route changes.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">

@@ -2,24 +2,84 @@ import { ArrowUpRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
+import { type MarqueePhoto, PhotoMarquee } from '@/components/photo-marquee';
+import { Scrapbook } from '@/components/scrapbook';
 import { Section, SectionIntro } from '@/components/section';
+import { StoryGlobe } from '@/components/story-globe';
+import { type Milestone, StoryTimeline } from '@/components/story-timeline';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { cn } from '@/lib/utils';
+import { volunteerFormUrl } from '@/lib/walks';
 import { board, founder, marketingCommittee, type Person, walkLeaders } from '@/lib/team';
 
 const page = navEntry('/about');
 
 export const metadata: Metadata = navMetadata(page);
 
-const story = [
-  'No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly walks. What started in 2022 as a simple invitation to get outside and meet new people has grown into something much bigger: a place where strangers become friends, connections happen naturally, and women find a sense of belonging in their city.',
-  'We believe making friends as an adult doesn’t have to be complicated. Sometimes all it takes is showing up, stepping outside your comfort zone, and saying hello.',
-  'Our walks aren’t about exercise, keeping pace, or showing up a certain way. They’re about good conversations, familiar faces, fresh air, and the little moments that remind us how meaningful human connection can be.',
-  'Every week, we create space for women from all walks of life to come together, exactly as they are. Whether you’re new to Austin, navigating a new chapter, looking to make friends, or simply wanting to get outside, there’s a place for you here.',
-  'Four years later, our mission remains simple: to make meaningful connection more accessible and remind women that no one has to navigate life alone.',
+const milestones: readonly Milestone[] = [
+  {
+    year: '2022',
+    title: 'The first walk',
+    body: 'Our founder, Maddie, created an Instagram page and invited women to come walk. A group of brave strangers showed up.',
+    photo: {
+      src: '/photos/story-2022-first-walk.jpg',
+      alt: 'The group from the first walk posing downtown with two dogs',
+    },
+    post: {
+      lead: 'First walk',
+      caption:
+        '👏👟💗⚡ what a great night!! such an incredible group of brave beautiful women showed up tonight + two puppers. We walked & talked & made friends 👏',
+      date: 'August 10, 2022',
+    },
+  },
+  {
+    year: '2023',
+    title: 'Partners join the journey',
+    body: 'Using SweatPals’ platform to track our RSVPs helped elevate our mission and get more women on the trail.',
+    photo: { src: '/photos/story-2023-sweatpals.jpg', alt: 'A crowd of walkers gathered by the SweatPals tent' },
+    highlight: true,
+  },
+  {
+    year: '2024',
+    title: 'A community grows',
+    body: 'Week after week, the community kept growing, online and in person, from a handful of women to hundreds every Wednesday.',
+    photo: { src: '/photos/story-2024-crowd.jpg', alt: 'Maddie photographing hundreds of walkers on the lawn' },
+    highlight: true,
+  },
+  {
+    year: '2025',
+    title: 'Officially a nonprofit',
+    body: 'We became an official 501(c)(3) nonprofit, committed to keeping our walks free and welcoming for years to come.',
+    photo: { src: '/photos/story-2025-polaroids.jpg', alt: 'A spread of polaroids from our walks and events' },
+  },
+  {
+    year: '2026',
+    title: 'All in',
+    body: 'Four years and 10,000+ women later, we’re building a lasting organization and growing, so no woman has to navigate life alone.',
+    photo: {
+      src: '/photos/story-2026-all-in.jpg',
+      alt: 'A huge crowd of walkers on the lawn with the Austin skyline behind',
+    },
+  },
+];
+
+const alumni: readonly MarqueePhoto[] = [
+  { src: '/photos/alumni-03.jpg', alt: 'Volunteers taking a selfie on the bridge at dusk' },
+  { src: '/photos/alumni-07.jpg', alt: 'Two volunteers with a camera on a sunny deck' },
+  { src: '/photos/alumni-01.jpg', alt: 'Four volunteers and a dog on a night walk' },
+  { src: '/photos/alumni-08.jpg', alt: 'A volunteer smiling over her shoulder downtown' },
+  { src: '/photos/alumni-11.jpg', alt: 'Volunteers handing out drinks from a cooler', wide: true },
+  { src: '/photos/alumni-02.jpg', alt: 'The volunteer team on the boardwalk at night', wide: true },
+  { src: '/photos/alumni-04.jpg', alt: 'Two volunteers with a megaphone on the lawn' },
+  { src: '/photos/alumni-05.jpg', alt: 'Volunteers behind the check-in table', wide: true },
+  { src: '/photos/alumni-06.jpg', alt: 'A row of volunteers in matching pink bags' },
+  { src: '/photos/alumni-09.jpg', alt: 'Volunteers in pink on a night walk' },
+  { src: '/photos/alumni-10.jpg', alt: 'A volunteer leading a line of walkers on the trail' },
 ];
 
 const initials = (name: string) =>
@@ -61,7 +121,7 @@ function PersonChip({ person }: { person: Person }) {
         {person.href ? <span className="text-sm text-muted-foreground">Connect with me</span> : null}
       </span>
       {person.href ? (
-        <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
+        <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
       ) : null}
     </>
   );
@@ -80,6 +140,74 @@ function PersonChip({ person }: { person: Person }) {
   );
 }
 
+// Larger card for the people who lead a team.
+function LeadCard({ person }: { person: Person }) {
+  const inner = (
+    <>
+      <Face person={person} className="size-20 text-2xl xl:size-24 xl:text-3xl" />
+      <span className="flex flex-1 flex-col gap-1">
+        <span className="eyebrow text-berry dark:text-pink">{person.role}</span>
+        <span className="font-heading text-2xl">{person.name}</span>
+        {person.href ? <span className="text-sm text-muted-foreground">Connect with me</span> : null}
+      </span>
+      {person.href ? (
+        <ArrowUpRightIcon className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
+      ) : null}
+    </>
+  );
+  const cls =
+    'group flex items-center gap-4 rounded-3xl border-2 border-pink/60 bg-pink/10 p-4 pr-5 xl:gap-5 xl:p-5 xl:pr-6';
+  return person.href ? (
+    <a
+      href={person.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${cls} transition-colors hover:border-pink`}
+    >
+      {inner}
+    </a>
+  ) : (
+    <div className={cls}>{inner}</div>
+  );
+}
+
+// One volunteer team: leads on large cards, everyone else on chips.
+function Team({
+  title,
+  intro,
+  people,
+  children,
+}: {
+  title: string;
+  intro: string;
+  people: readonly Person[];
+  children?: React.ReactNode;
+}) {
+  const leads = people.filter(p => p.lead);
+  const members = people.filter(p => !p.lead);
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <h3 className="text-3xl">{title}</h3>
+        <p className="text-lg text-muted-foreground">{intro}</p>
+      </div>
+      {leads.length > 0 ? (
+        <div className={cn('grid gap-4', leads.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3')}>
+          {leads.map(person => (
+            <LeadCard key={person.name} person={person} />
+          ))}
+        </div>
+      ) : null}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {members.map(person => (
+          <PersonChip key={person.name} person={person} />
+        ))}
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -87,71 +215,51 @@ export default function AboutPage() {
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">{page.description}</p>
       </PageHero>
 
-      <Section innerClassName="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
-        <div className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
-          <SectionIntro
-            eyebrow="Our story"
-            title={
-              <>
-                Strangers become <em>friends</em>.
-              </>
-            }
-          />
-          <Photo
-            src="/photos/about-first-walks.jpg"
-            alt="A group of women walking downtown together"
-            sizes="24rem"
-            className="hidden aspect-[4/5] w-full max-w-sm lg:block"
-          />
-        </div>
-        <div className="flex flex-col gap-6 text-lg leading-relaxed">
-          {story.map(p => (
-            <p key={p}>{p}</p>
-          ))}
-          <p className="font-heading text-3xl leading-snug text-berry dark:text-pink">
-            Come as you are. We can&apos;t wait to meet you.
+      {/* Our story. */}
+      <Section className="overflow-hidden" innerClassName="gap-16 lg:gap-24">
+        <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+          <h2 className="text-5xl leading-[0.98] md:text-7xl">
+            Strangers become <em>friends</em>.
+          </h2>
+          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+            No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
+            walks. Here&apos;s how a simple invitation became something so much bigger.
           </p>
+        </div>
+
+        <StoryTimeline milestones={milestones} />
+
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr_0.6fr] lg:gap-10">
+          <Scrapbook className="mx-auto w-full max-w-md" />
+          <div className="flex flex-col gap-4 text-center">
+            <h3 className="text-4xl leading-tight md:text-5xl">You&apos;re part of our story.</h3>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Whether you&apos;ve been walking with us since the beginning, following along online or just found us,
+              thank you for being here. We can&apos;t wait to write the next chapter with you.
+            </p>
+          </div>
+          <StoryGlobe className="mx-auto max-w-56 lg:max-w-none" />
         </div>
       </Section>
 
       {/* Founder. */}
       <section className="on-pink bg-pink text-charcoal">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 md:px-8 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-32">
-          <Photo
-            src="/photos/about-founder.jpg"
-            alt="Maddie Scales, founder of No Girl Walks Alone"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            position="center 35%"
-            className="aspect-[4/5] w-full max-w-md shadow-[0_24px_60px_-30px_rgb(43_37_32/0.6)] lg:sticky lg:top-28 lg:max-w-none lg:self-start"
-          />
-          <div className="flex flex-col gap-10">
-            <div className="flex flex-col gap-6">
-              <p className="eyebrow">Meet the founder</p>
-              <blockquote className="font-heading text-4xl leading-[1.05] md:text-5xl">
-                &ldquo;{founder.quote}&rdquo;
-              </blockquote>
-            </div>
-            <div className="flex max-w-2xl flex-col gap-5 text-lg leading-relaxed">
-              {founder.bio.map(p => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <div className="flex flex-col gap-6 border-t-2 border-charcoal/80 pt-8 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex flex-col gap-1">
-                <p className="font-heading text-3xl">{founder.name}</p>
-                <p className="eyebrow opacity-75">
-                  {founder.role} · Hometown — {founder.hometown}
-                </p>
-              </div>
-              <Button
-                size="xl"
-                variant="onPink"
-                render={<a href={founder.href} target="_blank" rel="noopener noreferrer" />}
-                nativeButton={false}
-              >
-                Connect with Maddie <ArrowUpRightIcon />
-              </Button>
-            </div>
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 py-24 md:px-8 lg:gap-16 lg:py-32">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+            <p className="eyebrow">Meet the founder</p>
+            <blockquote className="font-heading text-4xl leading-[1.05] italic md:text-6xl">
+              &ldquo;{founder.quote}&rdquo;
+            </blockquote>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-2">
+            {/* Stand-in until the drone shot of the group on the bridge arrives. */}
+            <Photo
+              src="/photos/about-founder-group.jpg"
+              alt="Walkers crossing the bridge over Lady Bird Lake with the Austin skyline behind them"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="aspect-[4/5] w-full lg:aspect-auto lg:h-full"
+            />
+            <JournalEntry {...founder.journal} />
           </div>
         </div>
       </section>
@@ -167,17 +275,30 @@ export default function AboutPage() {
 
         <div className="flex flex-col gap-6">
           <h3 className="text-3xl">Board of directors</h3>
-          <div className="grid gap-4 md:grid-cols-3">
-            {[
-              {
-                name: founder.name,
-                role: founder.role,
-                hometown: founder.hometown,
-                href: founder.href,
-                photo: founder.photo,
-              },
-              ...board,
-            ].map(person => (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[1.7fr_1fr_1fr]">
+            <a
+              href={founder.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-6 rounded-3xl bg-linear-to-br from-charcoal from-40% to-berry/70 p-4 text-cream transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center md:col-span-2 xl:col-span-1"
+            >
+              <Photo
+                src={founder.photo}
+                alt=""
+                sizes="(min-width: 640px) 16rem, 100vw"
+                position="center 30%"
+                className="aspect-[4/5] w-full shrink-0 rounded-2xl sm:w-2/5"
+              />
+              <span className="flex flex-col items-start gap-3 px-3 pb-3 sm:p-0">
+                <Badge className="h-auto px-3 py-1 font-mono tracking-wider uppercase">{founder.role}</Badge>
+                <span className="font-heading text-4xl">{founder.name}</span>
+                <span className="eyebrow text-pink">Hometown — {founder.hometown}</span>
+                <span className="mt-2 flex items-center gap-1 font-medium text-pink underline-offset-4 group-hover:underline">
+                  Connect with Maddie <ArrowUpRightIcon className="size-4" />
+                </span>
+              </span>
+            </a>
+            {board.map(person => (
               <a
                 key={person.name}
                 href={person.href}
@@ -189,7 +310,7 @@ export default function AboutPage() {
                   <Face person={person} className="size-20 text-2xl" />
                   <ArrowUpRightIcon className="size-5 text-cream/50 transition-colors group-hover:text-pink" />
                 </span>
-                <span className="flex flex-col gap-1">
+                <span className="mt-auto flex flex-col gap-1">
                   <span className="font-heading text-3xl">{person.name}</span>
                   <span className="text-sm text-cream/70">{person.role}</span>
                   <span className="eyebrow mt-2 text-pink">Hometown — {person.hometown}</span>
@@ -199,34 +320,38 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-6">
-          <h3 className="text-3xl">Volunteer walk leaders</h3>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {walkLeaders.map(person => (
-              <PersonChip key={person.name} person={person} />
-            ))}
-            <Link
-              href="/volunteer"
-              className="flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-pink bg-pink/10 p-3 pr-5 pl-5 font-medium transition-colors hover:bg-pink hover:text-charcoal"
-            >
-              Open position · Apply here
-              <ArrowUpRightIcon className="size-4" />
-            </Link>
-          </div>
-        </div>
+        <Team title="Walk Leader Team" intro="The friendly faces who welcome you every Wednesday." people={walkLeaders}>
+          <Link
+            href="/volunteer"
+            className="flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-pink bg-pink/10 p-3 pr-5 pl-5 font-medium transition-colors hover:bg-pink hover:text-charcoal"
+          >
+            Open position · Apply here
+            <ArrowUpRightIcon className="size-4" />
+          </Link>
+        </Team>
 
-        <div className="flex flex-col gap-6">
-          <h3 className="text-3xl">Marketing volunteer committee</h3>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {marketingCommittee.map(person => (
-              <PersonChip key={person.name} person={person} />
-            ))}
-          </div>
-        </div>
+        <Team
+          title="Marketing & Storytelling Team"
+          intro="The creatives and coordinators who share our story, move our mission forward and explore new opportunities for our community."
+          people={marketingCommittee}
+        />
       </Section>
 
+      {/* Alumni. */}
+      <section className="flex flex-col gap-12 pb-20 lg:pb-28">
+        <div className="mx-auto grid w-full max-w-7xl items-end gap-6 px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
+          <SectionIntro eyebrow="With gratitude" title="Our alumni volunteers" />
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            We&apos;re so grateful for everyone who has given their time, energy and heart to this community. Four years
+            of No Girl Walks Alone has been a cumulative effort of women passionate about our mission. Thank you for
+            helping us build what No Girl Walks Alone is today.
+          </p>
+        </div>
+        <PhotoMarquee photos={alumni} />
+      </section>
+
       {/* Get involved. */}
-      <Section className="bg-muted" innerClassName="grid items-center gap-12 lg:grid-cols-2">
+      <Section className="bg-muted" innerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <SectionIntro
           eyebrow="Get involved"
           title={
@@ -241,25 +366,37 @@ export default function AboutPage() {
             and helping every walk, event, and initiative come to life. We&apos;re endlessly grateful for the time,
             care, and energy they pour into making this mission real.
           </p>
-          <p>
-            If you&apos;re inspired to get involved, visit our Volunteer page to learn more about volunteer
-            opportunities. Or, if you&apos;d like to support our work in another way, head to the Donate page to help us
-            keep building spaces where women never have to walk alone.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button size="xl" render={<Link href="/volunteer" />} nativeButton={false}>
-              Volunteer
-            </Button>
-            <Button size="xl" variant="outline" render={<Link href="/donate" />} nativeButton={false}>
-              Donate
-            </Button>
+          <div className="mt-2 flex flex-col gap-4 rounded-[2rem] bg-card p-6 text-card-foreground ring-1 ring-border md:p-8">
+            <p className="font-heading text-3xl">Interested in volunteering?</p>
+            <p className="text-muted-foreground">
+              Tell us a little about yourself and we&apos;ll be in touch about ways to get involved.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button
+                size="xl"
+                className="h-auto min-h-12 w-full py-3 whitespace-normal sm:w-auto"
+                render={<a href={volunteerFormUrl} target="_blank" rel="noopener noreferrer" />}
+                nativeButton={false}
+              >
+                Submit your interest application <ArrowUpRightIcon />
+              </Button>
+              <Button
+                size="xl"
+                variant="outline"
+                className="w-full sm:w-auto"
+                render={<Link href="/volunteer" />}
+                nativeButton={false}
+              >
+                Learn about volunteering
+              </Button>
+            </div>
           </div>
         </SectionIntro>
         <div className="grid grid-cols-2 gap-4">
           <Photo
-            src="/photos/about-group.jpg"
-            alt="A big crowd of walkers gathered on the lawn"
-            position="center 60%"
+            src="/photos/about-volunteers-tent.jpg"
+            alt="Four volunteers smiling under the event tent"
+            position="center 40%"
             className="col-span-2 aspect-[16/9]"
           />
           <Photo

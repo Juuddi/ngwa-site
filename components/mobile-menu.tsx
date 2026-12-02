@@ -59,7 +59,7 @@ export function MobileMenu() {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="on-pink fixed inset-0 z-50 flex flex-col justify-between gap-10 overflow-y-auto bg-pink px-6 pt-28 pb-10 text-charcoal animate-in fade-in slide-in-from-top-4 duration-300"
+              className="on-pink fixed inset-0 z-50 flex flex-col justify-between gap-10 overflow-y-auto bg-pink px-6 pt-28 pb-10 text-charcoal md:px-8 md:pt-36 md:pb-14 animate-in fade-in slide-in-from-top-4 duration-300"
             >
               <Button
                 variant="ghost"
@@ -67,7 +67,7 @@ export function MobileMenu() {
                 aria-label="Close menu"
                 autoFocus
                 onClick={() => setOpen(false)}
-                className="absolute top-5 right-5 hover:bg-transparent hover:text-current"
+                className="absolute top-5 right-5 hover:bg-transparent md:right-8 hover:text-current"
               >
                 <XIcon className="size-6" />
               </Button>
@@ -75,15 +75,15 @@ export function MobileMenu() {
                 {navItems.map(item =>
                   isNavGroup(item) ? (
                     <div key={item.label} className="flex flex-col gap-3">
-                      <p className="font-heading text-5xl leading-tight">{item.label}</p>
+                      <p className="font-heading text-5xl leading-tight md:text-7xl">{item.label}</p>
                       <ul className="flex flex-col gap-2 border-l-2 border-charcoal/30 pl-5">
                         {item.entries.map(entry => (
-                          <li key={entry.path}>{link(entry, 'text-xl font-medium')}</li>
+                          <li key={entry.path}>{link(entry, 'text-xl font-medium md:text-2xl')}</li>
                         ))}
                       </ul>
                     </div>
                   ) : (
-                    link(item, 'font-heading text-5xl leading-tight')
+                    link(item, 'font-heading text-5xl leading-tight md:text-7xl')
                   )
                 )}
               </nav>
@@ -91,7 +91,7 @@ export function MobileMenu() {
                 <Button
                   size="xl"
                   variant="onPink"
-                  className="w-full"
+                  className="w-full md:w-auto md:self-start md:px-12"
                   render={<Link href={donateEntry.path} onClick={() => setOpen(false)} />}
                   nativeButton={false}
                 >
