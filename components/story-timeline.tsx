@@ -54,7 +54,7 @@ function Polaroid({ milestone, tilt }: { milestone: Milestone; tilt: string }) {
 // `lg` it is a simple stack.
 export function StoryTimeline({ milestones }: { milestones: readonly Milestone[] }) {
   return (
-    <ol className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-5">
+    <ol className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-5 sm:max-lg:[&>li:last-child:nth-child(odd)]:col-span-full sm:max-lg:[&>li:last-child:nth-child(odd)]:mx-auto sm:max-lg:[&>li:last-child:nth-child(odd)]:w-1/2">
       {milestones.map((m, i) => {
         const low = i % 2 === 1;
         const next = i < milestones.length - 1;

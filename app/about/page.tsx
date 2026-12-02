@@ -121,7 +121,7 @@ function PersonChip({ person }: { person: Person }) {
         {person.href ? <span className="text-sm text-muted-foreground">Connect with me</span> : null}
       </span>
       {person.href ? (
-        <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
+        <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
       ) : null}
     </>
   );
@@ -151,7 +151,7 @@ function LeadCard({ person }: { person: Person }) {
         {person.href ? <span className="text-sm text-muted-foreground">Connect with me</span> : null}
       </span>
       {person.href ? (
-        <ArrowUpRightIcon className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
+        <ArrowUpRightIcon className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-pink" />
       ) : null}
     </>
   );
@@ -192,13 +192,13 @@ function Team({
         <p className="text-lg text-muted-foreground">{intro}</p>
       </div>
       {leads.length > 0 ? (
-        <div className={cn('grid gap-4', leads.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3')}>
+        <div className={cn('grid gap-4', leads.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3')}>
           {leads.map(person => (
             <LeadCard key={person.name} person={person} />
           ))}
         </div>
       ) : null}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {members.map(person => (
           <PersonChip key={person.name} person={person} />
         ))}
@@ -275,12 +275,12 @@ export default function AboutPage() {
 
         <div className="flex flex-col gap-6">
           <h3 className="text-3xl">Board of directors</h3>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[1.7fr_1fr_1fr]">
             <a
               href={founder.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col gap-6 rounded-3xl bg-linear-to-br from-charcoal from-40% to-berry/70 p-4 text-cream transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center md:col-span-2 lg:col-span-1"
+              className="group flex flex-col gap-6 rounded-3xl bg-linear-to-br from-charcoal from-40% to-berry/70 p-4 text-cream transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center md:col-span-2 xl:col-span-1"
             >
               <Photo
                 src={founder.photo}
@@ -374,12 +374,19 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Button
                 size="xl"
+                className="h-auto min-h-12 w-full py-3 whitespace-normal sm:w-auto"
                 render={<a href={volunteerFormUrl} target="_blank" rel="noopener noreferrer" />}
                 nativeButton={false}
               >
                 Submit your interest application <ArrowUpRightIcon />
               </Button>
-              <Button size="xl" variant="outline" render={<Link href="/volunteer" />} nativeButton={false}>
+              <Button
+                size="xl"
+                variant="outline"
+                className="w-full sm:w-auto"
+                render={<Link href="/volunteer" />}
+                nativeButton={false}
+              >
                 Learn about volunteering
               </Button>
             </div>

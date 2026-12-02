@@ -350,17 +350,22 @@ export default function HomePage() {
           <article
             key={row.title}
             className={cn(
-              'grid items-center gap-10 md:grid-cols-2 lg:gap-24',
-              i % 2 === 1 && 'md:[&>*:first-child]:order-last'
+              'grid items-center gap-10 lg:grid-cols-2 lg:gap-24',
+              i % 2 === 1 && 'lg:[&>*:first-child]:order-last'
             )}
           >
-            <Photo src={row.photo.src} alt={row.photo.alt} className="aspect-[4/5] w-full" />
+            <Photo
+              src={row.photo.src}
+              alt={row.photo.alt}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="aspect-[4/5] w-full md:aspect-[3/2] lg:aspect-[4/5]"
+            />
             <div className="flex flex-col gap-6">
               <p className="eyebrow flex items-center gap-3 text-berry dark:text-pink">
                 <span className="text-muted-foreground">0{i + 1}</span>
                 {row.eyebrow}
               </p>
-              <h2 className="text-5xl leading-[0.98] md:text-6xl">{row.title}</h2>
+              <h2 className="text-5xl leading-[0.98] text-balance md:text-6xl">{row.title.replace(/-/g, '\u2011')}</h2>
               {row.intro ? <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">{row.intro}</p> : null}
               {row.stat ? (
                 <div className="flex flex-col gap-2 border-l-4 border-pink pl-6">
@@ -418,7 +423,7 @@ export default function HomePage() {
               There are many ways you can get involved and support our mission:
             </p>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {journeys.map((j, i) => (
               <li key={j.title}>
                 <Link
@@ -433,7 +438,7 @@ export default function HomePage() {
                       src={j.photo}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover"
                     />
                     <span
