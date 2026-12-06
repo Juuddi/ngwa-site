@@ -11,7 +11,7 @@ export const founder = {
   role: 'Founder & Executive Director',
   hometown: 'Franklin, TN',
   href: ig('maddie.scales'),
-  photo: '/photos/team-maddie-scales.jpg',
+  photo: '/photos/team-maddie-scales-v2.jpg',
   quote: 'a feeling in my gut that I wasn’t the only one needing community.',
   // The founder's journal entry on the About page. `highlight` is the phrase marked with a highlighter.
   journal: {
