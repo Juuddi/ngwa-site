@@ -252,7 +252,7 @@ export default function AboutPage() {
           <figure className="relative mx-auto w-full max-w-sm rotate-2 rounded-sm bg-white px-8 pt-10 pb-7 text-charcoal shadow-[0_20px_40px_-24px_rgb(43_37_32/0.55)] lg:mx-0 lg:justify-self-end">
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 bg-pink/40" />
             <blockquote className={cn('text-4xl leading-tight text-berry md:text-5xl', handwriting.className)}>
-              &ldquo;I just moved here yesterday.&rdquo;
+              &ldquo;I needed this more than I knew.&rdquo;
             </blockquote>
             <figcaption className="eyebrow mt-4 text-charcoal/60">
               Words we hear from our walkers almost every week
