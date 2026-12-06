@@ -303,9 +303,10 @@ export default function AboutPage() {
       <Section>
         <SectionIntro eyebrow="Meet the team" title="The people behind every walk">
           <p>
-            We&apos;re 100% volunteer-run. Every walk, event and post comes from women who believe in this mission and
-            give their time and heart to move it forward: our board, the walk leaders who greet you every Wednesday and
-            the storytellers who share it all.
+            We&apos;re 100% volunteer-run, and it takes a lot of talent to make it look this easy. Our team brings
+            together board members, walk leaders, operations and admin pros, grant writers, fundraisers, event planners
+            and content creators: women with very different skill sets who all believe in this mission and give their
+            time to move it forward.
           </p>
         </SectionIntro>
 
