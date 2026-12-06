@@ -1,153 +1,369 @@
-// Content for the Austin Local Guide (the #guide half of /local-partnerships), from NGWA's brief. Edit here:
-// the page renders whatever is in these lists.
+// Content for the Austin Local Guide (/local-guide), from NGWA's design draft. Edit here: the page renders
+// whatever is in these lists. Photos live in public/photos/guide-*.jpg.
 //
-// TBD (client): a small square photo for every listing, and the links marked null below. A listing with no
-// photo or link simply renders without one.
+// TBD (client): confirm usage rights for the Essentials, Perfect Day, Best Spot and SoCo photos (they come from
+// the City of Austin, Visit Austin, and each business's website or Instagram), or swap in NGWA photos.
 
 const maps = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 export type GuideLink = { label: string; href: string };
 
-export type GuideListing = {
+/** Photo credit chip. With an `href` the chip links to the source. */
+export type PhotoCredit = { label: string; href?: string };
+
+export type GuidePhoto = { src: string; alt: string; position?: string; credit?: PhotoCredit };
+
+// The drone footage in the hero, and the card that credits it.
+export const droneCredit = {
+  handle: '@kda.tx',
+  href: 'https://www.instagram.com/kda.tx/',
+  body: 'Our friend Kevin, Austin’s best drone photographer. Follow him →',
+};
+
+export type Season = {
+  eyebrow: string;
+  title: string;
+  body: string;
+  link: GuideLink;
+  /** The walk we are doing for it. Leave out when there isn't one. */
+  walk?: { title: string; facts: readonly { icon: string; text: string }[]; rsvp: GuideLink };
+};
+
+// The seasonal band under the hero. Swap this block each season (spring = wildflowers, summer = swimming holes),
+// or set it to `null` to hide the band. The Trail of Lights walk below is dated: clear it after Dec 16.
+export const season: Season | null = {
+  eyebrow: 'This season in Austin',
+  title: 'The Trail of Lights ✨ 🎄',
+  body: 'Every December, Zilker Park lights up with millions of lights, local food vendors and plenty of holiday cheer. Grab your walking crew, bundle up (Austin style, so a light jacket) and make a night of it.',
+  link: { label: 'Dates & tickets at austintrailoflights.org', href: 'https://austintrailoflights.org/' },
+  walk: {
+    title: 'Trail of Lights Walk',
+    facts: [
+      { icon: '📅', text: 'Wednesday, Dec 16 · 6:30 pm' },
+      { icon: '📍', text: 'Meet at our usual spot, Mattina Coffee' },
+      { icon: '🎟️', text: 'Free-entry night, no tickets needed' },
+    ],
+    rsvp: { label: 'RSVP on SweatPals', href: 'https://sweatpals.com/event/trail-of-lights-walk' },
+  },
+};
+
+export type Essential = {
   label: string;
   name: string;
   body: string;
-  link: GuideLink | null;
-  photo?: string;
-  /** Day/time, location and similar details. */
-  note?: string;
-  /** Paid Local Guide partners: shown first in their section, larger, with a "Featured Partner" badge. */
-  featured?: boolean;
+  photo: GuidePhoto;
+  /** Google Maps. */
+  map: string;
+  /** "Learn more" link. */
+  more: string;
 };
 
-export type GuideSection = { id: string; title: string; intro: string; listings: readonly GuideListing[] };
-
-// Swap this block each season (spring = wildflowers, summer = swimming holes).
-export const season = {
-  eyebrow: 'This season in Austin',
-  title: 'The Trail of Lights',
-  body: 'Every December, Zilker Park lights up with Austin’s favorite holiday tradition: a walkable trail of glowing light displays. Grab your walking crew, bundle up (Austin style, so a light jacket) and make a night of it.',
-  details: null as string | null, // TBD (client): dates and ticket info for 2026
-};
-
-export const guideSections: readonly GuideSection[] = [
+export const essentials: readonly Essential[] = [
   {
-    id: 'essentials',
-    title: 'The Austin Essentials',
-    intro: 'New to town? Start here. These are the places that make Austin, Austin.',
-    listings: [
-      {
-        label: 'The heart of the city',
-        name: 'Zilker Park',
-        body: '350+ acres of green space right by downtown. Picnics, frisbee, people-watching, and home to some of Austin’s biggest events.',
-        link: { label: 'Google Maps', href: maps('Zilker Park, Austin, TX') },
-      },
-      {
-        label: 'An Austin rite of passage',
-        name: 'Barton Springs Pool',
-        body: 'A natural spring-fed pool that stays around 68 degrees all year. Yes, people swim in winter. Yes, you should try it.',
-        link: null, // TBD: city website
-      },
-      {
-        // TBD (client): confirm the trail name and that it's where the weekly walks happen.
-        label: 'Where you’ll find us',
-        name: 'Lady Bird Lake Hike-and-Bike Trail',
-        body: 'Austin’s favorite loop along the water and our home base for walks every week. Bring a friend, or come make one.',
-        link: { label: 'Google Maps', href: maps('Lady Bird Lake Hike-and-Bike Trail, Austin, TX') },
-      },
-      {
-        label: 'Nature in the city',
-        name: 'Barton Creek Greenbelt',
-        body: 'Miles of shaded trails, limestone cliffs and swimming holes (after a good rain) just minutes from downtown.',
-        link: { label: 'Google Maps', href: maps('Barton Creek Greenbelt, Austin, TX') },
-      },
-      {
-        label: 'The best free afternoon',
-        name: 'Austin Central Library',
-        body: 'Not your average library: a gorgeous downtown building with a rooftop garden, cozy reading nooks and plenty of space to spend a slow afternoon.',
-        link: null, // TBD: library website
-      },
-    ],
+    label: 'The heart of the city',
+    name: 'Zilker Park',
+    body: '350+ acres of green space right by downtown. Picnics, frisbee, people-watching, and home to some of Austin’s biggest events.',
+    photo: {
+      src: '/photos/guide-zilker.jpg',
+      alt: 'Aerial view of Zilker Park with the downtown skyline',
+      credit: { label: 'City of Austin' },
+    },
+    map: maps('Zilker Park, Austin, TX'),
+    more: 'https://www.austintexas.gov/parks/locations/zilker-metropolitan-park',
   },
   {
-    id: 'best-spot-for',
-    title: 'The Best Spot For…',
-    intro: 'Our walk leaders’ go-to picks for the everyday stuff.',
-    listings: [
+    label: 'An Austin rite of passage',
+    name: 'Barton Springs Pool',
+    body: 'A natural spring-fed pool that stays around 68 degrees all year. Yes, people swim in winter. Yes, you should try it.',
+    photo: {
+      src: '/photos/guide-barton-springs.jpg',
+      alt: 'Barton Springs Pool on a sunny day',
+      credit: { label: 'City of Austin' },
+    },
+    map: maps('Barton Springs Pool, Austin, TX'),
+    more: 'https://www.austintexas.gov/parks/locations/about-barton-springs-pool',
+  },
+  {
+    // TBD (client): confirm the trail name and that it's where the weekly walks happen.
+    label: 'Where you’ll find us',
+    name: 'Lady Bird Lake Hike-and-Bike Trail',
+    body: 'Austin’s favorite loop along the water and our home base for walks every week. Bring a friend, or come make one.',
+    photo: {
+      src: '/photos/guide-trail.jpg',
+      alt: 'The Butler Trail boardwalk winding along Lady Bird Lake toward the downtown skyline',
+      credit: {
+        label: 'Visit Austin',
+        href: 'https://www.austintexas.org/austin-insider-blog/blog/post/austins-hike-bike-trail/',
+      },
+    },
+    map: maps('Lady Bird Lake Hike-and-Bike Trail, Austin, TX'),
+    more: 'https://thetrailconservancy.org/visit/',
+  },
+  {
+    label: 'Nature in the city',
+    name: 'Barton Creek Greenbelt',
+    body: 'Miles of shaded trails, limestone cliffs and swimming holes (after a good rain) just minutes from downtown.',
+    photo: {
+      src: '/photos/guide-greenbelt.jpg',
+      alt: 'Barton Creek winding through green limestone banks on the Greenbelt',
+      credit: { label: 'City of Austin' },
+    },
+    map: maps('Barton Creek Greenbelt, Austin, TX'),
+    more: 'https://www.austintexas.gov/parks/locations/barton-creek-greenbelt',
+  },
+];
+
+/** One place: a card that links out. `position` is the photo's CSS object-position. */
+export type Spot = { name: string; body: string; photo: string; position?: string; href: string };
+
+export type PerfectDay = {
+  icon: string;
+  tag: string;
+  title: string;
+  /** Three stops, in order. `time` is shown when the stops stack on small screens. */
+  stops: readonly (Spot & { time: string })[];
+};
+
+/** Column labels above the itineraries on wider screens. */
+export const dayTimes = ['Morning', 'Afternoon', 'Evening'] as const;
+
+export const perfectDays: readonly PerfectDay[] = [
+  {
+    icon: '☀️',
+    tag: 'An Austin tradition',
+    title: 'Pool day, the old-school way',
+    stops: [
       {
-        label: 'Best spot for coffee',
-        name: 'Merit Coffee', // TBD (client): confirm spelling
-        body: 'A local favorite with a few locations around town, perfect for a post-walk coffee date with your new friends.',
-        link: null, // TBD: website (all locations)
+        time: 'Morning',
+        name: 'Deep Eddy Pool',
+        body: 'Cool off in Austin’s historic spring-fed pool.',
+        photo: '/photos/guide-deep-eddy.jpg',
+        href: 'https://www.austintexas.gov/parks/locations/deep-eddy-pool',
       },
       {
-        label: 'Best spot to work from “home”',
-        name: 'Mozart’s Coffee Roasters',
-        body: 'Bring your laptop and grab a seat on the deck overlooking Lake Austin. The view makes Mondays a lot easier.',
-        link: null, // TBD: website
-      },
-      {
-        label: 'Best spot to grab dinner',
+        time: 'Afternoon',
         name: 'Pool Burger',
-        body: 'Laid-back, tiki-style burgers and drinks with summer-vacation energy all year long. Perfect for a casual group dinner.',
-        link: null, // TBD: website
+        body: 'Tiki-style burgers and frozen drinks right next door.',
+        photo: '/photos/guide-pool-burger.jpg',
+        href: 'https://poolburger.com/',
       },
       {
-        label: 'Best spot for live music',
-        name: 'Antone’s Nightclub',
-        body: 'You’re in the Live Music Capital of the World, so start with a legend. Antone’s has been Austin’s home of the blues since 1975.',
-        link: null, // TBD: website
-      },
-      {
-        label: 'Best spot for your groceries',
-        name: 'Barton Creek Farmers Market',
-        body: 'Make Saturday mornings a ritual: local produce, baked goods, coffee and food trucks from Austin-area farmers and makers.',
-        link: null, // TBD (client): day/time and location (goes in `note`), and a link
-      },
-      {
-        label: 'Best downtown market',
-        name: 'SFC Farmers’ Market Downtown',
-        body: 'Saturday mornings in Republic Square, with local farmers, fresh flowers and a great excuse to explore downtown on foot.',
-        link: null, // TBD (client): confirm day/time, and a link
-      },
-      {
-        label: 'Best spot to stay in the loop',
-        name: 'What When Where Austin', // TBD (client): confirm name and Instagram handle
-        body: 'Our favorite Instagram account for what’s happening around Austin this week. Follow them and you’ll never run out of plans.',
-        link: null, // TBD: Instagram @handle
+        time: 'Evening',
+        name: 'Deep Eddy Cabaret',
+        body: 'A classic neighborhood bar, pouring since 1951.',
+        photo: '/photos/guide-deep-eddy-cabaret.jpg',
+        href: 'https://www.deepeddycabaret.com/',
       },
     ],
   },
   {
-    id: 'find-your-people',
-    title: 'Find Your People',
-    intro: 'More ways to move, give back and build your community in Austin.',
-    listings: [
+    icon: '📚',
+    tag: 'A slow Saturday',
+    title: 'Coffee, books & a good stretch',
+    stops: [
       {
-        label: 'Best spot to stretch it out',
-        name: 'Suka Yoga', // TBD (client): confirm spelling
-        body: 'A welcoming yoga studio where it’s easy to feel at home, whether you’re new to yoga or new to Austin.',
-        link: null, // TBD (client): location + link
+        time: 'Morning',
+        name: 'Merit Coffee',
+        body: 'Start with a pour-over and a slow morning.',
+        photo: '/photos/guide-merit.jpg',
+        href: 'https://meritcoffee.com/',
       },
       {
-        // TBD (client): founded by NGWA's founder. Decide on a "founded by our very own …" disclosure line.
-        label: 'Best spot to feel like a kid again',
-        name: 'Back to Girlhood',
-        body: 'Adult gymnastics classes that bring back the fun: cartwheels, handstands and lots of laughing. No experience needed.',
-        link: null, // TBD: link
+        time: 'Afternoon',
+        name: 'BookPeople',
+        body: 'Get lost in the stacks at Austin’s beloved indie bookstore.',
+        photo: '/photos/guide-bookpeople.jpg',
+        href: 'https://www.bookpeople.com/',
       },
       {
-        label: 'Best app for fitness friends',
-        name: 'SweatPals',
-        body: 'Find group workouts, run clubs and social fitness events happening around Austin, and meet people while you’re at it.',
-        link: null, // TBD: app link
+        time: 'Evening',
+        name: 'Sukha Yoga',
+        body: 'Wind down with a class at one of their three studios.',
+        photo: '/photos/guide-sukha.jpg',
+        href: 'https://www.sukhayogaaustin.com/',
+      },
+    ],
+  },
+  {
+    icon: '🌅',
+    tag: 'Golden hour',
+    title: 'Brunch, thrift & a sunset view',
+    stops: [
+      {
+        time: 'Morning',
+        name: 'Swedish Hill',
+        body: 'Pastries, coffee and a cozy breakfast.',
+        photo: '/photos/guide-swedish-hill.jpg',
+        position: '50% 40%',
+        href: 'https://www.swedishhillaustin.com/',
       },
       {
-        label: 'Best spot to foster a puppy',
-        name: 'Austin Pets Alive!',
-        body: 'Not ready to adopt? Foster! Austin Pets Alive! makes it easy to bring home a dog or cat for a little while. The cuddles are guaranteed.',
-        link: null, // TBD: website (foster program)
+        time: 'Afternoon',
+        name: 'Austin Pets Alive! Thrift',
+        body: 'Thrift for a cause: purchases support the shelter.',
+        photo: '/photos/guide-apa-thrift.jpg',
+        href: 'https://www.austinpetsalive.org/shop/thrift',
+      },
+      {
+        time: 'Sunset',
+        name: '360 Bridge Overlook',
+        body: 'Watch the sun set over the Pennybacker Bridge.',
+        photo: '/photos/guide-360-bridge.jpg',
+        href: 'https://www.austintexas.org/austin-insider-blog/blog/post/360-bridge/',
       },
     ],
   },
 ];
+
+export const perfectDayCredit = 'Photos from each business’s website or Instagram.';
+
+/** `instagram: true` is for Instagram-only accounts: `photo` is their profile picture, shown round on a tile. */
+export type BestSpot = Spot & { instagram?: boolean };
+
+export type BestSpotCategory = { icon: string; title: string; spots: readonly BestSpot[] };
+
+export const bestSpots: readonly BestSpotCategory[] = [
+  {
+    icon: '🥕',
+    title: 'Local produce',
+    spots: [
+      {
+        name: 'SFC Farmers’ Market Downtown',
+        body: 'Saturdays at Republic Square',
+        photo: '/photos/guide-sfc-market.jpg',
+        href: 'https://sustainablefoodcenter.org/farmers-markets-support/sfc-farmers-markets/',
+      },
+      {
+        name: 'Barton Creek Farmers Market',
+        body: 'A Saturday-morning favorite',
+        photo: '/photos/guide-barton-creek-market.jpg',
+        href: 'https://www.instagram.com/bartoncreekfarmersmarket/',
+      },
+      {
+        name: 'Mueller Farmers Market',
+        body: 'Sundays in Mueller',
+        photo: '/photos/guide-mueller-market.jpg',
+        href: 'https://texasfarmersmarket.org/mueller',
+      },
+      {
+        name: 'Lone Star Farmers Market',
+        body: 'Sundays out in Bee Cave',
+        photo: '/photos/guide-lone-star-market.jpg',
+        position: '50% 14%',
+        href: 'https://www.lonestarfarmersmarket.com/',
+      },
+    ],
+  },
+  {
+    icon: '🎸',
+    title: 'Live music',
+    spots: [
+      {
+        name: 'Antone’s Nightclub',
+        body: 'Austin’s home of the blues',
+        photo: '/photos/guide-antones.jpg',
+        href: 'https://www.antonesnightclub.com/',
+      },
+      {
+        name: 'The Saxon Pub',
+        body: 'Intimate shows, local legends',
+        photo: '/photos/guide-saxon-pub.jpg',
+        href: 'https://www.instagram.com/thesaxonpub/',
+      },
+      {
+        name: 'The Continental Club',
+        body: 'A South Congress icon',
+        photo: '/photos/guide-continental-club.jpg',
+        href: 'https://www.continentalclub.com/',
+      },
+    ],
+  },
+  {
+    icon: '🥊',
+    title: 'Social & fitness',
+    spots: [
+      {
+        name: 'Austin Women’s Boxing Club',
+        body: 'All-women boxing, beginners welcome',
+        photo: '/photos/guide-boxing-club.jpg',
+        href: 'https://www.austinwomensboxingclub.com/',
+      },
+      {
+        name: 'Good Grief Running Club',
+        body: 'Monday-morning runs + coffee',
+        photo: '/photos/guide-good-grief.jpg',
+        position: '50% 30%',
+        href: 'https://goodgriefrunning.com/',
+      },
+      {
+        name: 'ATX Girl Hangouts',
+        body: 'All-women events to find friends & community',
+        photo: '/photos/guide-avatar-girlhangouts.jpg',
+        href: 'https://www.instagram.com/atxgirlhangouts/',
+        instagram: true,
+      },
+    ],
+  },
+  {
+    icon: '💻',
+    title: 'Working remotely',
+    spots: [
+      {
+        name: 'Mozart’s Coffee Roasters',
+        body: 'Laptop + a deck on Lake Austin',
+        photo: '/photos/guide-mozarts.jpg',
+        href: 'https://www.instagram.com/mozartscoffee/',
+      },
+      {
+        name: 'Brew & Brew',
+        body: 'Coffee by day, craft beer by night',
+        photo: '/photos/guide-brew-and-brew.jpg',
+        href: 'https://www.instagram.com/thebrewandbrew/',
+      },
+      {
+        name: 'The Carpenter Hotel',
+        body: 'A calm, sunny lobby to settle into',
+        photo: '/photos/guide-carpenter-hotel.jpg',
+        href: 'https://www.instagram.com/carpenterhotel/',
+      },
+    ],
+  },
+  {
+    icon: '📣',
+    title: 'Staying in the loop',
+    spots: [
+      {
+        name: 'SweatPals',
+        body: 'Find your people at fitness & wellness events',
+        photo: '/photos/guide-avatar-sweatpals.jpg',
+        href: 'https://www.instagram.com/sweatpalsapp/',
+        instagram: true,
+      },
+      {
+        name: 'When Where What Austin',
+        body: 'What’s happening in Austin right now',
+        photo: '/photos/guide-avatar-www.jpg',
+        href: 'https://www.instagram.com/whenwherewhataustin/',
+        instagram: true,
+      },
+      {
+        name: 'ATX with Eleanor',
+        body: 'An ATX girl’s favorite Austin finds',
+        photo: '/photos/guide-avatar-eleanor.jpg',
+        href: 'https://www.instagram.com/atxwitheleanor/',
+        instagram: true,
+      },
+    ],
+  },
+];
+
+// The photo beside the "Have a place you love?" form.
+export const sharePhoto: GuidePhoto = {
+  src: '/photos/guide-soco.jpg',
+  alt: 'Colorful local shops along South Congress Avenue in Austin',
+  position: '30% 60%',
+  credit: {
+    label: 'Visit Austin',
+    href: 'https://www.austintexas.org/listings/south-congress-avenue-%28soco%29/4359/',
+  },
+};

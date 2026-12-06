@@ -1,20 +1,21 @@
 import { ArrowUpRightIcon } from 'lucide-react';
-import Image from 'next/image';
 import { InstagramEmbed } from '@/components/instagram-embed';
+import { CountUp } from '@/components/count-up';
 import type { Showcase } from '@/components/partner-showcase';
 import { PhoneFrame } from '@/components/phone-frame';
 import { Photo } from '@/components/photo';
 import { Badge } from '@/components/ui/badge';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { cn } from '@/lib/utils';
 
-// The case studies on Brand Partnerships, one tab each. Copy is from Maddie's walkthrough of the page.
-// TBD (client): a second K18 photo (the AirWash keychain held up) and a fifth Grace & Stella photo (the tote table).
+// The case studies on Brand Partnerships, one accordion row each. Copy is from Maddie's walkthrough of the page.
 
-function Intro({ tag, title, children }: { tag: string; title: string; children: React.ReactNode }) {
+// The opening of a case study. The accordion row above it already shows the brand and its tag, so a title is only
+// given when it says more than the brand's name.
+function Intro({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
     <header className="flex max-w-4xl flex-col gap-3">
-      <p className="eyebrow text-berry dark:text-pink">{tag}</p>
-      <h3 className="text-4xl leading-[1.02] md:text-5xl">{title}</h3>
+      {title && <h3 className="text-4xl leading-[1.02] md:text-5xl">{title}</h3>}
       <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">{children}</p>
     </header>
   );
@@ -38,6 +39,27 @@ function Body({ children }: { children: React.ReactNode }) {
   return <div className="flex max-w-3xl flex-col gap-4 text-lg leading-relaxed text-foreground/80">{children}</div>;
 }
 
+// A short silent clip that loops in a photo-sized tile. The poster sits underneath: it shows while the clip loads and
+// stands in for it under reduced motion. `name` is shared by /photos/<name>.jpg and /video/<name>.mp4.
+function Clip({ name, alt, sizes, className }: { name: string; alt: string; sizes?: string; className?: string }) {
+  return (
+    <div className={cn('relative', className)}>
+      <Photo src={`/photos/${name}.jpg`} alt={alt} sizes={sizes} className="absolute inset-0" />
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster={`/photos/${name}.jpg`}
+        aria-hidden
+        className="absolute inset-0 size-full rounded-3xl object-cover motion-reduce:hidden"
+      >
+        <source src={`/video/${name}.mp4`} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
+
 const astonPhotos = [
   { n: '12', alt: 'Walkers in Aston Martin caps take a selfie on the pedestrian bridge over Lady Bird Lake' },
   { n: '14', alt: 'A walker holds an Austin Race Week sign on the bridge with the skyline behind' },
@@ -45,6 +67,8 @@ const astonPhotos = [
   { n: '05', alt: 'A group of walkers smiling on the trail after dark' },
   { n: '08', alt: 'Aston Martin team members chatting with walkers under the string lights' },
   { n: '10', alt: 'A walker smiles in the evening light before the walk' },
+  { n: 'gathering', alt: 'Walkers and the Aston Martin team gather on the plaza before the walk sets off' },
+  { n: 'group', alt: 'The whole group poses on the lawn at night with the Austin skyline behind' },
 ];
 
 const aston: Showcase = {
@@ -54,7 +78,7 @@ const aston: Showcase = {
   thumb: { src: '/photos/partner-aston-martin-car.jpg' },
   content: (
     <>
-      <Intro tag="Custom event" title="Aston Martin Aramco Formula One Team">
+      <Intro title="Aston Martin Aramco Formula One Team">
         Welcoming the team to Austin with a walk designed to celebrate Formula 1 week.
       </Intro>
       <div className="flex items-stretch gap-4">
@@ -136,9 +160,7 @@ const pepsi: Showcase = {
   thumb: { src: '/photos/partner-pepsi-walker.jpg' },
   content: (
     <>
-      <Intro tag="Product launch + content" title="Pepsi">
-        Introducing Pepsi Prebiotic Cola to hundreds of women, then carrying it online.
-      </Intro>
+      <Intro>Introducing Pepsi Prebiotic Cola to hundreds of women, then carrying it online.</Intro>
       <div className="grid grid-cols-2 items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Photo
           src="/photos/partner-pepsi-walker.jpg"
@@ -158,7 +180,7 @@ const pepsi: Showcase = {
             sizes="(min-width: 768px) 30vw, 50vw"
             className="aspect-[3/4] size-full md:aspect-auto"
           />
-          <ViewsBadge views="12,369" />
+          <ViewsBadge views={12369} />
         </div>
       </div>
       <Body>
@@ -176,11 +198,13 @@ const pepsi: Showcase = {
 };
 
 // The view count from the content report, drawn as a ring like the Instagram insights screen.
-function ViewsBadge({ views }: { views: string }) {
+function ViewsBadge({ views }: { views: number }) {
   return (
     <div className="absolute -right-2 -bottom-4 flex size-28 flex-col items-center justify-center rounded-full bg-white text-charcoal shadow-[0_18px_40px_-18px_rgb(43_37_32/0.7)] ring-[6px] ring-pink ring-inset md:-right-5 md:size-36">
       <span className="text-xs text-charcoal/60">Views</span>
-      <span className="font-heading text-xl md:text-2xl">{views}</span>
+      <span className="font-heading text-xl md:text-2xl">
+        <CountUp value={views} />
+      </span>
     </div>
   );
 }
@@ -192,19 +216,10 @@ const chewy: Showcase = {
   thumb: { src: '/logos/chewy-vet-care.png', logo: true },
   content: (
     <>
-      <div className="flex flex-col gap-6">
-        <Image
-          src="/logos/chewy-vet-care.png"
-          alt="Chewy Vet Care"
-          width={940}
-          height={788}
-          className="h-24 w-auto self-start object-contain object-left md:h-28"
-        />
-        <Intro tag="Multi-month partnership" title="Amplifying a new clinic’s reach.">
-          When Chewy Vet Care opened a new clinic in Austin, they partnered with us over several months to meet the
-          community in person, again and again.
-        </Intro>
-      </div>
+      <Intro title="Amplifying a new clinic’s reach.">
+        When Chewy Vet Care opened a new clinic in Austin, they partnered with us over several months to meet the
+        community in person, again and again.
+      </Intro>
       <Body>
         <p>
           Each time, their team showed up to our walks with on-site tabling and brand ambassadors handing out swag bags,
@@ -216,9 +231,9 @@ const chewy: Showcase = {
         items={['Multi-month partnership', 'On-site tabling + brand ambassadors', 'Swag bags', 'Social promotion']}
       />
       <div className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <InstagramEmbed url="https://www.instagram.com/reel/DGMGianBaAK/" />
         <InstagramEmbed url="https://www.instagram.com/p/DUjBUzOgXyJ/" />
         <InstagramEmbed url="https://www.instagram.com/p/DX7oB2wB7FX/" />
+        <InstagramEmbed url="https://www.instagram.com/reel/DGMGianBaAK/" />
       </div>
     </>
   ),
@@ -231,22 +246,26 @@ const k18: Showcase = {
   thumb: { src: '/photos/partner-k18-clip.jpg' },
   content: (
     <>
-      <Intro tag="Product launch + social" title="K18">
-        Launching AirWash dry shampoo right where it&apos;s needed most: on a walk.
-      </Intro>
-      <div className="flex items-stretch gap-4">
+      <Intro>Launching AirWash dry shampoo right where it&apos;s needed most: on a walk.</Intro>
+      <div className="grid grid-cols-2 items-stretch gap-4 md:grid-cols-[1fr_1fr_auto]">
         <Photo
           src="/photos/partner-k18-clip.jpg"
           alt="A K18 AirWash bottle clipped to a walker's bag on the trail"
-          sizes="(min-width: 1024px) 60rem, 100vw"
+          sizes="(min-width: 768px) 30vw, 50vw"
           position="center 60%"
-          className="aspect-[4/5] flex-1 sm:aspect-[4/3] md:aspect-auto"
+          className="aspect-[3/4] md:aspect-auto"
+        />
+        <Clip
+          name="partner-k18-keychain"
+          alt="A walker holds up her K18 AirWash keychain before the walk"
+          sizes="(min-width: 768px) 30vw, 50vw"
+          className="aspect-[3/4] md:aspect-auto"
         />
         <PhoneFrame
           src="/photos/partner-k18-tiktok.jpg"
           alt="Our TikTok of a walker laughing as she shows off her AirWash"
           island={false}
-          className="hidden w-60 sm:block"
+          className="hidden w-52 md:block lg:w-60"
         />
       </div>
       <Body>
@@ -267,9 +286,7 @@ const graceStella: Showcase = {
   thumb: { src: '/photos/partner-grace-stella-patches.jpg' },
   content: (
     <>
-      <Intro tag="Brand-hosted walk" title="Grace & Stella">
-        A Saturday morning walk built entirely around their brand.
-      </Intro>
+      <Intro>A Saturday morning walk built entirely around their brand.</Intro>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:grid-rows-2">
         <Photo
           src="/photos/partner-grace-stella-crowd.jpg"
@@ -283,18 +300,24 @@ const graceStella: Showcase = {
           sizes="(min-width: 768px) 33vw, 50vw"
           className="aspect-square md:aspect-[4/3]"
         />
-        <Photo
-          src="/photos/partner-grace-stella-product.jpg"
-          alt="Grace & Stella eye patches with iced morning drinks"
+        <Clip
+          name="partner-grace-stella-drinks"
+          alt="A tray of iced morning drinks with Grace & Stella eye patches and claw clips"
           sizes="(min-width: 768px) 33vw, 50vw"
           className="aspect-square md:aspect-[4/3]"
         />
         <Photo
           src="/photos/ways-custom.jpg"
           alt="Walkers head off carrying orange Make Mornings Brighter totes"
-          sizes="(min-width: 768px) 66vw, 100vw"
+          sizes="(min-width: 768px) 33vw, 50vw"
           position="center 40%"
-          className="col-span-2 aspect-[2/1] md:aspect-auto"
+          className="aspect-square md:aspect-[4/3]"
+        />
+        <Clip
+          name="partner-grace-stella-table"
+          alt="Walkers pick up orange totes at the Grace & Stella table"
+          sizes="(min-width: 768px) 33vw, 50vw"
+          className="aspect-square md:aspect-[4/3]"
         />
       </div>
       <Body>

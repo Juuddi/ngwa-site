@@ -216,3 +216,200 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Home page */
+/* "You are not alone." slides in from the right, and its star spins in with it, as the band scrolls up the
+   bottom 70% of the viewport. Static where scroll-driven animations aren't supported or motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .not-alone {
+      view-timeline-name: --not-alone;
+    }
+    .not-alone-text,
+    .not-alone-star {
+      animation: not-alone-slide linear both;
+      animation-timeline: --not-alone;
+      animation-range: cover 0 cover 70vh;
+    }
+    .not-alone-star {
+      animation-name: not-alone-spin;
+    }
+  }
+}
+@keyframes not-alone-slide {
+  from {
+    opacity: 0;
+    translate: 60vw 0;
+  }
+  62.5% {
+    opacity: 1;
+  }
+}
+@keyframes not-alone-spin {
+  from {
+    rotate: -540deg;
+    scale: 1.25;
+  }
+}
+/* Local guide card: the pin hops and a band of light sweeps across. */
+@keyframes pin-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-9px);
+  }
+  55% {
+    transform: translateY(0) scaleY(0.9);
+  }
+  65% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes guide-shine {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* Local Partnerships page */
+/* Gentle bob for the floating cards beside "Ways to plug in". Uses `translate` so each card keeps its own rotate. */
+@keyframes local-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Local Guide page */
+/* The guide opens on a light pink hero, so until the page scrolls its header is a frosted pink bar with charcoal
+   type instead of cream type on a dark fade. */
+.guide-hero {
+  background: radial-gradient(
+    120% 90% at 15% 10%,
+    color-mix(in oklab, var(--color-pink) 7%, white) 0%,
+    color-mix(in oklab, var(--color-pink) 20%, white) 45%,
+    color-mix(in oklab, var(--color-pink) 30%, white) 75%,
+    color-mix(in oklab, var(--color-pink) 36%, white) 100%
+  );
+}
+html:has(.guide-hero) header.fixed:not([data-scrolled]) {
+  background: color-mix(in srgb, color-mix(in oklab, var(--color-pink) 12%, white) 82%, transparent);
+  color: var(--color-charcoal);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-berry) 12%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* Dusk sky behind the Austin Essentials heading. */
+.guide-dusk {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-pink) 16%, var(--background)) 0%,
+    color-mix(in oklab, var(--color-pink) 6%, var(--background)) 38%,
+    var(--background) 62%
+  );
+}
+/* The ACL flags stand in the gap between the hero's buttons (which end about 22rem into the content column) and
+   the drone credit card (3rem left of the video), with their poles planted 22px into the band below. */
+.guide-flags {
+  --buttons-end: calc(max(2rem, (100vw - 80rem) / 2 + 2rem) + 22rem);
+  --card-start: calc(100vw - max(1.5rem, (100vw - 80rem) / 2 + 1.5rem) - min(40vw, 42rem) - 3rem);
+  bottom: calc(100% - 22px);
+  left: calc((var(--buttons-end) + var(--card-start)) / 2);
+  height: clamp(150px, 100svh - 36rem, 230px);
+  translate: -50% 0;
+}
+/* Fairy lights on the seasonal band: warm gold, every third one pink, every fourth ice blue. */
+.guide-lights i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ffd98a;
+  box-shadow: 0 0 10px 3px rgb(255 217 138 / 0.55);
+  opacity: 0.25;
+  animation: guide-twinkle 2.4s ease-in-out infinite;
+}
+.guide-lights i:nth-child(3n) {
+  background: var(--color-pink);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--color-pink) 50%, transparent);
+}
+.guide-lights i:nth-child(4n) {
+  background: #9fe3ff;
+  box-shadow: 0 0 10px 3px rgb(159 227 255 / 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-lights i {
+    opacity: 0.6;
+  }
+}
+@keyframes guide-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes guide-like {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  10% {
+    transform: translate(2px, -14px) scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-10px, -60px) scale(1) rotate(-8deg);
+  }
+  70% {
+    transform: translate(8px, -110px) scale(0.9) rotate(6deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-4px, -160px) scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes guide-like-alt {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  10% {
+    transform: translate(-2px, -14px) scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(12px, -64px) rotate(8deg);
+  }
+  70% {
+    transform: translate(-6px, -112px) scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(6px, -158px) scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes guide-bat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 6px -5px;
+  }
+  50% {
+    translate: 12px 2px;
+  }
+  75% {
+    translate: 4px 6px;
+  }
+}

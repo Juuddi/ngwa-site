@@ -141,7 +141,7 @@ export default function VolunteerPage() {
         </div>
       </Section>
 
-      <section className="on-pink bg-pink text-charcoal">
+      <section id="apply" className="on-pink bg-pink text-charcoal">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-24 md:px-8 lg:grid-cols-[1.2fr_1fr] lg:py-32">
           <div className="flex flex-col items-start gap-6">
             <p className="eyebrow">Now recruiting</p>

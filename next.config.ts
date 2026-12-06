@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
       { source: '/blog', destination: '/journal', permanent: true },
       { source: '/testimonials', destination: '/about', permanent: true },
       { source: '/testimonial/:slug*', destination: '/about', permanent: true },
-      { source: '/community-guide', destination: '/local-partnerships#guide', permanent: true },
+      { source: '/community-guide', destination: '/local-guide', permanent: true },
       { source: '/team/:slug*', destination: '/about', permanent: true },
       ...posts.map(post => ({ source: post.legacyPath, destination: `/journal/${post.slug}`, permanent: true })),
     ];
