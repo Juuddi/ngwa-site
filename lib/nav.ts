@@ -75,7 +75,7 @@ export const navItems: readonly NavItem[] = [
         path: '/local-partnerships',
         label: 'Local Partnerships',
         title: 'Local partnerships',
-        description: 'Ways for Austin businesses and nonprofits to partner with us, plus our local guide to the city.',
+        description: 'Ways for Austin businesses and nonprofits to partner with us and reach our walking community.',
         changeFrequency: 'monthly',
         priority: 0.7,
       },
@@ -93,9 +93,19 @@ export const donateEntry: NavEntry = {
   priority: 0.8,
 };
 
-// Unlisted pages: live at their URLs (and in the sitemap) but deliberately not linked from the header, footer,
-// or other pages, matching the WordPress site. /upcoming-walks is the Instagram link-in-bio page.
+// Unlisted pages: live at their URLs (and in the sitemap) but deliberately not linked from the header or footer.
+// /events, /upcoming-walks and /journal are not linked from other pages either, matching the WordPress site;
+// /upcoming-walks is the Instagram link-in-bio page. /local-guide is reached from the card on the home page.
+// TBD (client): whether /local-guide gets a header or footer link.
 export const unlistedEntries: readonly NavEntry[] = [
+  {
+    path: '/local-guide',
+    label: 'Local Guide',
+    title: 'Austin Local Guide',
+    description: 'Our welcome to Austin: the parks, coffee shops, markets and music we love, picked by our walkers.',
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
   {
     path: '/events',
     label: 'Events',

@@ -1,8 +1,8 @@
-import { ArrowUpRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { JournalEntry } from '@/components/journal-entry';
+import { handwriting, JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
 import { type MarqueePhoto, PhotoMarquee } from '@/components/photo-marquee';
@@ -12,9 +12,8 @@ import { StoryGlobe } from '@/components/story-globe';
 import { type Milestone, StoryTimeline } from '@/components/story-timeline';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { navEntry, navMetadata } from '@/lib/nav';
+import { donateEntry, navEntry, navMetadata } from '@/lib/nav';
 import { cn } from '@/lib/utils';
-import { volunteerFormUrl } from '@/lib/walks';
 import { board, founder, marketingCommittee, type Person, walkLeaders } from '@/lib/team';
 
 const page = navEntry('/about');
@@ -81,6 +80,47 @@ const alumni: readonly MarqueePhoto[] = [
   { src: '/photos/alumni-09.jpg', alt: 'Volunteers in pink on a night walk' },
   { src: '/photos/alumni-10.jpg', alt: 'A volunteer leading a line of walkers on the trail' },
 ];
+
+const roles = [
+  {
+    name: 'Walk Leader',
+    text: 'Be a friendly face on Wednesdays. Welcome first-timers, lead the route and make sure no one walks alone.',
+    chip: 'Wednesday evenings',
+    photo: {
+      src: '/photos/about-role-walk-leader.jpg',
+      alt: 'Walk leaders welcoming a circle of walkers before a Wednesday walk',
+      position: 'center 40%',
+    },
+  },
+  {
+    name: 'Content Creator',
+    text: 'Capture the moments that make NGWA special. Photos, videos and stories for our socials, shot at walks and events.',
+    chip: 'Walks & events you choose',
+    photo: {
+      src: '/photos/about-role-content-creator.jpg',
+      alt: 'Two women laughing over a phone on a winter night walk',
+      position: 'center 30%',
+    },
+  },
+  {
+    name: 'Event Support',
+    text: 'Help bring our socials, workshops and big events to life, from setup and check-in to making every guest feel welcome.',
+    chip: 'Event by event',
+    photo: {
+      src: '/photos/about-role-event-support.jpg',
+      alt: 'Two friends smiling together at a No Girl Walks Alone event',
+      position: 'center 45%',
+    },
+  },
+] as const;
+
+// The closing band's teaser for the ways to plug in beyond the three volunteer roles.
+const moreWays = [
+  'Officer roles on our leadership team',
+  'Drop-in projects for professionals',
+  'Spaces, gear & grand prizes',
+  'Introductions to people we should know',
+] as const;
 
 const initials = (name: string) =>
   name
@@ -172,17 +212,7 @@ function LeadCard({ person }: { person: Person }) {
 }
 
 // One volunteer team: leads on large cards, everyone else on chips.
-function Team({
-  title,
-  intro,
-  people,
-  children,
-}: {
-  title: string;
-  intro: string;
-  people: readonly Person[];
-  children?: React.ReactNode;
-}) {
+function Team({ title, intro, people }: { title: string; intro: string; people: readonly Person[] }) {
   const leads = people.filter(p => p.lead);
   const members = people.filter(p => !p.lead);
   return (
@@ -202,7 +232,6 @@ function Team({
         {members.map(person => (
           <PersonChip key={person.name} person={person} />
         ))}
-        {children}
       </div>
     </div>
   );
@@ -252,13 +281,26 @@ export default function AboutPage() {
             </blockquote>
           </div>
           <div className="grid gap-8 lg:grid-cols-2">
-            {/* Stand-in until the drone shot of the group on the bridge arrives. */}
-            <Photo
-              src="/photos/about-founder-group.jpg"
-              alt="Walkers crossing the bridge over Lady Bird Lake with the Austin skyline behind them"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="aspect-[4/5] w-full lg:aspect-auto lg:h-full"
-            />
+            {/* Drone footage of the group on the bridge; the poster stands in for reduced motion. */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgb(43_37_32/0.6)] lg:aspect-auto lg:min-h-[38rem]">
+              <Photo
+                src="/photos/about-drone-poster.jpg"
+                alt="A No Girl Walks Alone group on the bridge over Lady Bird Lake with the Austin skyline behind them"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="absolute inset-0"
+              />
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="/photos/about-drone-poster.jpg"
+                aria-hidden
+                className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+              >
+                <source src="/video/about-drone.mp4" type="video/mp4" />
+              </video>
+            </div>
             <JournalEntry {...founder.journal} />
           </div>
         </div>
@@ -320,15 +362,11 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <Team title="Walk Leader Team" intro="The friendly faces who welcome you every Wednesday." people={walkLeaders}>
-          <Link
-            href="/volunteer"
-            className="flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-pink bg-pink/10 p-3 pr-5 pl-5 font-medium transition-colors hover:bg-pink hover:text-charcoal"
-          >
-            Open position · Apply here
-            <ArrowUpRightIcon className="size-4" />
-          </Link>
-        </Team>
+        <Team
+          title="Walk Leader Team"
+          intro="The friendly faces who welcome you every Wednesday."
+          people={walkLeaders}
+        />
 
         <Team
           title="Marketing & Storytelling Team"
@@ -351,68 +389,122 @@ export default function AboutPage() {
       </section>
 
       {/* Get involved. */}
-      <Section className="bg-muted" innerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-        <SectionIntro
-          eyebrow="Get involved"
-          title={
-            <>
-              Volunteer with <em>us</em>
-            </>
-          }
-        >
-          <p>
-            No Girl Walks Alone wouldn&apos;t be what it is without the people who show up week after week, behind the
-            scenes and beside one another. Our volunteers are the heartbeat of this community, turning ideas into action
-            and helping every walk, event, and initiative come to life. We&apos;re endlessly grateful for the time,
-            care, and energy they pour into making this mission real.
-          </p>
-          <div className="mt-2 flex flex-col gap-4 rounded-[2rem] bg-card p-6 text-card-foreground ring-1 ring-border md:p-8">
-            <p className="font-heading text-3xl">Interested in volunteering?</p>
-            <p className="text-muted-foreground">
-              Tell us a little about yourself and we&apos;ll be in touch about ways to get involved.
+      <Section className="bg-muted" innerClassName="gap-16 lg:gap-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <SectionIntro
+            eyebrow="Get involved"
+            title={
+              <>
+                Volunteer with <em>us</em>
+              </>
+            }
+          >
+            <p>
+              No Girl Walks Alone wouldn&apos;t be what it is without the people who show up week after week, behind the
+              scenes and beside one another. Our volunteers are the heartbeat of this community, turning ideas into
+              action and helping every walk, event, and initiative come to life. We&apos;re endlessly grateful for the
+              time, care, and energy they pour into making this mission real.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button
-                size="xl"
-                className="h-auto min-h-12 w-full py-3 whitespace-normal sm:w-auto"
-                render={<a href={volunteerFormUrl} target="_blank" rel="noopener noreferrer" />}
-                nativeButton={false}
-              >
-                Submit your interest application <ArrowUpRightIcon />
-              </Button>
-              <Button
-                size="xl"
-                variant="outline"
-                className="w-full sm:w-auto"
-                render={<Link href="/volunteer" />}
-                nativeButton={false}
-              >
-                Learn about volunteering
-              </Button>
-            </div>
+            <p>
+              Most of our volunteers start in one of three roles. No experience needed, just a love for this community
+              and a willingness to show up.
+            </p>
+          </SectionIntro>
+          <div className="grid grid-cols-2 gap-4">
+            <Photo
+              src="/photos/about-volunteers-tent.jpg"
+              alt="Four volunteers smiling under the event tent"
+              position="center 40%"
+              className="col-span-2 aspect-[16/9]"
+            />
+            <Photo
+              src="/photos/about-leaders.jpg"
+              alt="Three walk leaders in front of a food truck"
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="aspect-[3/4]"
+            />
+            <Photo
+              src="/photos/about-crowd.jpg"
+              alt="Walkers chatting at the Wednesday meetup"
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="aspect-[3/4] rotate-2"
+            />
           </div>
-        </SectionIntro>
-        <div className="grid grid-cols-2 gap-4">
-          <Photo
-            src="/photos/about-volunteers-tent.jpg"
-            alt="Four volunteers smiling under the event tent"
-            position="center 40%"
-            className="col-span-2 aspect-[16/9]"
-          />
-          <Photo
-            src="/photos/about-leaders.jpg"
-            alt="Three walk leaders in front of a food truck"
-            sizes="(min-width: 1024px) 25vw, 50vw"
-            className="aspect-[3/4]"
-          />
-          <Photo
-            src="/photos/about-crowd.jpg"
-            alt="Walkers chatting at the Wednesday meetup"
-            sizes="(min-width: 1024px) 25vw, 50vw"
-            className="aspect-[3/4] rotate-2"
-          />
+        </div>
+
+        <div className="flex flex-col gap-8">
+          {/* TBD (client): confirm the time commitment for each role; it goes beside this lead-in. */}
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h3 className="text-4xl leading-none md:text-5xl">Ways to volunteer</h3>
+            <p className="max-w-xl text-lg text-muted-foreground">Pick what fits your life.</p>
+          </div>
+          <ul className="grid gap-5 md:grid-cols-3">
+            {roles.map(role => (
+              <li
+                key={role.name}
+                className="flex flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)]"
+              >
+                <Photo {...role.photo} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[4/3] rounded-none" />
+                <div className="flex flex-1 flex-col items-start gap-3 p-6">
+                  <h4 className="text-3xl leading-none">{role.name}</h4>
+                  <p className="leading-normal text-muted-foreground">{role.text}</p>
+                  <Badge variant="secondary" className="mt-auto h-auto px-3 py-1 font-mono tracking-wider uppercase">
+                    {role.chip}
+                  </Badge>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button
+              size="xl"
+              className="w-full sm:w-auto"
+              render={<Link href="/volunteer#apply" />}
+              nativeButton={false}
+            >
+              Submit your interest <ArrowRightIcon data-icon="inline-end" />
+            </Button>
+            <p className="text-lg text-muted-foreground">
+              Tell us which role you&apos;re drawn to and we&apos;ll reach out.
+            </p>
+          </div>
         </div>
       </Section>
+
+      {/* More ways to plug in. */}
+      <section className="bg-berry text-cream">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+          <div className="flex flex-col items-start gap-4">
+            <p className={cn('text-3xl leading-none text-cream/80', handwriting.className)}>
+              want to be even more involved?
+            </p>
+            <h2 className="text-5xl leading-[0.98] md:text-6xl">There&apos;s a place for you on our team.</h2>
+            <p className="text-lg leading-relaxed text-cream/85">
+              We&apos;re growing, and there are more ways to plug in than ever. Join our leadership team, lend your
+              expertise to a project, or share a resource we need. See everything No Girl Walks Alone needs right now.
+            </p>
+            <Button
+              size="xl"
+              variant="onCharcoal"
+              className="mt-3 h-auto min-h-12 w-full py-3 whitespace-normal sm:w-auto"
+              render={<Link href={donateEntry.path} />}
+              nativeButton={false}
+            >
+              See how you can support us <ArrowRightIcon data-icon="inline-end" />
+            </Button>
+          </div>
+          <ol className="flex flex-col gap-3">
+            {moreWays.map((way, i) => (
+              <li key={way} className="flex items-baseline gap-4 border-b border-cream/20 pb-3 text-lg">
+                <span aria-hidden className={cn('min-w-7 text-2xl text-cream/80', handwriting.className)}>
+                  0{i + 1}
+                </span>
+                {way}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
     </>
   );
 }

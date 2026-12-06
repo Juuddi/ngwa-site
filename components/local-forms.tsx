@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { FormCard, RadioField, TextAreaField, TextField } from '@/components/inquiry-form';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { firstName, sendInquiry } from '@/lib/inquiry';
 
 // Radio label → the short form used in the notification subject line.
@@ -10,31 +12,45 @@ const options = {
   guide: 'Local Guide Feature (6-month minimum)',
   trade: 'Treat Our Team (trade)',
   event: 'Event Partner Spot',
+  gift: 'Gifting product to the volunteer team',
   nonprofit: 'Nonprofit Collaboration',
 } as const;
 const short: Record<string, string> = {
   [options.guide]: 'Local Guide Feature',
   [options.trade]: 'Treat Our Team',
   [options.event]: 'Event Partner Spot',
+  [options.gift]: 'Volunteer Team Gift',
   [options.nonprofit]: 'Nonprofit Collaboration',
 };
 
 export type LocalOption = keyof typeof options;
 
 const EVENT = 'ngwa:local-interest';
+const select = (option: LocalOption) => window.dispatchEvent(new CustomEvent(EVENT, { detail: options[option] }));
 
 // The button on each "Ways to plug in" card: jumps to the form with that option already selected.
 export function InterestButton({ option, children }: { option: LocalOption; children: React.ReactNode }) {
   return (
-    <Button
-      size="xl"
-      render={
-        <a href="#inquiry" onClick={() => window.dispatchEvent(new CustomEvent(EVENT, { detail: options[option] }))} />
-      }
-      nativeButton={false}
-    >
+    <Button size="xl" render={<a href="#inquiry" onClick={() => select(option)} />} nativeButton={false}>
       {children}
     </Button>
+  );
+}
+
+// The same jump as a text link, for the product options.
+export function InterestLink({
+  option,
+  className,
+  children,
+}: {
+  option: LocalOption;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a href="#inquiry" onClick={() => select(option)} className={className}>
+      {children}
+    </a>
   );
 }
 
@@ -70,6 +86,8 @@ export function LocalInquiryForm() {
       ['The walk or event', get('event')],
       ['Their team will manage', get('operations')],
       ['Anything else', get('notes')],
+      // No mailing list is wired up yet, so the opt-in travels with the inquiry for the team to act on.
+      ['Keep me in the loop', data.get('stayInLoop') ? 'Yes' : 'No'],
     ]);
     setDone(
       `Thank you, ${firstName(get('name'))}! We read every inquiry and truly appreciate you thinking of us. If it’s a fit, someone from our team will reach out.`
@@ -116,6 +134,15 @@ export function LocalInquiryForm() {
         </>
       )}
       <TextAreaField id="notes" label="Anything else we should know?" hint="optional" />
+      <Field orientation="horizontal" className="items-start rounded-2xl border border-pink/40 bg-pink/10 p-4">
+        <Checkbox id="stay-in-loop" name="stayInLoop" value="yes" defaultChecked className="mt-0.5" />
+        <FieldLabel htmlFor="stay-in-loop" className="font-normal">
+          <span>
+            <strong className="font-semibold">Keep me in the loop</strong> about all opportunities to work with No Girl
+            Walks Alone, beyond what I&apos;m submitting today (events, gifting, features and more).
+          </span>
+        </FieldLabel>
+      </Field>
     </FormCard>
   );
 }

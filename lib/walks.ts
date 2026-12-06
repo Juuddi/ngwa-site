@@ -12,12 +12,15 @@ export const weeklyWalk = {
   distance: '~2 miles',
   pace: 'Conversation pace',
   spot: {
-    name: 'Mattina Coffee + Wine, downtown Austin',
+    name: 'Mattina Coffee, downtown Austin',
     address: '111 Sandra Muraida Way',
+    unit: '#101',
     locality: 'Austin',
     region: 'TX',
     url: 'https://mattinaatx.com/',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mattina+Coffee+111+Sandra+Muraida+Way+Austin+TX',
+    mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=111+Sandra+Muraida+Way+%23101+Austin+TX+78703',
+    // Keyless Google Maps embed for the map on /walk-with-us.
+    embedUrl: 'https://www.google.com/maps?q=111+Sandra+Muraida+Way+%23101,+Austin,+TX+78703&z=16&output=embed',
   },
 } as const;
 
@@ -52,6 +55,53 @@ export const parking = [
     address: 'Electric Drive',
     photo: '/photos/parking-street.jpg',
     href: 'https://maps.app.goo.gl/tHMpoqnnqv7bLL6K8',
+  },
+] as const;
+
+// What a Wednesday looks like, in order, for the "What to expect" timeline on /walk-with-us.
+// cspell:ignore Instagrams
+export const walkSteps = [
+  {
+    tag: '6:30 pm',
+    title: 'Check in',
+    text: 'Check in with a walk leader first, then mingle and hang. Most everyone comes alone!',
+    photo: '/photos/walk-check-in.jpg',
+    alt: 'Walkers chatting in small groups outside the coffee shop before the walk',
+  },
+  {
+    tag: '6:45 pm',
+    title: 'Opening announcements',
+    text: 'Our walk lead covers the route, safety and any updates.',
+    photo: '/photos/walk-announcements.jpg',
+    alt: 'A walk leader speaking to the gathered group in the plaza',
+  },
+  {
+    tag: 'Icebreaker',
+    title: '“I am” circles',
+    text: 'A quick circle to share introductions and positive affirmations.',
+    photo: '/photos/walk-i-am-circle.jpg',
+    alt: 'Walkers standing in a circle, listening to one another',
+  },
+  {
+    tag: 'On the bridge',
+    title: 'Group photo & walk',
+    text: 'We snap our group photo on the bridge, then keep walking the loop.',
+    photo: '/photos/walk-bridge.jpg',
+    alt: 'Two smiling walkers crossing the pedestrian bridge with the Austin skyline behind them',
+  },
+  {
+    tag: '~2 miles later',
+    title: 'Post-walk gather',
+    text: 'We finish where we began for wrap-up announcements.',
+    photo: '/photos/walk-post-walk.jpg',
+    alt: 'A walk leader waving to the group at sunset after the walk',
+  },
+  {
+    tag: 'After',
+    title: 'Stay connected',
+    text: 'Swap Instagrams with someone you met and make plans to hang out again!',
+    photo: '/photos/walk-stay-connected.jpg',
+    alt: 'Two walkers smiling over a phone as they swap Instagram handles',
   },
 ] as const;
 

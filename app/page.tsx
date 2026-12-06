@@ -13,9 +13,9 @@ const nextWalk = upcomingWalks[0];
 
 const stats = [
   { value: 4, suffix: '+', label: 'Years of weekly walks' },
-  { value: 200, suffix: '+', label: 'Walks hosted' },
-  { value: 10000, suffix: '+', label: 'Cumulative attendees' },
-  { value: 46, suffix: 'k+', label: 'Social media community' },
+  { value: 225, suffix: '+', label: 'Walks hosted' },
+  { value: 10000, suffix: '+', label: 'Attendees' },
+  { value: 145, suffix: 'K+', label: 'Monthly online reach' },
 ] as const;
 
 const ticker = [
@@ -28,20 +28,21 @@ const ticker = [
   'Austin, TX',
 ] as const;
 
-// Paragraph text is plain strings; `strong` marks the phrase set in bold, `link` the phrase that links.
-type Paragraph = { text: string; strong?: string; link?: { phrase: string; href: string } };
+// Paragraph text is plain strings; `strong` marks the phrase set in bold.
+type Paragraph = { text: string; strong?: string };
 
 const rows: readonly {
   eyebrow: string;
   title: string;
   intro: string;
   stat?: { value: string; label: string; source: string };
-  quote?: string;
+  quote?: { text: string; caption: string };
   subtitle?: string;
   paragraphs?: readonly Paragraph[];
   list?: readonly string[];
-  cta: { label: string; href: string };
-  photo: { src: string; alt: string };
+  // The last row swaps its text link for the local guide card.
+  cta?: { label: string; href: string };
+  photo: { src: string; alt: string; position?: string };
 }[] = [
   {
     eyebrow: 'Our mission',
@@ -60,7 +61,11 @@ const rows: readonly {
       },
     ],
     cta: { label: 'Read our story', href: '/about' },
-    photo: { src: '/photos/home-mission.jpg', alt: 'A crowd of women walking the trail at sunset' },
+    photo: {
+      src: '/photos/home-mission.jpg',
+      alt: 'Smiling women walking together on the trail at golden hour',
+      position: '50% 60%',
+    },
   },
   {
     eyebrow: 'Connect offline',
@@ -86,21 +91,16 @@ const rows: readonly {
     eyebrow: 'Local Austin community',
     title: 'Helping Austin feel like home.',
     intro: '',
-    quote: 'I just moved here yesterday.',
+    quote: { text: 'I just moved here yesterday.', caption: 'Words we hear from our walkers almost every week.' },
     paragraphs: [
       {
-        text: 'We hear it almost every single week. Austin can feel like a city people pass through, but so many women pick up their lives to start over here, and we’re often their first landing place: where they make their first friends, find roommates and even make job connections. We also walk alongside women who’ve called Austin home their whole lives.',
+        text: 'Austin can feel like a city people pass through, but so many women pick up their lives to start over here, and we’re often their first landing place: where they make their first friends, find roommates and even make job connections. We also walk alongside women who’ve called Austin home their whole lives.',
       },
       {
         text: 'We believe in the magic of this city, and we’re honored to exist within it. Our walks take place along the Ann and Roy Butler Hike-and-Bike Trail, cared for by The Trail Conservancy, in the heart of the city we love.',
         strong: 'We believe in the magic of this city, and we’re honored to exist within it.',
       },
-      {
-        text: 'We also welcome local nonprofits and businesses to plug in to our mission.',
-        link: { phrase: 'local nonprofits and businesses', href: '/local-partnerships' },
-      },
     ],
-    cta: { label: 'Explore our Austin local guide', href: '/local-partnerships#guide' },
     photo: {
       src: '/photos/home-local.jpg',
       alt: 'Four walkers in NGWA caps under The Trail Conservancy tent',
@@ -112,13 +112,7 @@ const rows: readonly {
 const pillars = [
   {
     eyebrow: 'Free weekly walks · Downtown Austin',
-    title: (
-      <>
-        Every Wednesday.
-        <br />
-        Always free.
-      </>
-    ),
+    title: 'Every Wednesday. Always free.',
     body: 'Come solo, leave with friends. Our walks are open to every woman and will always be free: a chance to put your phone down, get outside and meet your people.',
     cta: { label: 'Walk with us', href: '/walk-with-us', variant: 'default' },
     photo: { src: '/photos/about-founder-group.jpg', alt: 'Walkers crossing the bridge over Lady Bird Lake' },
@@ -136,25 +130,15 @@ const pillars = [
   },
 ] as const;
 
-// Sets the `strong` phrase in bold and turns the `link` phrase into a link.
+// Sets the `strong` phrase in bold.
 function Rich({ p }: { p: Paragraph }) {
-  const phrase = p.strong ?? p.link?.phrase;
+  const phrase = p.strong;
   const at = phrase ? p.text.indexOf(phrase) : -1;
   if (!phrase || at === -1) return p.text;
-  const inner = p.strong ? (
-    <strong className="font-semibold text-foreground">{phrase}</strong>
-  ) : (
-    <Link
-      href={p.link!.href}
-      className="font-semibold text-foreground underline decoration-pink decoration-2 underline-offset-4"
-    >
-      {phrase}
-    </Link>
-  );
   return (
     <>
       {p.text.slice(0, at)}
-      {inner}
+      <strong className="font-semibold text-foreground">{phrase}</strong>
       {p.text.slice(at + phrase.length)}
     </>
   );
@@ -172,7 +156,7 @@ const journeys = [
   },
   {
     title: 'Volunteers',
-    note: 'Lead, welcome, sweep',
+    note: 'Give your time, grow the community',
     href: '/volunteer',
     tone: 'bg-charcoal text-cream',
     fade: 'to-charcoal',
@@ -188,7 +172,7 @@ const journeys = [
   },
   {
     title: 'Brands & Partnerships',
-    note: 'Reach 46k+ women',
+    note: 'Connect with our audience',
     href: '/brand-partnerships',
     tone: 'bg-berry text-cream',
     fade: 'to-berry',
@@ -262,32 +246,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* You are not alone: stats, then More than a walk, on one continuous pink field. */}
-      <section className="on-pink relative overflow-hidden bg-pink text-charcoal">
-        <svg
-          aria-hidden
-          viewBox="0 0 1440 160"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 top-10 h-32 w-full md:top-14"
-        >
-          <path
-            d="M0 110 C 280 70, 520 60, 760 90 S 1180 10, 1440 60"
-            fill="none"
-            stroke="white"
-            strokeOpacity="0.8"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1"
-            vectorEffect="non-scaling-stroke"
-            style={{ ['--path-length' as string]: 1, animation: 'path-draw 3.2s cubic-bezier(.6,.1,.2,1) .2s both' }}
-          />
-        </svg>
-        <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-16 px-5 pt-20 pb-24 md:px-8 lg:gap-20 lg:pt-24 lg:pb-32">
-          <h2 className="text-center text-6xl leading-[0.95] text-cream [text-shadow:0_2px_20px_rgb(184_51_143/0.35)] md:text-8xl">
-            You are not alone.
-          </h2>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+      {/* You are not alone: stats, then More than a walk, on one continuous pink field. The headline is tucked
+          up over the bottom of the drone video. */}
+      <section className="on-pink relative z-10 overflow-x-clip bg-pink text-charcoal">
+        <div className="mx-auto flex w-full max-w-7xl flex-col px-5 pb-24 md:px-8 lg:pb-32">
+          <div className="not-alone -mt-11">
+            <h2 className="not-alone-text flex items-center justify-center gap-[0.35em] font-heading text-[clamp(1.3rem,5.2vw,4.4rem)] leading-none font-extrabold tracking-[0.02em] whitespace-nowrap text-cream uppercase [-webkit-text-stroke:1px_currentColor] [text-shadow:0_3px_22px_rgb(184_51_143/0.45)]">
+              <span
+                aria-hidden
+                className="not-alone-star inline-block text-[0.85em] drop-shadow-[0_0_10px_var(--color-butter)] [-webkit-text-stroke:0]"
+              >
+                ⭐
+              </span>
+              You are not alone.
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 pt-9 pb-12 lg:grid-cols-4 lg:pt-11 lg:pb-14">
             {stats.map(stat => (
               <div key={stat.label} className="flex flex-col gap-3 border-t-2 border-charcoal/80 pt-5">
                 <p className="font-heading text-[clamp(2.4rem,9vw,5rem)] leading-none lg:text-[min(4.6vw,4.75rem)]">
@@ -298,7 +272,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-10 pt-8">
+          <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-4">
               <p className="eyebrow opacity-70">An Austin, TX based 501(c)(3) nonprofit</p>
               <h2 className="text-6xl leading-[0.95] md:text-8xl">More than a walk.</h2>
@@ -308,7 +282,7 @@ export default function HomePage() {
                 <article
                   key={p.eyebrow}
                   className={cn(
-                    'flex flex-col overflow-hidden rounded-[2rem] shadow-[0_24px_60px_-30px_rgb(43_37_32/0.5)]',
+                    'relative flex flex-col overflow-hidden rounded-[2rem] shadow-[0_24px_60px_-30px_rgb(43_37_32/0.5)] transition-transform duration-300 hover:-translate-y-1.5',
                     p.tone
                   )}
                 >
@@ -321,16 +295,16 @@ export default function HomePage() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col items-start gap-5 p-8 md:p-12">
+                  <div className="flex flex-1 flex-col items-start gap-4 p-8 md:px-9 md:pb-9">
                     <p className={cn('eyebrow', p.eyebrowTone)}>{p.eyebrow}</p>
-                    <h3 className="text-4xl leading-[1.05] md:text-5xl">{p.title}</h3>
-                    <p className="text-lg leading-relaxed opacity-80">{p.body}</p>
+                    <h3 className="text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.05]">{p.title}</h3>
+                    <p className="text-lg leading-relaxed opacity-85">{p.body}</p>
                     <Button
                       size="xl"
                       variant={p.cta.variant}
                       render={<Link href={p.cta.href} />}
                       nativeButton={false}
-                      className="mt-auto"
+                      className="mt-auto after:absolute after:inset-0"
                     >
                       {p.cta.label} <ArrowRightIcon />
                     </Button>
@@ -345,7 +319,7 @@ export default function HomePage() {
       <Marquee items={ticker} className="bg-charcoal text-pink" />
 
       {/* Editorial rows. */}
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-24 px-5 py-24 md:px-8 lg:gap-36 lg:py-36">
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-24 px-5 pt-16 pb-24 md:px-8 lg:gap-28 lg:pt-20 lg:pb-36">
         {rows.map((row, i) => (
           <article
             key={row.title}
@@ -357,6 +331,7 @@ export default function HomePage() {
             <Photo
               src={row.photo.src}
               alt={row.photo.alt}
+              position={row.photo.position}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="aspect-[4/5] w-full md:aspect-[3/2] lg:aspect-[4/5]"
             />
@@ -377,9 +352,14 @@ export default function HomePage() {
                 </div>
               ) : null}
               {row.quote ? (
-                <blockquote className="border-l-4 border-pink pl-6 font-heading text-4xl leading-tight text-berry dark:text-pink md:text-5xl">
-                  &ldquo;{row.quote}&rdquo;
-                </blockquote>
+                <figure className="flex flex-col gap-1.5">
+                  <blockquote className="border-l-4 border-pink pl-4 font-heading text-[clamp(1.3rem,1.9vw,1.75rem)] leading-tight text-berry dark:text-pink">
+                    &ldquo;{row.quote.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="pl-5 text-[0.95rem] text-muted-foreground italic">
+                    {row.quote.caption}
+                  </figcaption>
+                </figure>
               ) : null}
               {row.subtitle ? <h3 className="text-3xl md:text-4xl">{row.subtitle}</h3> : null}
               {row.paragraphs?.map(p => (
@@ -399,13 +379,52 @@ export default function HomePage() {
                   ))}
                 </ul>
               ) : null}
-              <Link
-                href={row.cta.href}
-                className="group inline-flex w-fit items-center gap-2 font-semibold underline decoration-pink decoration-2 underline-offset-[6px]"
-              >
-                {row.cta.label}
-                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              {row.cta ? (
+                <Link
+                  href={row.cta.href}
+                  className="group inline-flex w-fit items-center gap-2 font-semibold underline decoration-pink decoration-2 underline-offset-[6px]"
+                >
+                  {row.cta.label}
+                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/local-guide"
+                    className="group relative flex max-w-[34rem] items-center gap-4 overflow-hidden rounded-3xl border-2 border-pink bg-card px-5 py-5 text-card-foreground shadow-[0_18px_40px_-24px_var(--color-pink)] transition duration-300 after:absolute after:inset-y-0 after:-left-[60%] after:w-2/5 after:bg-linear-100 after:from-transparent after:via-white/75 after:to-transparent hover:-translate-y-1 hover:shadow-[0_24px_50px_-22px_var(--color-pink)] motion-safe:after:animate-[guide-shine_3.6s_ease-in-out_infinite] dark:after:via-white/15"
+                  >
+                    <span
+                      aria-hidden
+                      className="origin-bottom text-4xl leading-none motion-safe:animate-[pin-bounce_1.8s_ease-in-out_infinite]"
+                    >
+                      📍
+                    </span>
+                    <span className="flex flex-1 flex-col gap-1">
+                      <span className="text-xs font-bold tracking-[0.12em] text-berry uppercase dark:text-pink">
+                        New to Austin? Or just curious?
+                      </span>
+                      <span className="font-heading text-[clamp(1.35rem,2vw,1.7rem)] leading-[1.1]">
+                        Check out our Austin Local Guide
+                      </span>
+                      <span className="text-[0.95rem] text-muted-foreground">
+                        Our walkers’ favorite spots to eat, move, explore and meet people.
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden
+                      className="grid size-10 flex-none place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      <ArrowRightIcon className="size-4.5" />
+                    </span>
+                  </Link>
+                  <p className="text-sm text-muted-foreground">
+                    Local nonprofit or business?{' '}
+                    <Link href="/local-partnerships" className="underline underline-offset-[3px]">
+                      Partner with us
+                    </Link>
+                  </p>
+                </>
+              )}
             </div>
           </article>
         ))}

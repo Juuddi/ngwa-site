@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BrandInquiryForm } from '@/components/brand-inquiry-form';
 import { Faq } from '@/components/faq';
+import { Marquee } from '@/components/marquee';
 import { PageHero } from '@/components/page-hero';
 import { PartnerShowcase } from '@/components/partner-showcase';
 import { PhoneFrame } from '@/components/phone-frame';
@@ -25,6 +26,8 @@ export const metadata: Metadata = navMetadata(page);
 const tbd = {
   startingPrice: null as string | null, // optional "Partnerships start at $[X]."
 };
+
+const brands = ['NOBULL', 'San Antonio Spurs', 'The Farmer’s Dog', 'Pepsi', 'Aston Martin F1'];
 
 const audience = [
   {
@@ -141,7 +144,11 @@ export default function BrandPartnershipsPage() {
     <>
       <PageHero
         eyebrow={page.title}
-        title="Authentic in-person connection. Activations with intention."
+        title={
+          <span className="block text-[clamp(2.6rem,5.6vw,5rem)]">
+            Authentic in‑person connection. Activations with intention.
+          </span>
+        }
         image={{ src: '/photos/hero-sponsors.jpg', position: 'center 40%' }}
       >
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
@@ -159,6 +166,11 @@ export default function BrandPartnershipsPage() {
           </Button>
         </div>
       </PageHero>
+
+      <section className="bg-charcoal text-cream">
+        <p className="eyebrow px-5 pt-10 text-center text-cream/70">Brands that have walked with us</p>
+        <Marquee items={brands} />
+      </section>
 
       <Section innerClassName="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <SectionIntro eyebrow="Why brands love working with us" title="More than a product handout.">

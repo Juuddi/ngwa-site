@@ -78,8 +78,8 @@ export const walkLeaders: readonly Person[] = [
   { name: 'Mukta Valluru' },
   { name: 'Yarely Ortiz' },
   { name: 'Srividya Prakhya' },
-  { name: 'Jordan Brown', href: ig('jo_brown23') },
-  { name: 'Salwa Awan' },
+  { name: 'Jordan Brown', href: ig('jo_brown23'), photo: '/photos/about-jordan-brown.jpg' },
+  { name: 'Salwa Awan' }, // TBD (client): Instagram handle
 ];
 
 export const marketingCommittee: readonly Person[] = [
