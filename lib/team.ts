@@ -61,7 +61,7 @@ export const walkLeaders: readonly Person[] = [
     href: ig('chloebrittt'),
     photo: '/photos/team-chloe-britton.jpg',
   },
-  { name: 'Keanna Scott', href: ig('keanna.marie') },
+  { name: 'Keanna Scott', href: ig('keanna.marie'), photo: '/photos/team-keanna-scott.jpg' },
   { name: 'Yumi Doung', href: ig('du._.my'), photo: '/photos/team-yumi-doung.jpg' },
   { name: 'Chelliece Connor', href: ig('chelliece.art'), photo: '/photos/team-chelliece-connor.jpg' },
   { name: 'Jess Licha', href: ig('jjlicha'), photo: '/photos/team-jess-licha.jpg' },
@@ -77,7 +77,7 @@ export const walkLeaders: readonly Person[] = [
   { name: 'Mukta Valluru' },
   { name: 'Srividya Prakhya' },
   { name: 'Jordan Brown', href: ig('jo_brown23'), photo: '/photos/about-jordan-brown.jpg' },
-  { name: 'Salwa Awan' }, // TBD (client): Instagram handle
+  { name: 'Salwa Awan', photo: '/photos/team-salwa-awan.jpg' }, // TBD (client): Instagram handle
 ];
 
 export const marketingCommittee: readonly Person[] = [
