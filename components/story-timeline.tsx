@@ -40,7 +40,7 @@ function Polaroid({ milestone, tilt }: { milestone: Milestone; tilt: string }) {
             <SendIcon />
             <BookmarkIcon className="ml-auto" />
           </span>
-          <span className="line-clamp-3">
+          <span>
             <strong className="font-semibold">{post.lead}</strong> {post.caption}
           </span>
           <span className="text-[0.65rem] tracking-wide text-charcoal/50 uppercase">{post.date}</span>

@@ -12,9 +12,10 @@ import { StoryGlobe } from '@/components/story-globe';
 import { type Milestone, StoryTimeline } from '@/components/story-timeline';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { donateEntry, navEntry, navMetadata } from '@/lib/nav';
+import { navEntry, navMetadata } from '@/lib/nav';
 import { cn } from '@/lib/utils';
 import { board, founder, marketingCommittee, type Person, walkLeaders } from '@/lib/team';
+import { officerRoles, volunteerHours, volunteerRoles } from '@/lib/volunteer';
 
 const page = navEntry('/about');
 
@@ -32,7 +33,7 @@ const milestones: readonly Milestone[] = [
     post: {
       lead: 'First walk',
       caption:
-        '👏👟💗⚡ what a great night!! such an incredible group of brave beautiful women showed up tonight + two puppers. We walked & talked & made friends 👏',
+        '👏🏼👟💗⚡ what a great night!! such an incredible group of brave beautiful women showed up tonight + two puppers. We walked & talked & made friends 👏🏼💗 Can’t wait for next week. Who’s coming!?',
       date: 'August 10, 2022',
     },
   },
@@ -80,47 +81,6 @@ const alumni: readonly MarqueePhoto[] = [
   { src: '/photos/alumni-09.jpg', alt: 'Volunteers in pink on a night walk' },
   { src: '/photos/alumni-10.jpg', alt: 'A volunteer leading a line of walkers on the trail' },
 ];
-
-const roles = [
-  {
-    name: 'Walk Leader',
-    text: 'Be a friendly face on Wednesdays. Welcome first-timers, lead the route and make sure no one walks alone.',
-    chip: 'Wednesday evenings',
-    photo: {
-      src: '/photos/about-role-walk-leader.jpg',
-      alt: 'Walk leaders welcoming a circle of walkers before a Wednesday walk',
-      position: 'center 40%',
-    },
-  },
-  {
-    name: 'Content Creator',
-    text: 'Capture the moments that make NGWA special. Photos, videos and stories for our socials, shot at walks and events.',
-    chip: 'Walks & events you choose',
-    photo: {
-      src: '/photos/about-role-content-creator.jpg',
-      alt: 'Two women laughing over a phone on a winter night walk',
-      position: 'center 30%',
-    },
-  },
-  {
-    name: 'Event Support',
-    text: 'Help bring our socials, workshops and big events to life, from setup and check-in to making every guest feel welcome.',
-    chip: 'Event by event',
-    photo: {
-      src: '/photos/about-role-event-support.jpg',
-      alt: 'Two friends smiling together at a No Girl Walks Alone event',
-      position: 'center 45%',
-    },
-  },
-] as const;
-
-// The closing band's teaser for the ways to plug in beyond the three volunteer roles.
-const moreWays = [
-  'Officer roles on our leadership team',
-  'Drop-in projects for professionals',
-  'Spaces, gear & grand prizes',
-  'Introductions to people we should know',
-] as const;
 
 const initials = (name: string) =>
   name
@@ -247,9 +207,12 @@ export default function AboutPage() {
       {/* Our story. */}
       <Section className="overflow-hidden" innerClassName="gap-16 lg:gap-24">
         <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
-          <h2 className="text-5xl leading-[0.98] md:text-7xl">
-            Strangers become <em>friends</em>.
-          </h2>
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow text-berry dark:text-pink">Our story</p>
+            <h2 className="text-5xl leading-[0.98] md:text-7xl">
+              Strangers become <em>friends</em>.
+            </h2>
+          </div>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
             No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
             walks. Here&apos;s how a simple invitation became something so much bigger.
@@ -433,73 +396,65 @@ export default function AboutPage() {
         </div>
 
         <div className="flex flex-col gap-8">
-          {/* TBD (client): confirm the time commitment for each role; it goes beside this lead-in. */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h3 className="text-4xl leading-none md:text-5xl">Ways to volunteer</h3>
             <p className="max-w-xl text-lg text-muted-foreground">Pick what fits your life.</p>
           </div>
-          <ul className="grid gap-5 md:grid-cols-3">
-            {roles.map(role => (
-              <li
-                key={role.name}
-                className="flex flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)]"
-              >
-                <Photo {...role.photo} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[4/3] rounded-none" />
-                <div className="flex flex-1 flex-col items-start gap-3 p-6">
-                  <h4 className="text-3xl leading-none">{role.name}</h4>
-                  <p className="leading-normal text-muted-foreground">{role.text}</p>
-                  <Badge variant="secondary" className="mt-auto h-auto px-3 py-1 font-mono tracking-wider uppercase">
-                    {role.chip}
-                  </Badge>
-                </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {volunteerRoles.map(role => (
+              <li key={role.name}>
+                <Link
+                  href="/volunteer#roles"
+                  className="group flex h-full items-center gap-4 rounded-3xl bg-card p-3 pr-5 text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)] ring-1 ring-transparent transition-shadow hover:ring-pink"
+                >
+                  <Photo {...role.photo} sizes="7rem" className="aspect-square w-24 shrink-0 rounded-2xl sm:w-28" />
+                  <span className="flex flex-col gap-1.5">
+                    <span className="font-heading text-2xl leading-none">{role.name}</span>
+                    <span className="text-sm leading-snug text-muted-foreground">{role.short}</span>
+                    <span className="eyebrow text-berry dark:text-pink">{volunteerHours}</span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button
-              size="xl"
-              className="w-full sm:w-auto"
-              render={<Link href="/volunteer#apply" />}
-              nativeButton={false}
-            >
-              Submit your interest <ArrowRightIcon data-icon="inline-end" />
+            <Button size="xl" className="w-full sm:w-auto" render={<Link href="/volunteer" />} nativeButton={false}>
+              Meet the roles <ArrowRightIcon data-icon="inline-end" />
             </Button>
-            <p className="text-lg text-muted-foreground">
-              Tell us which role you&apos;re drawn to and we&apos;ll reach out.
-            </p>
+            <p className="text-lg text-muted-foreground">See what each role involves, then submit your interest.</p>
           </div>
         </div>
       </Section>
 
-      {/* More ways to plug in. */}
+      {/* Leadership team teaser. */}
       <section className="bg-berry text-cream">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div className="flex flex-col items-start gap-4">
             <p className={cn('text-3xl leading-none text-cream/80', handwriting.className)}>
               want to be even more involved?
             </p>
-            <h2 className="text-5xl leading-[0.98] md:text-6xl">There&apos;s a place for you on our team.</h2>
+            <h2 className="text-5xl leading-[0.98] md:text-6xl">Join our leadership team.</h2>
             <p className="text-lg leading-relaxed text-cream/85">
-              We&apos;re growing, and there are more ways to plug in than ever. Join our leadership team, lend your
-              expertise to a project, or share a resource we need. See everything No Girl Walks Alone needs right now.
+              We&apos;re growing, and we&apos;re opening officer roles for people ready to help run No Girl Walks Alone.
+              They&apos;re bigger roles, about 10+ hours a week.
             </p>
             <Button
               size="xl"
               variant="onCharcoal"
               className="mt-3 h-auto min-h-12 w-full py-3 whitespace-normal sm:w-auto"
-              render={<Link href={donateEntry.path} />}
+              render={<Link href="/volunteer#leadership" />}
               nativeButton={false}
             >
-              See how you can support us <ArrowRightIcon data-icon="inline-end" />
+              See the leadership roles <ArrowRightIcon data-icon="inline-end" />
             </Button>
           </div>
           <ol className="flex flex-col gap-3">
-            {moreWays.map((way, i) => (
-              <li key={way} className="flex items-baseline gap-4 border-b border-cream/20 pb-3 text-lg">
+            {officerRoles.map((role, i) => (
+              <li key={role.name} className="flex items-baseline gap-4 border-b border-cream/20 pb-3 text-lg">
                 <span aria-hidden className={cn('min-w-7 text-2xl text-cream/80', handwriting.className)}>
                   0{i + 1}
                 </span>
-                {way}
+                {role.name}
               </li>
             ))}
           </ol>
