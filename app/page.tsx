@@ -1,9 +1,10 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ArrowUpRightIcon, HeartIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
-import { NewsletterModal } from '@/components/newsletter-modal';
+// Newsletter pop-up is paused; restore this import and <NewsletterModal /> below to bring it back.
+// import { NewsletterModal } from '@/components/newsletter-modal';
 import { Photo } from '@/components/photo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -220,48 +221,46 @@ export default function HomePage() {
                 Volunteer with us <ArrowRightIcon />
               </Button>
             </div>
-            <a
-              href={nextWalk.rsvp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sticker flex w-fit items-stretch rounded-2xl bg-cream text-charcoal shadow-[0_14px_24px_-8px_rgb(0_0_0/0.5)] outline-offset-4 outline-pink [--delay:800ms] [--tilt:3deg] focus-visible:outline-3"
-            >
-              <span className="flex flex-col gap-0.5 py-3 pr-5 pl-5">
-                <span className="flex items-center gap-2 text-sm font-semibold text-berry">
-                  <span className="relative flex size-2.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-pink opacity-75" />
-                    <span className="relative inline-flex size-2.5 rounded-full bg-pink" />
+            <div className="flex w-fit flex-col items-start">
+              {/* Taped note tucked behind the ticket, like the notes on Local Partnerships. */}
+              <p className="sticker relative -mb-5 ml-8 flex items-center gap-2.5 rounded-sm bg-butter px-6 pt-6 pb-9 font-heading text-[1.7rem] leading-none text-charcoal shadow-[0_2px_3px_rgb(0_0_0/0.06),0_22px_40px_-22px_rgb(0_0_0/0.7)] [--delay:1100ms] [--tilt:-4deg]">
+                <span
+                  aria-hidden
+                  className="absolute -top-3 left-1/2 h-[26px] w-[86px] -translate-x-1/2 -rotate-3 bg-pink/40 [clip-path:polygon(3%_0,97%_4%,100%_50%,96%_100%,2%_96%,0_50%)]"
+                />
+                You are not alone. <HeartIcon aria-hidden className="size-6 fill-pink text-pink" />
+              </p>
+              <a
+                href={nextWalk.rsvp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sticker flex w-fit items-stretch rounded-2xl bg-cream text-charcoal shadow-[0_14px_24px_-8px_rgb(0_0_0/0.5)] outline-offset-4 outline-pink [--delay:800ms] [--tilt:3deg] focus-visible:outline-3"
+              >
+                <span className="flex flex-col gap-0.5 py-3 pr-5 pl-5">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-berry">
+                    <span className="relative flex size-2.5">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-pink opacity-75" />
+                      <span className="relative inline-flex size-2.5 rounded-full bg-pink" />
+                    </span>
+                    Next walk
                   </span>
-                  Next walk
+                  <span className="font-heading text-2xl leading-tight">
+                    {nextWalk.date}, {weeklyWalk.time}
+                  </span>
                 </span>
-                <span className="font-heading text-2xl leading-tight">
-                  {nextWalk.date}, {weeklyWalk.time}
+                <span className="flex items-center gap-1 border-l-2 border-dashed border-charcoal/25 px-4 font-semibold">
+                  RSVP <ArrowUpRightIcon className="size-4.5" />
                 </span>
-              </span>
-              <span className="flex items-center gap-1 border-l-2 border-dashed border-charcoal/25 px-4 font-semibold">
-                RSVP <ArrowUpRightIcon className="size-4.5" />
-              </span>
-            </a>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* You are not alone: stats, then More than a walk, on one continuous pink field. The headline is tucked
-          up over the bottom of the drone video. */}
+      {/* Stats, then More than a walk, on one continuous pink field. */}
       <section className="on-pink relative z-10 overflow-x-clip bg-pink text-charcoal">
         <div className="mx-auto flex w-full max-w-7xl flex-col px-5 pb-24 md:px-8 lg:pb-32">
-          <div className="not-alone -mt-11">
-            <h2 className="not-alone-text flex items-center justify-center gap-[0.35em] font-heading text-[clamp(1.3rem,5.2vw,4.4rem)] leading-none font-extrabold tracking-[0.02em] whitespace-nowrap text-cream uppercase [-webkit-text-stroke:1px_currentColor] [text-shadow:0_3px_22px_rgb(184_51_143/0.45)]">
-              <span
-                aria-hidden
-                className="not-alone-star inline-block text-[0.85em] drop-shadow-[0_0_10px_var(--color-butter)] [-webkit-text-stroke:0]"
-              >
-                ⭐
-              </span>
-              You are not alone.
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 pt-9 pb-12 lg:grid-cols-4 lg:pt-11 lg:pb-14">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 pt-16 pb-12 lg:grid-cols-4 lg:pt-20 lg:pb-14">
             {stats.map(stat => (
               <div key={stat.label} className="flex flex-col gap-3 border-t-2 border-charcoal/80 pt-5">
                 <p className="font-heading text-[clamp(2.4rem,9vw,5rem)] leading-none lg:text-[min(4.6vw,4.75rem)]">
@@ -480,7 +479,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <NewsletterModal />
+      {/* <NewsletterModal /> */}
     </>
   );
 }
