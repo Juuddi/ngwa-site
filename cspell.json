@@ -1,7 +1,7 @@
 {
   "version": "0.2",
   "language": "en",
-  "ignorePaths": ["node_modules", ".next", "package-lock.json", "AGENTS.md"],
+  "ignorePaths": ["node_modules", ".next", "package-lock.json", "AGENTS.md", "docs/drafts"],
   "words": [
     "apillutla",
     "Apoorva",

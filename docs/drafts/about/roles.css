@@ -1,0 +1,29 @@
+/* v3: volunteer roles + "go deeper" band */
+.roles-wrap{max-width:80rem;margin:0 auto;padding:0 1.25rem 5rem}
+@media(min-width:768px){.roles-wrap{padding:0 2rem 6rem}}
+.roles-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+.roles-head h3{font-family:var(--font-heading,inherit);font-size:clamp(2rem,3.2vw,2.75rem);line-height:1}
+.roles-head p{max-width:34rem;color:var(--color-muted-foreground,#6b625c);font-size:1.05rem}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media(max-width:900px){.roles{grid-template-columns:1fr}}
+.role{background:#fff;border-radius:1.5rem;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(43,37,32,.07)}
+.role img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.role-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.role-body .font-heading{font-size:1.9rem;line-height:1}
+.role-body p{color:var(--color-muted-foreground,#6b625c);line-height:1.5}
+.role-chip{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff4f8;color:#9b2c5a;border-radius:999px;padding:.35rem .8rem;margin-top:auto}
+.roles-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2rem}
+.roles-cta p{font-size:1.05rem;color:var(--color-muted-foreground,#6b625c)}
+.deeper{background:#9b2c5a;color:#fff4f8}
+.deeper-in{max-width:80rem;margin:0 auto;padding:4.5rem 1.25rem;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+@media(min-width:768px){.deeper-in{padding:5.5rem 2rem}}
+@media(max-width:900px){.deeper-in{grid-template-columns:1fr}}
+.deeper .kick{font-family:'Caveat',cursive;font-size:2rem;color:#ffc2dc;line-height:1}
+.deeper h2{font-size:clamp(2.6rem,5vw,4.2rem);line-height:.98;margin:.4rem 0 1rem}
+.deeper p.lead{font-size:1.15rem;line-height:1.6;opacity:.85}
+.deeper ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.7rem}
+.deeper li{display:flex;gap:.9rem;align-items:baseline;border-bottom:1px solid rgba(246,239,230,.14);padding-bottom:.7rem;font-size:1.1rem}
+.deeper li span{font-family:'Caveat',cursive;font-size:1.5rem;color:#ffc2dc;min-width:1.6rem}
+.deeper .btn-row{margin-top:1.75rem}
+.deeper .btn-row a{background:#fff4f8!important;color:#9b2c5a!important}.deeper .btn-row a:hover{background:#fff!important}
+.deeper li{border-bottom-color:rgba(255,244,248,.22)}
