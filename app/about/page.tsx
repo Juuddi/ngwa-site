@@ -237,15 +237,27 @@ export default function AboutPage() {
 
       {/* Our story. */}
       <Section className="overflow-hidden" innerClassName="gap-16 lg:gap-24">
-        <div className="flex max-w-3xl flex-col gap-4">
-          <p className="eyebrow text-berry dark:text-pink">Our story</p>
-          <h2 className="text-5xl leading-[0.98] md:text-7xl">
-            Strangers become <em>friends</em>.
-          </h2>
-          <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
-            walks. Here&apos;s how a simple invitation became something so much bigger.
-          </p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow text-berry dark:text-pink">Our story</p>
+            <h2 className="text-5xl leading-[0.98] md:text-7xl">
+              Strangers become <em>friends</em>.
+            </h2>
+            <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
+              walks. Here&apos;s how a simple invitation became something so much bigger.
+            </p>
+          </div>
+          {/* A walker's words on a taped note, in the scrapbook's hand. */}
+          <figure className="relative mx-auto w-full max-w-sm rotate-2 rounded-sm bg-white px-8 pt-10 pb-7 text-charcoal shadow-[0_20px_40px_-24px_rgb(43_37_32/0.55)] lg:mx-0 lg:justify-self-end">
+            <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 bg-pink/40" />
+            <blockquote className={cn('text-4xl leading-tight text-berry md:text-5xl', handwriting.className)}>
+              &ldquo;I just moved here yesterday.&rdquo;
+            </blockquote>
+            <figcaption className="eyebrow mt-4 text-charcoal/60">
+              Words we hear from our walkers almost every week
+            </figcaption>
+          </figure>
         </div>
 
         <StoryTimeline milestones={milestones} />
