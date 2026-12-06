@@ -1,6 +1,6 @@
-import { ArrowDownIcon, CheckIcon } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
-import { DonationForm, GiveButton } from '@/components/donation-form';
+import { DonationForm, type Gift } from '@/components/donation-form';
 import { JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
@@ -104,8 +104,8 @@ const costs = [
   ['Website hosting and development', ' to keep everything running'],
 ] as const;
 
-// TBD (client): impact descriptions will be matched to final real costs. Amounts match the form's presets.
-const gifts = [
+// TBD (client): impact descriptions will be matched to final real costs. These are the form's preset amounts.
+const gifts: Gift[] = [
   { amount: 52, impact: '$1 for every Wednesday walk of 2027' },
   { amount: 100, impact: 'Covers permit fees for a month of walks' },
   { amount: 250, impact: 'Provides first-aid kits and gear for our walk leaders' },
@@ -142,8 +142,6 @@ const quotes = [
 ];
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
-const tile =
-  'flex items-baseline gap-5 rounded-3xl bg-card p-5 ring-1 ring-border transition-colors hover:bg-pink hover:text-charcoal md:p-6';
 
 export default async function DonatePage() {
   const raised = await getCampaignRaised();
@@ -154,6 +152,15 @@ export default async function DonatePage() {
         eyebrow="The Next Mile · Our 2027 campaign"
         title="Thousands of women found their people here. We’re just getting started."
         image={{ src: '/photos/hero-donate.jpg' }}
+        aside={
+          <div id="give" className="flex scroll-mt-24 flex-col gap-4">
+            <DonationForm gifts={gifts} />
+            <p className="text-sm text-cream/60">
+              {siteName} is a registered 501(c)(3) nonprofit. EIN: {ein}. Your gift is tax-deductible to the extent
+              allowed by law.
+            </p>
+          </div>
+        }
       >
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
           Since 2022, {siteName} has brought <strong className="text-cream">more than 10,000 women</strong> together,
@@ -162,9 +169,6 @@ export default async function DonatePage() {
           this community into its next chapter.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button size="xl" render={<a href="#give" />} nativeButton={false}>
-            Walk the next mile with us <ArrowDownIcon data-icon="inline-end" />
-          </Button>
           <Button size="xl" variant="onDark" render={<a href="#founding" />} nativeButton={false}>
             Become a Founding Partner
           </Button>
@@ -353,33 +357,6 @@ export default async function DonatePage() {
         </div>
       </Section>
 
-      <Section>
-        <SectionIntro eyebrow="Gift amounts" title="Choose your impact" />
-        <ul className="grid gap-3 lg:grid-cols-2">
-          {gifts.map(gift => (
-            <li key={gift.amount}>
-              <GiveButton amount={gift.amount} className={tile}>
-                <span className="w-28 shrink-0 font-heading text-4xl">{usd(gift.amount)}</span>
-                <span className="text-lg leading-snug">{gift.impact}</span>
-              </GiveButton>
-            </li>
-          ))}
-          <li className="lg:col-span-2">
-            <a href="#founding" className={tile}>
-              <span className="w-28 shrink-0 font-heading text-4xl md:w-40">$10,000+</span>
-              <strong className="text-lg leading-snug">Become a Founding Circle member</strong>
-            </a>
-          </li>
-        </ul>
-        <p className="text-lg">
-          <strong>Give monthly:</strong>{' '}
-          <GiveButton amount={10} monthly className="underline decoration-2 underline-offset-4">
-            $10/month
-          </GiveButton>{' '}
-          walks alongside us all year long.
-        </p>
-      </Section>
-
       <Section className="bg-muted" innerClassName="grid items-center gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <Photo
           src="/photos/donate-founder.jpg"
@@ -441,25 +418,6 @@ export default async function DonatePage() {
               Walk the next mile with us
             </Button>
           </div>
-        </div>
-      </Section>
-
-      <Section id="give" className="bg-muted" innerClassName="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-10">
-          <SectionIntro eyebrow="Donate" title="Help us build what’s next." />
-          <Photo
-            src="/photos/donate-give.jpg"
-            alt="A walker smiling in the crowd at the two-year anniversary walk"
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            className="hidden aspect-[4/5] w-full max-w-sm lg:block"
-          />
-        </div>
-        <div className="flex flex-col gap-5">
-          <DonationForm />
-          <p className="text-sm text-muted-foreground">
-            {siteName} is a registered 501(c)(3) nonprofit. EIN: {ein}. Your gift is tax-deductible to the extent
-            allowed by law.
-          </p>
         </div>
       </Section>
 
