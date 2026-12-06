@@ -9,17 +9,40 @@ export function PageHero({
   title,
   image,
   children,
+  aside,
+  tone = 'dark',
   className,
 }: {
   eyebrow: string;
   image?: { src: string; position?: string };
   title: React.ReactNode;
   children?: React.ReactNode;
+  /** Optional content for a right-hand column beside the text on large screens (it stacks below on mobile). */
+  aside?: React.ReactNode;
+  /** `light` swaps the dark band for a soft pink gradient with charcoal type (and tells the header to match). */
+  tone?: 'dark' | 'light';
   className?: string;
 }) {
+  const light = tone === 'light';
+  const text = (
+    <>
+      <p className={cn('eyebrow', light ? 'text-berry' : 'text-pink')}>{eyebrow}</p>
+      <h1 className="max-w-4xl text-[clamp(3rem,7.5vw,6.5rem)] leading-[0.95]">{title}</h1>
+      <span aria-hidden className="h-1.5 w-16 rounded-full bg-pink" />
+      {children}
+    </>
+  );
+
   return (
-    <section className={cn('relative isolate overflow-hidden bg-charcoal text-cream', className)}>
-      {image && (
+    <section
+      data-hero-tone={tone}
+      className={cn(
+        'relative isolate overflow-hidden',
+        light ? 'bg-gradient-to-br from-[#ffd6ee] via-[#ffe9f5] to-cream text-charcoal' : 'bg-charcoal text-cream',
+        className
+      )}
+    >
+      {image && !light && (
         <>
           <Image
             src={image.src}
@@ -36,14 +59,24 @@ export function PageHero({
           />
         </>
       )}
-      <WalkingPath className="absolute inset-0 -z-10 size-full opacity-60" />
-      <div aria-hidden className="absolute -top-40 -left-40 -z-20 size-[32rem] rounded-full bg-pink/20 blur-[120px]" />
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pt-40 pb-16 md:px-8 md:pt-48 md:pb-24">
-        <p className="eyebrow text-pink">{eyebrow}</p>
-        <h1 className="max-w-4xl text-[clamp(3rem,7.5vw,6.5rem)] leading-[0.95]">{title}</h1>
-        <span aria-hidden className="h-1.5 w-16 rounded-full bg-pink" />
-        {children}
-      </div>
+      <WalkingPath className={cn('absolute inset-0 -z-10 size-full', light ? 'opacity-40' : 'opacity-60')} />
+      <div
+        aria-hidden
+        className={cn(
+          'absolute -top-40 -left-40 -z-20 size-[32rem] rounded-full blur-[120px]',
+          light ? 'bg-pink/30' : 'bg-pink/20'
+        )}
+      />
+      {aside ? (
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pt-36 pb-8 md:px-8 md:pt-40 md:pb-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <div className="flex flex-col gap-6">{text}</div>
+          {aside}
+        </div>
+      ) : (
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pt-40 pb-16 md:px-8 md:pt-48 md:pb-24">
+          {text}
+        </div>
+      )}
     </section>
   );
 }

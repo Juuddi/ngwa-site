@@ -25,6 +25,7 @@ const FEE_RATE = 0.03;
 const EVENT = 'ngwa:donate';
 
 type Choice = { amount: number; monthly?: boolean };
+type Impact = { amount: number; impact: string };
 
 // A tile or link elsewhere on the page that fills in the form and scrolls to it.
 export function GiveButton({ amount, monthly, ...props }: Choice & React.ComponentProps<'a'>) {
@@ -41,7 +42,9 @@ const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', curren
 
 // Donation form (brief section 10): amount tiles and a custom amount, one-time / monthly, cover-the-fees, then
 // Stripe's embedded checkout takes the card or wallet payment in place, without leaving the page.
-export function DonationForm() {
+// Pass `impacts` to show what each preset amount supports on its tile (and as a list when Stripe isn't set up).
+export function DonationForm({ impacts }: { impacts?: readonly Impact[] }) {
+  const presets = impacts ? impacts.map(i => i.amount) : PRESETS;
   const [monthly, setMonthly] = useState(false);
   const [amount, setAmount] = useState('100');
   const [coverFees, setCoverFees] = useState(false);
@@ -117,17 +120,24 @@ export function DonationForm() {
                 aria-labelledby="amount-label"
                 value={[amount]}
                 onValueChange={value => value[0] && setAmount(value[0])}
-                className="grid w-full grid-cols-3"
+                className={cn('grid w-full', impacts ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-3')}
               >
-                {PRESETS.map(preset => (
-                  <ToggleGroupItem
-                    key={preset}
-                    value={String(preset)}
-                    className="h-auto rounded-2xl bg-charcoal/8 py-3 font-heading text-2xl aria-pressed:bg-pink aria-pressed:text-charcoal md:text-3xl"
-                  >
-                    ${preset.toLocaleString('en-US')}
-                  </ToggleGroupItem>
-                ))}
+                {presets.map(preset => {
+                  const impact = impacts?.find(i => i.amount === preset)?.impact;
+                  return (
+                    <ToggleGroupItem
+                      key={preset}
+                      value={String(preset)}
+                      className={cn(
+                        'h-auto rounded-2xl bg-charcoal/8 py-3 font-heading text-2xl aria-pressed:bg-pink aria-pressed:text-charcoal md:text-3xl',
+                        impact && 'flex-col items-start gap-1 px-4 py-4 text-left whitespace-normal'
+                      )}
+                    >
+                      ${preset.toLocaleString('en-US')}
+                      {impact && <span className="font-sans text-sm leading-snug font-normal">{impact}</span>}
+                    </ToggleGroupItem>
+                  );
+                })}
               </ToggleGroup>
             </Field>
             <Field>
@@ -155,6 +165,19 @@ export function DonationForm() {
           </>
         ) : (
           <>
+            {impacts && (
+              <Field>
+                <FieldTitle>What your gift supports</FieldTitle>
+                <ul className="flex flex-col gap-2">
+                  {impacts.map(i => (
+                    <li key={i.amount} className="flex items-baseline gap-4 rounded-2xl bg-charcoal/8 px-4 py-3">
+                      <span className="w-20 shrink-0 font-heading text-2xl">{usd(i.amount)}</span>
+                      <span className="text-sm leading-snug">{i.impact}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Field>
+            )}
             <p className="text-sm text-charcoal/70">Choose any amount at secure checkout.</p>
             <Button
               size="xl"

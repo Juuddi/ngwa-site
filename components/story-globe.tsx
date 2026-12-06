@@ -1,6 +1,6 @@
 'use client';
 
-import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
+import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 import { useEffect, useRef } from 'react';
 import { feature } from 'topojson-client';
 import type { Topology } from 'topojson-specification';
@@ -34,8 +34,13 @@ const origins: [number, number][] = [
   [3.4, 6.5], // Lagos
 ];
 
+// One trip along an arc, in milliseconds. Slow on purpose: the travelers should drift, not race.
+const TRIP = 9000;
+const routes = origins.map(origin => geoInterpolate(origin, austin));
+
 // A classic blue-and-green globe drawn on canvas. By default it turns slowly (holding still for reduced
-// motion). With `connections` it holds on the Americas and draws arcs from around the world to a pin on Austin.
+// motion). With `connections` it holds on the Americas and draws arcs from around the world to a pin on Austin,
+// with soft lights drifting along each arc toward Austin (still for reduced motion).
 export function StoryGlobe({ className, connections = false }: { className?: string; connections?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -43,7 +48,9 @@ export function StoryGlobe({ className, connections = false }: { className?: str
     const el = canvas.current;
     const ctx = el?.getContext('2d');
     if (!el || !ctx) return;
-    const still = connections || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const spin = !connections && !reduced;
+    const travel = connections && !reduced;
     const size = el.offsetWidth * 2;
     el.width = size;
     el.height = size;
@@ -59,7 +66,7 @@ export function StoryGlobe({ className, connections = false }: { className?: str
     let frame = 0;
     let cancelled = false;
 
-    const draw = (land: GeoJSON.Feature | GeoJSON.FeatureCollection) => {
+    const draw = (land: GeoJSON.Feature | GeoJSON.FeatureCollection, time: number) => {
       ctx.clearRect(0, 0, size, size);
 
       const glow = ctx.createRadialGradient(c, c, r * 0.96, c, c, c);
@@ -120,6 +127,24 @@ export function StoryGlobe({ className, connections = false }: { className?: str
         ctx.fillRect(x - dot, y - dot, dot * 2, dot * 2);
       }
 
+      // Travelers: a soft light per arc, each on its own schedule, fading in as it leaves and out as it lands.
+      if (travel) {
+        const glowSize = size / 90;
+        routes.forEach((route, i) => {
+          const t = (time / TRIP + i * 0.37) % 1;
+          const point = route(t);
+          if (!visible(point)) return;
+          const [x, y] = projection(point)!;
+          const alpha = Math.sin(Math.PI * t) * 0.9;
+          const light = ctx.createRadialGradient(x, y, 0, x, y, glowSize);
+          light.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+          light.addColorStop(0.35, `rgba(255, 214, 238, ${alpha * 0.7})`);
+          light.addColorStop(1, 'rgba(255, 214, 238, 0)');
+          ctx.fillStyle = light;
+          ctx.fillRect(x - glowSize, y - glowSize, glowSize * 2, glowSize * 2);
+        });
+      }
+
       // The Austin pin: a teardrop whose tip sits on the city, with a label beside it.
       const [x, y] = projection(austin)!;
       const head = size / 42;
@@ -152,14 +177,15 @@ export function StoryGlobe({ className, connections = false }: { className?: str
       if (cancelled) return;
       const topology = world as unknown as Topology;
       const land = feature(topology, topology.objects.land);
-      const tick = () => {
-        draw(land);
-        if (still) return;
-        const [lambda, phi] = projection.rotate();
-        projection.rotate([lambda + 0.2, phi]);
-        frame = requestAnimationFrame(tick);
+      const tick = (time: number) => {
+        draw(land, time);
+        if (spin) {
+          const [lambda, phi] = projection.rotate();
+          projection.rotate([lambda + 0.2, phi]);
+        }
+        if (spin || travel) frame = requestAnimationFrame(tick);
       };
-      tick();
+      tick(performance.now());
     });
 
     return () => {
