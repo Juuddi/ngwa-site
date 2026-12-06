@@ -36,26 +36,26 @@ const milestones: readonly Milestone[] = [
         '👏🏼👟💗⚡ what a great night!! such an incredible group of brave beautiful women showed up tonight + two puppers. We walked & talked & made friends 👏🏼💗 Can’t wait for next week. Who’s coming!?',
       date: 'August 10, 2022',
     },
+    wide: true,
   },
   {
     year: '2023',
     title: 'Partners join the journey',
     body: 'Using SweatPals’ platform to track our RSVPs helped elevate our mission and get more women on the trail.',
     photo: { src: '/photos/story-2023-sweatpals.jpg', alt: 'A crowd of walkers gathered by the SweatPals tent' },
-    highlight: true,
   },
   {
     year: '2024',
     title: 'A community grows',
     body: 'Week after week, the community kept growing, online and in person, from a handful of women to hundreds every Wednesday.',
     photo: { src: '/photos/story-2024-crowd.jpg', alt: 'Maddie photographing hundreds of walkers on the lawn' },
-    highlight: true,
   },
   {
     year: '2025',
     title: 'Officially a nonprofit',
     body: 'We became an official 501(c)(3) nonprofit, committed to keeping our walks free and welcoming for years to come.',
     photo: { src: '/photos/story-2025-polaroids.jpg', alt: 'A spread of polaroids from our walks and events' },
+    wide: true,
   },
   {
     year: '2026',
@@ -221,8 +221,8 @@ export default function AboutPage() {
 
         <StoryTimeline milestones={milestones} />
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr_0.6fr] lg:gap-10">
-          <Scrapbook className="mx-auto w-full max-w-md" />
+        <div className="grid items-center gap-12 lg:grid-cols-[22.5rem_1fr_13.75rem] lg:gap-8">
+          <Scrapbook className="mx-auto w-full max-w-[22.5rem]" />
           <div className="flex flex-col gap-4 text-center">
             <h3 className="text-4xl leading-tight md:text-5xl">You&apos;re part of our story.</h3>
             <p className="text-lg leading-relaxed text-muted-foreground">
@@ -237,9 +237,9 @@ export default function AboutPage() {
       {/* Founder. */}
       <section className="on-pink bg-pink text-charcoal">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 py-24 md:px-8 lg:gap-16 lg:py-32">
-          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
             <p className="eyebrow">Meet the founder</p>
-            <blockquote className="font-heading text-4xl leading-[1.05] italic md:text-6xl">
+            <blockquote className="font-heading text-4xl leading-[1.05] text-balance italic md:text-5xl">
               &ldquo;{founder.quote}&rdquo;
             </blockquote>
           </div>
@@ -396,21 +396,22 @@ export default function AboutPage() {
         </div>
 
         <div className="flex flex-col gap-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h3 className="text-4xl leading-none md:text-5xl">Ways to volunteer</h3>
-            <p className="max-w-xl text-lg text-muted-foreground">Pick what fits your life.</p>
-          </div>
-          <ul className="grid gap-4 md:grid-cols-3">
+          <h3 className="text-4xl leading-none md:text-5xl">Ways to volunteer</h3>
+          <ul className="grid gap-5 md:grid-cols-3">
             {volunteerRoles.map(role => (
               <li key={role.name}>
                 <Link
                   href="/volunteer#roles"
-                  className="group flex h-full items-center gap-4 rounded-3xl bg-card p-3 pr-5 text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)] ring-1 ring-transparent transition-shadow hover:ring-pink"
+                  className="group flex h-full flex-col gap-4 rounded-3xl bg-card p-3 pb-5 text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)] ring-1 ring-transparent transition-shadow hover:ring-pink"
                 >
-                  <Photo {...role.photo} sizes="7rem" className="aspect-square w-24 shrink-0 rounded-2xl sm:w-28" />
-                  <span className="flex flex-col gap-1.5">
-                    <span className="font-heading text-2xl leading-none">{role.name}</span>
-                    <span className="text-sm leading-snug text-muted-foreground">{role.short}</span>
+                  <Photo
+                    {...role.photo}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="aspect-[3/2] w-full rounded-2xl"
+                  />
+                  <span className="flex flex-col gap-2 px-3">
+                    <span className="font-heading text-3xl leading-none">{role.name}</span>
+                    <span className="leading-snug text-muted-foreground">{role.short}</span>
                     <span className="eyebrow text-berry dark:text-pink">{volunteerHours}</span>
                   </span>
                 </Link>

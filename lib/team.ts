@@ -49,14 +49,14 @@ export const board: readonly Person[] = [
 export const walkLeaders: readonly Person[] = [
   {
     name: 'Maria Bascou',
-    role: 'Walk Leader Lead',
+    role: 'Operations Coordinator',
     lead: true,
     href: ig('merii_bascou'),
     photo: '/photos/team-maria-bascou.jpg',
   },
   {
     name: 'Chloe Britton',
-    role: 'Walk Leader Lead',
+    role: 'Operations Coordinator',
     lead: true,
     href: ig('chloebrittt'),
     photo: '/photos/team-chloe-britton.jpg',
@@ -67,16 +67,14 @@ export const walkLeaders: readonly Person[] = [
   { name: 'Jess Licha', href: ig('jjlicha'), photo: '/photos/team-jess-licha.jpg' },
   {
     name: 'Martee Hathorn',
-    role: 'Admin Lead',
+    role: 'Admin Coordinator',
     lead: true,
     href: ig('marteerenee_'),
     photo: '/photos/team-martee-hathorn.jpg',
   },
   { name: 'Kierra Brie', href: ig('kierrabrie'), photo: '/photos/team-kierra-brie.jpg' },
-  { name: 'Apoorva Pillutla', href: ig('apillutla') },
   { name: 'Chelsea Pendleton' },
   { name: 'Mukta Valluru' },
-  { name: 'Yarely Ortiz' },
   { name: 'Srividya Prakhya' },
   { name: 'Jordan Brown', href: ig('jo_brown23'), photo: '/photos/about-jordan-brown.jpg' },
   { name: 'Salwa Awan' }, // TBD (client): Instagram handle
@@ -85,7 +83,7 @@ export const walkLeaders: readonly Person[] = [
 export const marketingCommittee: readonly Person[] = [
   {
     name: 'Riana Bodine',
-    role: 'Coordinator',
+    role: 'Fundraising Coordinator',
     lead: true,
     href: ig('thisisriana'),
     photo: '/photos/team-riana-bodine.jpg',
