@@ -400,7 +400,7 @@ export default async function DonatePage() {
         <div className="flex flex-col gap-10">
           <h2 className="text-5xl leading-[0.98] md:text-7xl">A world where no girl walks alone.</h2>
           <figure className="flex flex-col gap-6">
-            <StoryGlobe className="mx-auto w-full max-w-sm" />
+            <StoryGlobe connections className="mx-auto w-full max-w-md" />
             <figcaption className="eyebrow">Women from all over the world, finding their people in Austin.</figcaption>
           </figure>
         </div>
