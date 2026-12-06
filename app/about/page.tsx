@@ -237,14 +237,12 @@ export default function AboutPage() {
 
       {/* Our story. */}
       <Section className="overflow-hidden" innerClassName="gap-16 lg:gap-24">
-        <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col gap-4">
-            <p className="eyebrow text-berry dark:text-pink">Our story</p>
-            <h2 className="text-5xl leading-[0.98] md:text-7xl">
-              Strangers become <em>friends</em>.
-            </h2>
-          </div>
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+        <div className="flex max-w-3xl flex-col gap-4">
+          <p className="eyebrow text-berry dark:text-pink">Our story</p>
+          <h2 className="text-5xl leading-[0.98] md:text-7xl">
+            Strangers become <em>friends</em>.
+          </h2>
+          <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
             walks. Here&apos;s how a simple invitation became something so much bigger.
           </p>
@@ -305,8 +303,9 @@ export default function AboutPage() {
       <Section>
         <SectionIntro eyebrow="Meet the team" title="The people behind every walk">
           <p>
-            No Girl Walks Alone is run entirely by volunteers: a board of directors, walk leaders who show up every
-            Wednesday, and a marketing committee that tells our story.
+            We&apos;re 100% volunteer-run. Every walk, event and post comes from women who believe in this mission and
+            give their time and heart to move it forward: our board, the walk leaders who greet you every Wednesday and
+            the storytellers who share it all.
           </p>
         </SectionIntro>
 
