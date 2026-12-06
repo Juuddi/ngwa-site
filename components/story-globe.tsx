@@ -34,8 +34,9 @@ const origins: [number, number][] = [
   [3.4, 6.5], // Lagos
 ];
 
-// A classic blue-and-green globe drawn on canvas, held still on North America with a pin on Austin. With
-// `connections` it turns a little further east and draws arcs from around the world to Austin.
+// A classic blue-and-green globe drawn on canvas, with glowing points around the world joined by arcs to a pin on
+// Austin. It holds on North America with a larger pin (the About page's small globe); `connections` turns it to the
+// wider Americas view the Donate page uses.
 export function StoryGlobe({ className, connections = false }: { className?: string; connections?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -97,26 +98,24 @@ export function StoryGlobe({ className, connections = false }: { className?: str
       ctx.fillStyle = shade;
       ctx.fill();
 
-      if (connections) {
-        const [lambda, phi] = projection.rotate();
-        const visible = (p: [number, number]) => geoDistance(p, [-lambda, -phi]) < Math.PI / 2;
+      const [lambda, phi] = projection.rotate();
+      const visible = (p: [number, number]) => geoDistance(p, [-lambda, -phi]) < Math.PI / 2;
 
-        ctx.beginPath();
-        for (const origin of origins) path({ type: 'LineString', coordinates: [origin, austin] });
-        ctx.strokeStyle = 'rgba(255, 246, 205, 0.6)';
-        ctx.lineWidth = size / 450;
-        ctx.stroke();
+      ctx.beginPath();
+      for (const origin of origins) path({ type: 'LineString', coordinates: [origin, austin] });
+      ctx.strokeStyle = 'rgba(255, 246, 205, 0.6)';
+      ctx.lineWidth = size / (connections ? 450 : 260);
+      ctx.stroke();
 
-        const dot = size / 70;
-        for (const origin of origins.filter(visible)) {
-          const [x, y] = projection(origin)!;
-          const halo = ctx.createRadialGradient(x, y, 0, x, y, dot);
-          halo.addColorStop(0, 'rgba(255, 250, 220, 1)');
-          halo.addColorStop(0.3, 'rgba(255, 236, 150, 0.7)');
-          halo.addColorStop(1, 'rgba(255, 236, 150, 0)');
-          ctx.fillStyle = halo;
-          ctx.fillRect(x - dot, y - dot, dot * 2, dot * 2);
-        }
+      const dot = size / (connections ? 70 : 40);
+      for (const origin of origins.filter(visible)) {
+        const [x, y] = projection(origin)!;
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, dot);
+        halo.addColorStop(0, 'rgba(255, 250, 220, 1)');
+        halo.addColorStop(0.3, 'rgba(255, 236, 150, 0.7)');
+        halo.addColorStop(1, 'rgba(255, 236, 150, 0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(x - dot, y - dot, dot * 2, dot * 2);
       }
 
       // The Austin pin: a teardrop whose tip sits on the city, with a label beside it.

@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ArrowUpRightIcon, HeartIcon, SparkleIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -81,6 +81,37 @@ const alumni: readonly MarqueePhoto[] = [
   { src: '/photos/alumni-09.jpg', alt: 'Volunteers in pink on a night walk' },
   { src: '/photos/alumni-10.jpg', alt: 'A volunteer leading a line of walkers on the trail' },
 ];
+
+// Soft white stars and hearts that twinkle behind the founder quote. Positions are percentages of the quote block.
+const sparkles = [
+  { kind: 'star', top: '-8%', left: '6%', size: 'size-6', delay: '0s' },
+  { kind: 'heart', top: '22%', left: '-2%', size: 'size-5', delay: '1.2s' },
+  { kind: 'star', top: '78%', left: '4%', size: 'size-4', delay: '2.1s' },
+  { kind: 'star', top: '96%', left: '20%', size: 'size-3', delay: '0.6s' },
+  { kind: 'heart', top: '-4%', left: '30%', size: 'size-3', delay: '2.6s' },
+  { kind: 'star', top: '-12%', left: '70%', size: 'size-4', delay: '1.6s' },
+  { kind: 'heart', top: '10%', left: '93%', size: 'size-6', delay: '0.3s' },
+  { kind: 'star', top: '55%', left: '99%', size: 'size-5', delay: '2.3s' },
+  { kind: 'heart', top: '92%', left: '86%', size: 'size-4', delay: '1s' },
+  { kind: 'star', top: '100%', left: '62%', size: 'size-3', delay: '1.9s' },
+] as const;
+
+function Sparkles() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {sparkles.map(({ kind, top, left, size, delay }) => {
+        const Icon = kind === 'star' ? SparkleIcon : HeartIcon;
+        return (
+          <Icon
+            key={`${top}-${left}`}
+            style={{ top, left, animationDelay: delay }}
+            className={cn('absolute animate-twinkle fill-white text-white motion-reduce:animate-none', size)}
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 const initials = (name: string) =>
   name
@@ -237,7 +268,8 @@ export default function AboutPage() {
       {/* Founder. */}
       <section className="on-pink bg-pink text-charcoal">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 py-24 md:px-8 lg:gap-16 lg:py-32">
-          <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
+          <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
+            <Sparkles />
             <p className="eyebrow">Meet the founder</p>
             <blockquote className="font-heading text-4xl leading-[1.05] text-balance italic md:text-5xl">
               &ldquo;{founder.quote}&rdquo;
@@ -375,9 +407,9 @@ export default function AboutPage() {
           </SectionIntro>
           <div className="grid grid-cols-2 gap-4">
             <Photo
-              src="/photos/about-volunteers-tent.jpg"
-              alt="Four volunteers smiling under the event tent"
-              position="center 40%"
+              src="/photos/volunteer-team-picnic.jpg"
+              alt="Volunteers sharing a picnic in the park"
+              position="center 60%"
               className="col-span-2 aspect-[16/9]"
             />
             <Photo

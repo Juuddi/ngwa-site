@@ -61,13 +61,7 @@ export function Scrapbook({ className }: { className?: string }) {
           <div className="absolute top-[2.78cqw] left-[2.5cqw] flex w-[12.78cqw] -rotate-3 flex-col gap-[0.83cqw] bg-white p-[0.83cqw] shadow-[0_0.6cqw_1.4cqw_rgb(0_0_0/0.18)]">
             {[1, 2, 3].map(n => (
               <span key={n} className="relative block h-[12.78cqw]">
-                <Image
-                  src={`/photos/scrapbook-booth-${n}.jpg`}
-                  alt=""
-                  fill
-                  sizes="4rem"
-                  className="object-cover contrast-105 grayscale"
-                />
+                <Image src={`/photos/scrapbook-booth-${n}.jpg`} alt="" fill sizes="4rem" className="object-cover" />
               </span>
             ))}
           </div>
