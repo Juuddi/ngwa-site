@@ -24,15 +24,9 @@ export const weeklyWalk = {
   },
 } as const;
 
-// Upcoming dated walks for /upcoming-walks. Edit this list each week instead of hand-editing a page.
-export type UpcomingWalk = { label: string; date: string; iso: string; rsvp: string };
-export const upcomingWalks: readonly UpcomingWalk[] = [
-  { label: 'Morning walk', date: 'Wed Nov 18th', iso: '2026-11-18', rsvp: 'https://events.sweatpals.com/d734181e' },
-  { label: 'Evening walk', date: 'Wed Nov 25th', iso: '2026-11-25', rsvp: 'https://events.sweatpals.com/81152225' },
-  { label: 'Evening walk', date: 'Wed Dec 2nd', iso: '2026-12-02', rsvp: 'https://events.sweatpals.com/6238c135' },
-];
-
-export const announcement = 'Interested in becoming a walk leader? Attend our walk on Nov 11th ☀️';
+// `date` is the next walk from lib/upcoming-walks.ts ("Wed Dec 9th"); without it the line names no date.
+export const announcement = (date?: string) =>
+  `Interested in becoming a walk leader? Attend our ${date ? `walk on ${date}` : 'next walk'} ☀️`;
 
 export const parking = [
   {

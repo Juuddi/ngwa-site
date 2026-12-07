@@ -5,14 +5,17 @@ import { PageHero } from '@/components/page-hero';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { siteEmail, siteLinks } from '@/lib/site';
-import { announcement, sweatpalsUrl, upcomingWalks } from '@/lib/walks';
+import { getUpcomingWalks } from '@/lib/upcoming-walks';
+import { announcement, sweatpalsUrl } from '@/lib/walks';
 
 const page = navEntry('/upcoming-walks');
 
 export const metadata: Metadata = navMetadata(page);
 
-// The link-in-bio page. Dates come from lib/walks.ts, so updating the week is a one-line data change.
-export default function UpcomingWalksPage() {
+// The link-in-bio page. Dates come from Sweatpals (lib/upcoming-walks.ts), so there is nothing to update each week.
+export default async function UpcomingWalksPage() {
+  const upcomingWalks = await getUpcomingWalks();
+
   return (
     <>
       <PageHero
@@ -29,7 +32,7 @@ export default function UpcomingWalksPage() {
         <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-5 py-16 md:py-24">
           <div className="flex flex-col gap-3 rounded-3xl bg-charcoal p-6 text-cream">
             <p className="eyebrow">Announcement 📣</p>
-            <p className="font-heading text-2xl leading-snug">{announcement}</p>
+            <p className="font-heading text-2xl leading-snug">{announcement(upcomingWalks[0]?.date)}</p>
           </div>
 
           <ul className="flex flex-col gap-3">
@@ -42,8 +45,10 @@ export default function UpcomingWalksPage() {
                   className="group flex items-center justify-between gap-4 rounded-3xl bg-cream p-5 pl-6 transition-transform duration-300 hover:-translate-y-0.5 hover:-rotate-[0.5deg]"
                 >
                   <span className="flex flex-col gap-1">
-                    <span className="eyebrow text-berry">{walk.label}</span>
-                    <time dateTime={walk.iso} className="font-heading text-3xl">
+                    <span className="eyebrow text-berry">
+                      {walk.label} · {walk.time}
+                    </span>
+                    <time dateTime={walk.iso} className="font-heading text-2xl whitespace-nowrap sm:text-3xl">
                       {walk.date}
                     </time>
                   </span>
