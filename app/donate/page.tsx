@@ -1,11 +1,10 @@
-import { ArrowDownIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { DonationForm } from '@/components/donation-form';
+import { DonationForm, type Gift } from '@/components/donation-form';
 import { handwriting, JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
-import { Section, SectionIntro } from '@/components/section';
+import { Section } from '@/components/section';
 import { StoryGlobe } from '@/components/story-globe';
 import { Button } from '@/components/ui/button';
 import { campaign, getCampaignRaised } from '@/lib/donations';
@@ -113,7 +112,7 @@ const goals = [
 ];
 
 // TBD (client): impact descriptions will be matched to final real costs. These are the form's preset amounts.
-const gifts = [
+const gifts: Gift[] = [
   { amount: 52, impact: '$1 for every Wednesday walk of 2027' },
   { amount: 100, impact: 'Covers permit fees for a month of walks' },
   { amount: 250, impact: 'Provides first-aid kits and gear for our walk leaders' },
@@ -189,8 +188,6 @@ const quotes = [
 ];
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
-const tile =
-  'flex items-baseline gap-5 rounded-3xl bg-card p-5 ring-1 ring-border transition-colors hover:bg-pink hover:text-charcoal md:p-6';
 
 export default async function DonatePage() {
   const raised = await getCampaignRaised();
@@ -202,43 +199,13 @@ export default async function DonatePage() {
         title={<span className="block text-[clamp(3rem,6.5vw,5.75rem)]">We’re just getting started.</span>}
         tone="light"
         aside={
-          <figure className="flex flex-col items-center gap-4 text-center">
-            <div className="relative w-full max-w-[18rem] sm:max-w-sm lg:max-w-md">
-              <StoryGlobe connections className="relative w-full" />
-              {stars.map(([left, top, size, delay]) => (
-                <svg
-                  key={`${left}-${top}`}
-                  aria-hidden
-                  viewBox="0 0 24 24"
-                  className="absolute fill-[#ffd23f] drop-shadow-[0_0_6px_rgb(255_210_63/0.7)] motion-safe:animate-[guide-twinkle_2.4s_ease-in-out_infinite]"
-                  style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDelay: `${delay}s` }}
-                >
-                  <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" />
-                </svg>
-              ))}
-            </div>
-            <div className="flex flex-col items-center gap-5">
-              <figcaption className="font-heading text-2xl leading-tight text-charcoal/55 md:text-3xl">
-                We&apos;re working towards
-                <span className="block text-charcoal">
-                  a world where no girl walks <em>alone</em>.
-                </span>
-              </figcaption>
-              <div
-                className={cn(
-                  'relative max-w-xl -rotate-1 bg-[#fff3b0] px-6 pt-5 pb-4 text-left text-base leading-snug text-charcoal shadow-[0_18px_30px_-18px_rgb(43_37_32/0.55)]',
-                  handwriting.className
-                )}
-              >
-                <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 bg-pink/40" />
-                <p>
-                  Women come to walk with us from all over the world. Some just moved to Austin, some are visiting from
-                  abroad, and some relocated from across the States. Women building a brand-new life far from home find
-                  a safe landing place with us.
-                </p>
-              </div>
-            </div>
-          </figure>
+          <div id="give" className="flex scroll-mt-24 flex-col gap-4">
+            <DonationForm gifts={gifts} />
+            <p className="text-sm text-charcoal/60">
+              {siteName} is a registered 501(c)(3) nonprofit. EIN: {ein}. Your gift is tax-deductible to the extent
+              allowed by law.
+            </p>
+          </div>
         }
       >
         <p className="max-w-2xl text-xl leading-relaxed text-charcoal/75">
@@ -247,15 +214,47 @@ export default async function DonatePage() {
           <strong className="text-charcoal">{usd(campaign.goal)}</strong> to build the team and support that will carry
           this community into its next chapter.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Button size="xl" render={<a href="#give" />} nativeButton={false}>
-            Walk the next mile with us <ArrowDownIcon data-icon="inline-end" />
-          </Button>
-          <Button size="xl" variant="outline" render={<a href="#founding" />} nativeButton={false}>
-            Become a Founding Partner
-          </Button>
-        </div>
       </PageHero>
+
+      <section className="overflow-hidden bg-cream text-charcoal">
+        <figure className="mx-auto grid w-full max-w-7xl items-center justify-items-center gap-10 px-5 py-14 text-center md:px-8 lg:grid-cols-2 lg:gap-16 lg:py-20">
+          <div className="relative w-full max-w-[18rem] sm:max-w-sm lg:max-w-md">
+            <StoryGlobe connections className="relative w-full" />
+            {stars.map(([left, top, size, delay]) => (
+              <svg
+                key={`${left}-${top}`}
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="absolute fill-[#ffd23f] drop-shadow-[0_0_6px_rgb(255_210_63/0.7)] motion-safe:animate-[guide-twinkle_2.4s_ease-in-out_infinite]"
+                style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDelay: `${delay}s` }}
+              >
+                <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" />
+              </svg>
+            ))}
+          </div>
+          <div className="flex flex-col items-center gap-5">
+            <figcaption className="font-heading text-2xl leading-tight text-charcoal/55 md:text-3xl">
+              We&apos;re working towards
+              <span className="block text-charcoal">
+                a world where no girl walks <em>alone</em>.
+              </span>
+            </figcaption>
+            <div
+              className={cn(
+                'relative max-w-xl -rotate-1 bg-[#fff3b0] px-6 pt-5 pb-4 text-left text-base leading-snug text-charcoal shadow-[0_18px_30px_-18px_rgb(43_37_32/0.55)]',
+                handwriting.className
+              )}
+            >
+              <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 bg-pink/40" />
+              <p>
+                Women come to walk with us from all over the world. Some just moved to Austin, some are visiting from
+                abroad, and some relocated from across the States. Women building a brand-new life far from home find a
+                safe landing place with us.
+              </p>
+            </div>
+          </div>
+        </figure>
+      </section>
 
       <Section innerClassName="gap-8 py-12 lg:gap-10 lg:py-14">
         <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
@@ -306,38 +305,6 @@ export default async function DonatePage() {
           Your gift helps a <span className="text-berry dark:text-pink">movement</span> built by volunteers become an
           organization <span className="underline decoration-pink decoration-4 underline-offset-8">built to last.</span>
         </p>
-      </Section>
-
-      <Section
-        id="give"
-        className="bg-muted"
-        innerClassName="grid items-start gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20"
-      >
-        <div className="flex flex-col gap-8 lg:sticky lg:top-28">
-          <SectionIntro eyebrow="Donate" title="Choose your impact">
-            <p>
-              Pick an amount to see what it makes possible, or enter your own. Every gift goes straight to keeping our
-              walks free, safe and growing.
-            </p>
-          </SectionIntro>
-          <Photo
-            src="/photos/donate-give.jpg"
-            alt="A walker smiling in the crowd at the two-year anniversary walk"
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            className="hidden aspect-[4/5] w-full max-w-sm lg:block"
-          />
-        </div>
-        <div className="flex flex-col gap-5">
-          <DonationForm impacts={gifts} />
-          <a href="#founding" className={tile}>
-            <span className="w-28 shrink-0 font-heading text-3xl md:w-36 md:text-4xl">$10,000+</span>
-            <strong className="text-lg leading-snug">Become a Founding Circle member</strong>
-          </a>
-          <p className="text-sm text-muted-foreground">
-            {siteName} is a registered 501(c)(3) nonprofit. EIN: {ein}. Your gift is tax-deductible to the extent
-            allowed by law.
-          </p>
-        </div>
       </Section>
 
       <section id="founding" className="scroll-mt-24 bg-charcoal text-cream">

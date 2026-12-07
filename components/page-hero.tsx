@@ -68,7 +68,7 @@ export function PageHero({
         )}
       />
       {aside ? (
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pt-36 pb-8 md:px-8 md:pt-40 md:pb-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pt-36 pb-14 md:px-8 md:pt-40 md:pb-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-32">
           <div className="flex flex-col gap-6">{text}</div>
           {aside}
         </div>

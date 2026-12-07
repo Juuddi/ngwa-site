@@ -218,39 +218,6 @@
 }
 
 /* Home page */
-/* "You are not alone." slides in from the right, and its star spins in with it, as the band scrolls up the
-   bottom 70% of the viewport. Static where scroll-driven animations aren't supported or motion is reduced. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .not-alone {
-      view-timeline-name: --not-alone;
-    }
-    .not-alone-text,
-    .not-alone-star {
-      animation: not-alone-slide linear both;
-      animation-timeline: --not-alone;
-      animation-range: cover 0 cover 70vh;
-    }
-    .not-alone-star {
-      animation-name: not-alone-spin;
-    }
-  }
-}
-@keyframes not-alone-slide {
-  from {
-    opacity: 0;
-    translate: 60vw 0;
-  }
-  62.5% {
-    opacity: 1;
-  }
-}
-@keyframes not-alone-spin {
-  from {
-    rotate: -540deg;
-    scale: 1.25;
-  }
-}
 /* Local guide card: the pin hops and a band of light sweeps across. */
 @keyframes pin-bounce {
   0%,
