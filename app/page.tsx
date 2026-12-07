@@ -8,9 +8,8 @@ import { Marquee } from '@/components/marquee';
 import { Photo } from '@/components/photo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { upcomingWalks, weeklyWalk } from '@/lib/walks';
-
-const nextWalk = upcomingWalks[0];
+import { getUpcomingWalks } from '@/lib/upcoming-walks';
+import { sweatpalsUrl, weeklyWalk } from '@/lib/walks';
 
 const stats = [
   { value: 4, suffix: '+', label: 'Years of weekly walks' },
@@ -182,7 +181,10 @@ const journeys = [
 ] as const;
 
 // The root layout already carries the home metadata, so this page exports none.
-export default function HomePage() {
+export default async function HomePage() {
+  // Undefined when Sweatpals can't be reached; the ticket then falls back to the standing weekly walk.
+  const nextWalk = (await getUpcomingWalks())[0];
+
   return (
     <>
       {/* Hero. Drone footage over Lady Bird Lake, as on the WordPress site; the poster stands in for reduced motion. */}
@@ -231,7 +233,7 @@ export default function HomePage() {
                 You are not alone. <HeartIcon aria-hidden className="size-6 fill-pink text-pink" />
               </p>
               <a
-                href={nextWalk.rsvp}
+                href={nextWalk?.rsvp ?? sweatpalsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="sticker flex w-fit items-stretch rounded-2xl bg-cream text-charcoal shadow-[0_14px_24px_-8px_rgb(0_0_0/0.5)] outline-offset-4 outline-pink [--delay:800ms] [--tilt:3deg] focus-visible:outline-3"
@@ -245,7 +247,7 @@ export default function HomePage() {
                     Next walk
                   </span>
                   <span className="font-heading text-2xl leading-tight">
-                    {nextWalk.date}, {weeklyWalk.time}
+                    {nextWalk ? `${nextWalk.date}, ${nextWalk.time}` : `Every ${weeklyWalk.day}, ${weeklyWalk.time}`}
                   </span>
                 </span>
                 <span className="flex items-center gap-1 border-l-2 border-dashed border-charcoal/25 px-4 font-semibold">

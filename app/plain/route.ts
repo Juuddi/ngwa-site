@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { allEntries, listedEntries } from '@/lib/nav';
-import { sweatpalsUrl, upcomingWalks, weeklyWalk } from '@/lib/walks';
+import { getUpcomingWalks } from '@/lib/upcoming-walks';
+import { sweatpalsUrl, weeklyWalk } from '@/lib/walks';
 import { siteDescription, siteEmail, siteLinks, siteName, siteUrl } from '@/lib/site';
 
 // Plain-text rendering of the site for terminal clients. proxy.ts rewrites `curl https://site/about`
@@ -40,10 +41,13 @@ const walk = () => [
   '',
 ];
 
-const extras: Record<string, () => string[]> = {
+const extras: Record<string, () => string[] | Promise<string[]>> = {
   '/': () => [...walk(), ...contact()],
   '/walk-with-us': walk,
-  '/upcoming-walks': () => [...upcomingWalks.map(w => `  ${pad(w.date, 14)} ${pad(w.label, 14)} ${w.rsvp}`), ''],
+  '/upcoming-walks': async () => [
+    ...(await getUpcomingWalks()).map(w => `  ${pad(`${w.date}, ${w.time}`, 22)} ${pad(w.label, 24)} ${w.rsvp}`),
+    '',
+  ],
 };
 
 function index(): string[] {
@@ -51,7 +55,7 @@ function index(): string[] {
   return ['pages', '', ...listedEntries.map(e => `  ${pad(e.path, width)}  ${e.description}`), ''];
 }
 
-export function GET(request: NextRequest) {
+export async function GET(request: NextRequest) {
   // After a proxy rewrite nextUrl is still the original request URL; the query form is for direct hits.
   const path =
     request.nextUrl.pathname === '/plain'
@@ -67,7 +71,7 @@ export function GET(request: NextRequest) {
         '',
         ...wrap(entry.description),
         '',
-        ...(extras[entry.path]?.() ?? []),
+        ...((await extras[entry.path]?.()) ?? []),
         ...index(),
       ]
     : [`${path}: not found`, '', ...index()];
