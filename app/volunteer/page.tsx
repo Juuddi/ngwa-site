@@ -9,6 +9,7 @@ import { type TeamSlide, TeamCarousel } from '@/components/team-carousel';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { cn } from '@/lib/utils';
+import { officerRoles, volunteerHours, volunteerRoles } from '@/lib/volunteer';
 import { volunteerFormUrl } from '@/lib/walks';
 
 const page = navEntry('/volunteer');
@@ -25,51 +26,12 @@ const traits = [
   'Can commit time and show up consistently',
 ];
 
-const roles = [
-  {
-    name: 'Walk Leader',
-    photo: {
-      src: '/photos/volunteer-role-walk-leader.jpg',
-      alt: 'Two walk leaders laughing and waving under an umbrella on the trail',
-      position: 'center 42%',
-    },
-    text: 'The heart of every Wednesday. Give the opening announcements, lead and facilitate the walk, and keep everyone safe along the way.',
-  },
-  {
-    name: 'Content Creator',
-    photo: {
-      src: '/photos/volunteer-role-content-creator.jpg',
-      alt: 'A volunteer filming two walkers with their pink tote bags at an event',
-      position: 'center 45%',
-    },
-    text: 'Capture the photos and videos that tell our story on social media. Your phone is all you need, and we’ll teach you the rest.',
-  },
-  {
-    name: 'Event Support',
-    photo: {
-      src: '/photos/volunteer-role-event-support.jpg',
-      alt: 'A volunteer at the check-in table handing a walker her pink wristband',
-      position: 'center 60%',
-    },
-    text: 'Tap in when we need extra hands at events, from running the check-in table to helping everything run smoothly.',
-  },
-];
-
 const needs = [
   '18 or older',
   'A love for this community',
   'No experience needed. We provide training and orientation.',
 ];
 const perks = ['Volunteer social events', 'NGWA merch', 'Leadership experience', 'A reference letter for your resume'];
-
-// TBD (client): placeholder officer titles and descriptions.
-const officerRoles = [
-  { name: 'Marketing Project Manager', text: 'Plans and runs our campaigns across social, email and the website.' },
-  { name: 'Impact Reporting Manager', text: 'Tracks our reach and shares the story of our impact with supporters.' },
-  { name: 'Partnerships Manager', text: 'Builds relationships with local businesses and brand partners.' },
-  { name: 'Volunteer Coordinator', text: 'Recruits, trains and supports our growing volunteer team.' },
-  { name: 'Events Manager', text: 'Plans our socials, workshops and signature events.' },
-];
 
 // What being on the team looks like: a walk, content day, training, a rainy walk, a social, a shoot.
 const teamSlides: TeamSlide[] = [
@@ -196,8 +158,8 @@ export default function VolunteerPage() {
           <TeamCarousel slides={teamSlides} className="w-full max-w-lg justify-self-center lg:justify-self-end" />
         </div>
 
-        <ul className="grid gap-5 md:grid-cols-3">
-          {roles.map((role, i) => (
+        <ul id="roles" className="grid scroll-mt-24 gap-5 md:grid-cols-3">
+          {volunteerRoles.map((role, i) => (
             <li
               key={role.name}
               className="flex flex-col overflow-hidden rounded-3xl border-t-4 border-berry bg-card ring-1 ring-border dark:border-pink"
@@ -215,7 +177,7 @@ export default function VolunteerPage() {
                   <h3 className="text-3xl leading-none">{role.name}</h3>
                 </div>
                 <p className="leading-relaxed text-muted-foreground">{role.text}</p>
-                <span className="eyebrow mt-auto pt-1 text-berry dark:text-pink">3–5 hrs / month</span>
+                <span className="eyebrow mt-auto pt-1 text-berry dark:text-pink">{volunteerHours}</span>
               </div>
             </li>
           ))}
@@ -282,7 +244,7 @@ export default function VolunteerPage() {
         </figure>
       </Section>
 
-      <section className="bg-charcoal text-cream">
+      <section id="leadership" className="scroll-mt-16 bg-charcoal text-cream">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-5 py-20 md:px-8 lg:py-24">
           <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20">
             <div className="flex flex-col gap-3">

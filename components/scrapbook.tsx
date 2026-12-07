@@ -1,89 +1,126 @@
-import { StarIcon } from 'lucide-react';
+import { Caveat } from 'next/font/google';
 import Image from 'next/image';
-import { handwriting } from '@/components/journal-entry';
 import { cn } from '@/lib/utils';
 
-// Text and offsets are in container units so the whole spread scales as one drawing.
-function Snapshot({
+const caveat = Caveat({ weight: ['400', '700'], subsets: ['latin'], display: 'swap' });
+
+// Sizes are in container units (1cqw = 1% of the book's width), taken from Maddie's 360px draft, so the whole spread
+// scales as one drawing.
+const page =
+  'relative h-[63.9cqw] w-1/2 overflow-hidden bg-[#fbf6ec] bg-[radial-gradient(#e3d6c1_0.22cqw,transparent_0.25cqw)] bg-[size:3.06cqw_3.06cqw]';
+
+function Star({ char = '★', className }: { char?: string; className: string }) {
+  return <span className={cn('absolute leading-none', className)}>{char}</span>;
+}
+
+// A taped polaroid with a handwritten caption.
+function Polaroid({
   src,
   label,
+  tape,
   className,
-  tilt,
-  mono,
 }: {
   src: string;
-  label?: string;
-  className?: string;
-  tilt: string;
-  mono?: boolean;
+  label: string;
+  tape: 'pink' | 'sage';
+  className: string;
 }) {
   return (
     <figure
-      style={{ rotate: tilt }}
-      className={cn('absolute flex flex-col bg-white p-[1.2cqw] shadow-[0_6px_14px_-8px_rgb(43_37_32/0.6)]', className)}
+      className={cn(
+        'absolute bg-white px-[1.39cqw] pt-[1.39cqw] pb-[5cqw] shadow-[0_0.8cqw_2cqw_rgb(0_0_0/0.2)]',
+        className
+      )}
     >
-      <span className="relative block flex-1 overflow-hidden">
-        <Image src={src} alt="" fill sizes="10rem" className={cn('object-cover', mono && 'grayscale')} />
+      <span
+        className={cn(
+          'absolute -top-[1.39cqw] left-1/2 z-10 -ml-[4.72cqw] h-[3.06cqw] w-[9.44cqw] opacity-85',
+          tape === 'pink'
+            ? '-rotate-8 bg-[repeating-linear-gradient(45deg,#e8c9cf_0_1.1cqw,#f3dde1_1.1cqw_2.2cqw)]'
+            : 'rotate-10 bg-[#cfd8bf]'
+        )}
+      />
+      <span className="relative block aspect-square">
+        <Image src={src} alt="" fill sizes="8rem" className="object-cover" />
       </span>
-      {label ? <figcaption className="pt-[0.6cqw] text-[2.4cqw] leading-none text-charcoal">{label}</figcaption> : null}
+      <figcaption className="absolute inset-x-0 bottom-[0.28cqw] text-center text-[3.33cqw] leading-none">
+        {label}
+      </figcaption>
     </figure>
   );
 }
 
-// An open scrapbook: snapshots, a little in/out list, and notes to self. Decorative; the copy beside it says the same.
+// An open scrapbook: a photo-booth strip, an in/out list, a note to self, taped polaroids and an affirmation card.
+// Decorative; the copy beside it says the same.
 export function Scrapbook({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn('@container', className)}>
-      <div
-        className={cn(
-          'relative grid aspect-[3/2] -rotate-2 grid-cols-2 rounded-[3cqw] border-[2cqw] border-[#5a3b2c] bg-[#5a3b2c] text-charcoal shadow-[0_30px_50px_-28px_rgb(43_37_32/0.8)]',
-          handwriting.className
-        )}
-      >
+    <div aria-hidden className={cn('@container drop-shadow-[0_18px_22px_rgb(43_37_32/0.22)]', className)}>
+      <div className={cn('flex -rotate-3 rounded-[2.78cqw] bg-[#6b4a3c] p-[1.94cqw] text-[#3a2e2a]', caveat.className)}>
         {/* Left page. */}
-        <div className="relative overflow-hidden rounded-l-[1.5cqw] bg-[#fbf6ec] bg-[radial-gradient(rgb(43_37_32/0.08)_1px,transparent_1px)] bg-[size:3cqw_3cqw]">
-          <Snapshot src="/photos/alumni-01.jpg" mono tilt="-2deg" className="top-[4%] left-[4%] h-[27%] w-[26%]" />
-          <Snapshot src="/photos/alumni-09.jpg" mono tilt="1deg" className="top-[35%] left-[5%] h-[27%] w-[26%]" />
-          <Snapshot src="/photos/alumni-06.jpg" mono tilt="-1deg" className="top-[66%] left-[4%] h-[27%] w-[26%]" />
-          <div className="absolute top-[6%] left-[38%] flex flex-col gap-[0.5cqw] text-[2.6cqw] leading-tight">
-            <span className="text-berry underline">in</span>
-            <span>+ being kind to strangers</span>
-            <span>+ making new friends</span>
-            <span className="mt-[2cqw] text-berry underline">out</span>
-            <span className="line-through decoration-berry">running</span>
-            <span className="line-through decoration-berry">overthinking</span>
+        <div className={cn(page, 'rounded-l-[1.39cqw] shadow-[inset_-3.9cqw_0_4.4cqw_-3.3cqw_rgb(0_0_0/0.28)]')}>
+          <div className="absolute top-[2.78cqw] left-[2.5cqw] flex w-[12.78cqw] -rotate-3 flex-col gap-[0.83cqw] bg-white p-[0.83cqw] shadow-[0_0.6cqw_1.4cqw_rgb(0_0_0/0.18)]">
+            {[1, 2, 3].map(n => (
+              <span key={n} className="relative block h-[12.78cqw]">
+                <Image src={`/photos/scrapbook-booth-${n}.jpg`} alt="" fill sizes="4rem" className="object-cover" />
+              </span>
+            ))}
           </div>
-          <p
-            style={{ rotate: '-3deg' }}
-            className="absolute right-[8%] bottom-[8%] w-[34%] bg-butter p-[1.4cqw] text-[2.3cqw] leading-tight shadow-sm"
-          >
-            note to self: walk next wednesday ♡
+          <div className="absolute top-[2.78cqw] right-[2.22cqw] left-[17.78cqw] text-[3.89cqw] leading-[1.05]">
+            <p className="mb-[0.56cqw] text-[4.72cqw] font-bold text-[#8c3f3f] underline decoration-[#d9a441] underline-offset-2">
+              in
+            </p>
+            <ul className="flex flex-col gap-px">
+              <li>
+                <span className="font-bold text-[#9aa585]">+ </span>being kind to strangers
+              </li>
+              <li>
+                <span className="font-bold text-[#9aa585]">+ </span>making new friends
+              </li>
+            </ul>
+            <p className="mt-[1.67cqw] mb-[0.56cqw] text-[4.72cqw] font-bold text-[#6b4a3c] underline decoration-[#d9a441] underline-offset-2">
+              out
+            </p>
+            <ul className="flex flex-col gap-px opacity-85">
+              {['running', 'overthinking'].map(item => (
+                <li key={item}>
+                  <span className="text-[#c7848a]">– </span>
+                  <span className="line-through decoration-[#c7848a] decoration-[1.5px]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="absolute right-[2.22cqw] bottom-[3.33cqw] w-[23.9cqw] rotate-4 bg-[#f7e3a3] px-[1.94cqw] py-[1.67cqw] text-[3.61cqw] leading-[1.05] text-[#5a4636] shadow-[0_0.8cqw_1.7cqw_rgb(0_0_0/0.15)]">
+            note to self:
+            <br />
+            walk next wednesday ♡
           </p>
-          <StarIcon className="absolute top-[8%] right-[8%] size-[3cqw] fill-pink text-pink" />
-          <StarIcon className="absolute bottom-[10%] left-[38%] size-[3.5cqw] fill-[#d9a520] text-[#d9a520]" />
+          <Star className="top-[50cqw] left-[8.33cqw] text-[4.17cqw] text-[#d9a441]" />
+          <Star className="top-[8.33cqw] left-[41.67cqw] text-[3.33cqw] text-[#c7848a]" />
+          <Star char="✦" className="top-[55.56cqw] left-[5.56cqw] text-[3.33cqw] text-[#9aa585]" />
         </div>
+
         {/* Right page. */}
-        <div className="relative overflow-hidden rounded-r-[1.5cqw] border-l border-charcoal/15 bg-[#fbf6ec] bg-[radial-gradient(rgb(43_37_32/0.08)_1px,transparent_1px)] bg-[size:3cqw_3cqw]">
-          <Snapshot
-            src="/photos/story-2022-first-walk.jpg"
-            label="the first walk"
-            tilt="-4deg"
-            className="top-[6%] left-[8%] h-[46%] w-[50%]"
+        <div className={cn(page, 'rounded-r-[1.39cqw] shadow-[inset_3.9cqw_0_4.4cqw_-3.3cqw_rgb(0_0_0/0.28)]')}>
+          <Polaroid
+            src="/photos/scrapbook-first-walk.jpg"
+            label="the first walk ♡"
+            tape="pink"
+            className="top-[3.33cqw] left-[2.78cqw] w-[25.56cqw] -rotate-5"
           />
-          <span style={{ rotate: '-8deg' }} className="absolute top-[3%] left-[22%] h-[5%] w-[18%] bg-pink/40" />
-          <Snapshot
-            src="/photos/alumni-03.jpg"
+          <Polaroid
+            src="/photos/scrapbook-new-friends.jpg"
             label="new friends!"
-            tilt="5deg"
-            className="top-[24%] right-[6%] h-[40%] w-[38%]"
+            tape="sage"
+            className="top-[17.78cqw] right-[4.44cqw] w-[20.56cqw] rotate-6"
           />
-          <p
-            style={{ rotate: '-2deg' }}
-            className="absolute bottom-[7%] left-[8%] w-[58%] border-t-[0.4cqw] border-pink/60 bg-white p-[1.4cqw] text-[2.3cqw] leading-tight text-berry shadow-sm"
-          >
-            you deserve quality friends. you are capable. you belong here ♡
+          <p className="absolute bottom-[2.78cqw] left-[2.78cqw] flex w-[27.2cqw] -rotate-3 flex-col gap-[0.56cqw] border-t-[0.83cqw] border-[#e8c9cf] bg-[#fffdf6] px-[1.94cqw] pt-[1.67cqw] pb-[1.94cqw] text-[3.47cqw] leading-[1.05] shadow-[0_0.6cqw_1.4cqw_rgb(0_0_0/0.14)] [clip-path:polygon(0_0,100%_0,100%_92%,94%_100%,86%_93%,76%_100%,66%_94%,56%_100%,46%_93%,36%_100%,26%_94%,16%_100%,8%_93%,0_100%)]">
+            <span className="font-bold text-[#8c3f3f]">you deserve quality friends.</span>
+            <span>you are capable.</span>
+            <span>you belong here ♡</span>
           </p>
-          <StarIcon className="absolute top-[6%] right-[8%] size-[3cqw] fill-pink/60 text-pink/60" />
+          <Star className="top-[13.33cqw] right-[19.44cqw] text-[4.17cqw] text-[#d9a441]" />
+          <Star className="top-[5.56cqw] right-[5.56cqw] text-[3.33cqw] text-[#c7848a]" />
+          <Star char="✦" className="top-[32.78cqw] left-[30.56cqw] text-[4.17cqw] text-[#9aa585]" />
         </div>
       </div>
     </div>
