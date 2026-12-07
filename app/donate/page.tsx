@@ -319,7 +319,7 @@ export default async function DonatePage() {
           />
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/60 to-charcoal/20"
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/75 to-charcoal/50 md:via-charcoal/60 md:to-charcoal/20"
           />
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pt-28 pb-40 md:px-8 md:pb-48">
             <p className="eyebrow text-pink">Founding opportunities</p>
@@ -363,17 +363,22 @@ export default async function DonatePage() {
       </section>
 
       <Section innerClassName="gap-10 pt-12 lg:gap-12 lg:pt-16">
-        <ol aria-label="The journey so far" className="relative grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-5">
+        {/* A vertical line of stops on phones, a horizontal strip from sm up. */}
+        <ol aria-label="The journey so far" className="relative flex flex-col gap-5 sm:grid sm:grid-cols-5 sm:gap-4">
+          <span
+            aria-hidden
+            className="absolute top-1 bottom-6 left-[0.28rem] w-px bg-gradient-to-b from-berry/60 via-pink/60 to-pink/20 sm:hidden"
+          />
           <span
             aria-hidden
             className="absolute top-[0.3rem] right-0 left-0 hidden h-px bg-gradient-to-r from-berry/60 via-pink/60 to-pink/20 sm:block"
           />
           {milestones.map(m => (
-            <li key={m.text} className="relative flex flex-col gap-1.5">
+            <li key={m.text} className="relative flex flex-col gap-1.5 pl-7 sm:pl-0">
               <span
                 aria-hidden
                 className={cn(
-                  'relative size-2.5 rounded-full',
+                  'absolute top-1 left-0 size-2.5 rounded-full sm:relative sm:top-0',
                   m.next ? 'border border-dashed border-pink bg-background' : 'bg-berry dark:bg-pink'
                 )}
               />

@@ -177,8 +177,10 @@ export function DonationForm({ gifts }: { gifts: Gift[] }) {
           href="#founding"
           className="flex items-center gap-4 rounded-2xl p-4 ring-1 ring-charcoal/15 transition-colors hover:bg-pink"
         >
-          <span className="font-heading text-2xl">$10,000+</span>
-          <strong className="leading-snug">Become a Founding Circle member</strong>
+          <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <span className="font-heading text-2xl">$10,000+</span>
+            <strong className="leading-snug">Become a Founding Circle member</strong>
+          </span>
           <ArrowRightIcon aria-hidden className="ml-auto size-5 shrink-0" />
         </a>
       </FieldGroup>
