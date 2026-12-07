@@ -393,3 +393,10 @@ html:has(.guide-hero) header.fixed:not([data-scrolled]) {
     translate: 4px 6px;
   }
 }
+
+/* A light PageHero (`tone="light"`) sits under the transparent header: start the header with dark type and
+   no dark fade until the page scrolls (HeaderFrame sets data-scrolled). */
+body:has([data-hero-tone='light']) header:not([data-scrolled]) {
+  background-image: none;
+  color: var(--color-charcoal);
+}
