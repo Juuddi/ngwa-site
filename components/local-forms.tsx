@@ -5,7 +5,7 @@ import { FormCard, RadioField, TextAreaField, TextField } from '@/components/inq
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { firstName, sendInquiry } from '@/lib/inquiry';
+import { firstName, SEND_FAILED, sendInquiry } from '@/lib/inquiry';
 
 // Radio label → the short form used in the notification subject line.
 const options = {
@@ -60,6 +60,7 @@ export function LocalInquiryForm() {
   const [interest, setInterest] = useState('');
   const [error, setError] = useState('');
   const [done, setDone] = useState('');
+  const [mailApp, setMailApp] = useState(false);
 
   useEffect(() => {
     const onInterest = (e: Event) => setInterest((e as CustomEvent<string>).detail);
@@ -67,12 +68,12 @@ export function LocalInquiryForm() {
     return () => window.removeEventListener(EVENT, onInterest);
   }, []);
 
-  function onSubmit(data: FormData) {
+  async function onSubmit(data: FormData) {
     const get = (key: string) => String(data.get(key) ?? '').trim();
     if (!as) return setError('Let us know who you’re reaching out as.');
     if (!interest) return setError('Pick the option you’re interested in.');
 
-    sendInquiry(`Local inquiry: ${get('business')} | ${short[interest]}`, [
+    const rows = [
       ['Name', get('name')],
       ['Email', get('email')],
       ['Business or organization', get('business')],
@@ -88,14 +89,17 @@ export function LocalInquiryForm() {
       ['Anything else', get('notes')],
       // No mailing list is wired up yet, so the opt-in travels with the inquiry for the team to act on.
       ['Keep me in the loop', data.get('stayInLoop') ? 'Yes' : 'No'],
-    ]);
+    ] as const;
+    const result = await sendInquiry(`Local inquiry: ${get('business')} | ${short[interest]}`, rows, data);
+    if (result === 'failed') return setError(SEND_FAILED);
+    setMailApp(result === 'mail-app');
     setDone(
       `Thank you, ${firstName(get('name'))}! We read every inquiry and truly appreciate you thinking of us. If it’s a fit, someone from our team will reach out.`
     );
   }
 
   return (
-    <FormCard onSubmit={onSubmit} submit="Submit" done={done} error={error}>
+    <FormCard onSubmit={onSubmit} submit="Submit" done={done} mailApp={mailApp} error={error}>
       <TextField id="name" label="Name" required autoComplete="name" />
       <TextField id="email" label="Email" type="email" required autoComplete="email" />
       <TextField id="business" label="Business or organization name" required autoComplete="organization" />
@@ -149,22 +153,27 @@ export function LocalInquiryForm() {
 
 // "Share your favorite spot" (guide brief section 7). Nothing is published automatically.
 export function ShareSpotForm() {
+  const [error, setError] = useState('');
   const [done, setDone] = useState('');
+  const [mailApp, setMailApp] = useState(false);
 
-  function onSubmit(data: FormData) {
+  async function onSubmit(data: FormData) {
     const get = (key: string) => String(data.get(key) ?? '').trim();
-    sendInquiry(`Local Guide suggestion: ${get('place')}`, [
+    const rows = [
       ['Place name', get('place')],
       ['Best spot for', get('best-for')],
       ['Why they love it', get('why')],
       ['Website or Instagram', get('spot-link')],
       ['First name', get('first-name')],
-    ]);
+    ] as const;
+    const result = await sendInquiry(`Local Guide suggestion: ${get('place')}`, rows, data);
+    if (result === 'failed') return setError(SEND_FAILED);
+    setMailApp(result === 'mail-app');
     setDone('Thanks for sharing! We love discovering new spots through our community.');
   }
 
   return (
-    <FormCard onSubmit={onSubmit} submit="Share my spot" done={done}>
+    <FormCard onSubmit={onSubmit} submit="Share my spot" done={done} mailApp={mailApp} error={error}>
       <TextField id="place" label="Place name" required />
       <TextField id="best-for" label="It’s the best spot for…" hint="e.g. brunch, a first date, a rainy day" required />
       <TextAreaField id="why" label="Why do you love it?" required />
