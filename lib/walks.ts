@@ -3,7 +3,7 @@
 
 export const sweatpalsUrl = 'https://www.sweatpals.com/host/nogirlwalksalone';
 export const volunteerFormUrl =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdW67YHbQvnY5mY-HMB539H_nwXPFPBoCSdCBuKpnByRRauFA/viewform';
+  'https://docs.google.com/forms/d/e/1FAIpQLSeY-xaqCQhjpKf5WUsrgOFS2dsUcvrxDAYPXBYHmb8oEnBK6g/viewform';
 
 export const weeklyWalk = {
   day: 'Wednesday',

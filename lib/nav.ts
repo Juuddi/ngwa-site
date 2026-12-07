@@ -58,7 +58,7 @@ export const navItems: readonly NavItem[] = [
         path: '/volunteer',
         label: 'Volunteer',
         title: 'Volunteer',
-        description: 'Lead walks, plan events, or tell our story. No Girl Walks Alone is run entirely by volunteers.',
+        description: 'Lead walks, plan events or tell our story. No Girl Walks Alone is run entirely by volunteers.',
         changeFrequency: 'monthly',
         priority: 0.7,
       },
