@@ -48,7 +48,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(true)}
-        className="hover:bg-transparent hover:text-current"
+        className="transition-none hover:bg-transparent hover:text-current"
       >
         <MenuIcon className="size-6" />
       </Button>

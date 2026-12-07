@@ -35,7 +35,6 @@ export function PageHero({
 
   return (
     <section
-      data-hero-tone={tone}
       className={cn(
         'relative isolate overflow-hidden',
         light ? 'bg-gradient-to-br from-[#ffd6ee] via-[#ffe9f5] to-cream text-charcoal' : 'bg-charcoal text-cream',

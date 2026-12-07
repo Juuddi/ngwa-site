@@ -197,7 +197,7 @@ export default async function DonatePage() {
       <PageHero
         eyebrow="The Next Mile · Our 2027 campaign"
         title={<span className="block text-[clamp(3rem,6.5vw,5.75rem)]">We’re just getting started.</span>}
-        tone="light"
+        tone={page.heroTone}
         aside={
           <div id="give" className="flex scroll-mt-24 flex-col gap-4">
             <DonationForm gifts={gifts} />
