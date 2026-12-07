@@ -9,6 +9,7 @@ export function PhoneFrame({
   sizes = '16rem',
   island = true,
   className,
+  children,
 }: {
   src: string;
   alt: string;
@@ -16,6 +17,8 @@ export function PhoneFrame({
   // Draw the camera island. Leave it off for screenshots that already show the status bar.
   island?: boolean;
   className?: string;
+  // Drawn over the screenshot, inside the screen: a camera UI, a caption.
+  children?: React.ReactNode;
 }) {
   return (
     <div
@@ -29,6 +32,7 @@ export function PhoneFrame({
         {island ? (
           <span aria-hidden className="absolute top-2.5 left-1/2 h-5 w-1/3 -translate-x-1/2 rounded-full bg-charcoal" />
         ) : null}
+        {children}
       </div>
     </div>
   );

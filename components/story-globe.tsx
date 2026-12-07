@@ -38,9 +38,10 @@ const origins: [number, number][] = [
 const TRIP = 9000;
 const routes = origins.map(origin => geoInterpolate(origin, austin));
 
-// A classic blue-and-green globe drawn on canvas. By default it turns slowly (holding still for reduced
-// motion). With `connections` it holds on the Americas and draws arcs from around the world to a pin on Austin,
-// with soft lights drifting along each arc toward Austin (still for reduced motion).
+// A classic blue-and-green globe drawn on canvas, with glowing points around the world joined by arcs to a pin on
+// Austin. It holds on North America with a larger pin (the About page's small globe); `connections` turns it to the
+// wider Americas view the Donate page uses, with soft lights drifting along each arc toward Austin (still for
+// reduced motion).
 export function StoryGlobe({ className, connections = false }: { className?: string; connections?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -48,9 +49,7 @@ export function StoryGlobe({ className, connections = false }: { className?: str
     const el = canvas.current;
     const ctx = el?.getContext('2d');
     if (!el || !ctx) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const spin = !connections && !reduced;
-    const travel = connections && !reduced;
+    const travel = connections && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const size = el.offsetWidth * 2;
     el.width = size;
     el.height = size;
@@ -59,7 +58,7 @@ export function StoryGlobe({ className, connections = false }: { className?: str
     const projection = geoOrthographic()
       .scale(r)
       .translate([c, c])
-      .rotate(connections ? [72, -12] : [-austin[0], -15]);
+      .rotate(connections ? [72, -12] : [-austin[0] - 3, -32]);
     const path = geoPath(projection, ctx);
     const graticule = geoGraticule10();
     const fontFamily = getComputedStyle(el).fontFamily;
@@ -106,17 +105,16 @@ export function StoryGlobe({ className, connections = false }: { className?: str
       ctx.fillStyle = shade;
       ctx.fill();
 
-      if (!connections) return;
       const [lambda, phi] = projection.rotate();
       const visible = (p: [number, number]) => geoDistance(p, [-lambda, -phi]) < Math.PI / 2;
 
       ctx.beginPath();
       for (const origin of origins) path({ type: 'LineString', coordinates: [origin, austin] });
       ctx.strokeStyle = 'rgba(255, 246, 205, 0.6)';
-      ctx.lineWidth = size / 450;
+      ctx.lineWidth = size / (connections ? 450 : 260);
       ctx.stroke();
 
-      const dot = size / 70;
+      const dot = size / (connections ? 70 : 40);
       for (const origin of origins.filter(visible)) {
         const [x, y] = projection(origin)!;
         const halo = ctx.createRadialGradient(x, y, 0, x, y, dot);
@@ -147,7 +145,7 @@ export function StoryGlobe({ className, connections = false }: { className?: str
 
       // The Austin pin: a teardrop whose tip sits on the city, with a label beside it.
       const [x, y] = projection(austin)!;
-      const head = size / 42;
+      const head = size / (connections ? 42 : 26);
       const cy = y - head * 2.3;
       ctx.beginPath();
       ctx.arc(x, cy, head, Math.PI * 0.85, Math.PI * 0.15);
@@ -164,7 +162,7 @@ export function StoryGlobe({ className, connections = false }: { className?: str
       ctx.fillStyle = '#fff';
       ctx.fill();
 
-      ctx.font = `700 ${size / 34}px ${fontFamily}`;
+      ctx.font = `700 ${size / (connections ? 34 : 18)}px ${fontFamily}`;
       ctx.textBaseline = 'middle';
       ctx.strokeStyle = 'rgba(43, 37, 32, 0.75)';
       ctx.lineWidth = size / 160;
@@ -179,11 +177,7 @@ export function StoryGlobe({ className, connections = false }: { className?: str
       const land = feature(topology, topology.objects.land);
       const tick = (time: number) => {
         draw(land, time);
-        if (spin) {
-          const [lambda, phi] = projection.rotate();
-          projection.rotate([lambda + 0.2, phi]);
-        }
-        if (spin || travel) frame = requestAnimationFrame(tick);
+        if (travel) frame = requestAnimationFrame(tick);
       };
       tick(performance.now());
     });

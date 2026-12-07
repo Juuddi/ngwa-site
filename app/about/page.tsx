@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ArrowUpRightIcon, HeartIcon, SparkleIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,9 +12,10 @@ import { StoryGlobe } from '@/components/story-globe';
 import { type Milestone, StoryTimeline } from '@/components/story-timeline';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { donateEntry, navEntry, navMetadata } from '@/lib/nav';
+import { navEntry, navMetadata } from '@/lib/nav';
 import { cn } from '@/lib/utils';
 import { board, founder, marketingCommittee, type Person, walkLeaders } from '@/lib/team';
+import { officerRoles, volunteerHours, volunteerRoles } from '@/lib/volunteer';
 
 const page = navEntry('/about');
 
@@ -32,29 +33,29 @@ const milestones: readonly Milestone[] = [
     post: {
       lead: 'First walk',
       caption:
-        '👏👟💗⚡ what a great night!! such an incredible group of brave beautiful women showed up tonight + two puppers. We walked & talked & made friends 👏',
+        '👏🏼👟💗⚡ what a great night!! such an incredible group of brave beautiful women showed up tonight + two puppers. We walked & talked & made friends 👏🏼💗 Can’t wait for next week. Who’s coming!?',
       date: 'August 10, 2022',
     },
+    wide: true,
   },
   {
     year: '2023',
     title: 'Partners join the journey',
     body: 'Using SweatPals’ platform to track our RSVPs helped elevate our mission and get more women on the trail.',
     photo: { src: '/photos/story-2023-sweatpals.jpg', alt: 'A crowd of walkers gathered by the SweatPals tent' },
-    highlight: true,
   },
   {
     year: '2024',
     title: 'A community grows',
     body: 'Week after week, the community kept growing, online and in person, from a handful of women to hundreds every Wednesday.',
     photo: { src: '/photos/story-2024-crowd.jpg', alt: 'Maddie photographing hundreds of walkers on the lawn' },
-    highlight: true,
   },
   {
     year: '2025',
     title: 'Officially a nonprofit',
     body: 'We became an official 501(c)(3) nonprofit, committed to keeping our walks free and welcoming for years to come.',
     photo: { src: '/photos/story-2025-polaroids.jpg', alt: 'A spread of polaroids from our walks and events' },
+    wide: true,
   },
   {
     year: '2026',
@@ -81,46 +82,36 @@ const alumni: readonly MarqueePhoto[] = [
   { src: '/photos/alumni-10.jpg', alt: 'A volunteer leading a line of walkers on the trail' },
 ];
 
-const roles = [
-  {
-    name: 'Walk Leader',
-    text: 'Be a friendly face on Wednesdays. Welcome first-timers, lead the route and make sure no one walks alone.',
-    chip: 'Wednesday evenings',
-    photo: {
-      src: '/photos/about-role-walk-leader.jpg',
-      alt: 'Walk leaders welcoming a circle of walkers before a Wednesday walk',
-      position: 'center 40%',
-    },
-  },
-  {
-    name: 'Content Creator',
-    text: 'Capture the moments that make NGWA special. Photos, videos and stories for our socials, shot at walks and events.',
-    chip: 'Walks & events you choose',
-    photo: {
-      src: '/photos/about-role-content-creator.jpg',
-      alt: 'Two women laughing over a phone on a winter night walk',
-      position: 'center 30%',
-    },
-  },
-  {
-    name: 'Event Support',
-    text: 'Help bring our socials, workshops and big events to life, from setup and check-in to making every guest feel welcome.',
-    chip: 'Event by event',
-    photo: {
-      src: '/photos/about-role-event-support.jpg',
-      alt: 'Two friends smiling together at a No Girl Walks Alone event',
-      position: 'center 45%',
-    },
-  },
+// Soft white stars and hearts that twinkle behind the founder quote. Positions are percentages of the quote block.
+const sparkles = [
+  { kind: 'star', top: '-8%', left: '6%', size: 'size-6', delay: '0s' },
+  { kind: 'heart', top: '22%', left: '-2%', size: 'size-5', delay: '1.2s' },
+  { kind: 'star', top: '78%', left: '4%', size: 'size-4', delay: '2.1s' },
+  { kind: 'star', top: '96%', left: '20%', size: 'size-3', delay: '0.6s' },
+  { kind: 'heart', top: '-4%', left: '30%', size: 'size-3', delay: '2.6s' },
+  { kind: 'star', top: '-12%', left: '70%', size: 'size-4', delay: '1.6s' },
+  { kind: 'heart', top: '10%', left: '93%', size: 'size-6', delay: '0.3s' },
+  { kind: 'star', top: '55%', left: '99%', size: 'size-5', delay: '2.3s' },
+  { kind: 'heart', top: '92%', left: '86%', size: 'size-4', delay: '1s' },
+  { kind: 'star', top: '100%', left: '62%', size: 'size-3', delay: '1.9s' },
 ] as const;
 
-// The closing band's teaser for the ways to plug in beyond the three volunteer roles.
-const moreWays = [
-  'Officer roles on our leadership team',
-  'Drop-in projects for professionals',
-  'Spaces, gear & grand prizes',
-  'Introductions to people we should know',
-] as const;
+function Sparkles() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {sparkles.map(({ kind, top, left, size, delay }) => {
+        const Icon = kind === 'star' ? SparkleIcon : HeartIcon;
+        return (
+          <Icon
+            key={`${top}-${left}`}
+            style={{ top, left, animationDelay: delay }}
+            className={cn('absolute animate-twinkle fill-white text-white motion-reduce:animate-none', size)}
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 const initials = (name: string) =>
   name
@@ -246,20 +237,33 @@ export default function AboutPage() {
 
       {/* Our story. */}
       <Section className="overflow-hidden" innerClassName="gap-16 lg:gap-24">
-        <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
-          <h2 className="text-5xl leading-[0.98] md:text-7xl">
-            Strangers become <em>friends</em>.
-          </h2>
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
-            walks. Here&apos;s how a simple invitation became something so much bigger.
-          </p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow text-berry dark:text-pink">Our story</p>
+            <h2 className="text-5xl leading-[0.98] md:text-7xl">
+              Strangers become <em>friends</em>.
+            </h2>
+            <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              No Girl Walks Alone is an Austin-based nonprofit bringing women together through free, welcoming weekly
+              walks. Here&apos;s how a simple invitation became something so much bigger.
+            </p>
+          </div>
+          {/* A walker's words on a taped note, in the scrapbook's hand. */}
+          <figure className="relative mx-auto w-full max-w-sm rotate-2 rounded-sm bg-white px-8 pt-10 pb-7 text-charcoal shadow-[0_20px_40px_-24px_rgb(43_37_32/0.55)] lg:mx-0 lg:justify-self-end">
+            <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 bg-pink/40" />
+            <blockquote className={cn('text-4xl leading-tight text-berry md:text-5xl', handwriting.className)}>
+              &ldquo;I needed this more than I knew.&rdquo;
+            </blockquote>
+            <figcaption className="eyebrow mt-4 text-charcoal/60">
+              Words we hear from our walkers almost every week
+            </figcaption>
+          </figure>
         </div>
 
         <StoryTimeline milestones={milestones} />
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr_0.6fr] lg:gap-10">
-          <Scrapbook className="mx-auto w-full max-w-md" />
+        <div className="grid items-center gap-12 lg:grid-cols-[22.5rem_1fr_13.75rem] lg:gap-8">
+          <Scrapbook className="mx-auto w-full max-w-[22.5rem]" />
           <div className="flex flex-col gap-4 text-center">
             <h3 className="text-4xl leading-tight md:text-5xl">You&apos;re part of our story.</h3>
             <p className="text-lg leading-relaxed text-muted-foreground">
@@ -274,9 +278,10 @@ export default function AboutPage() {
       {/* Founder. */}
       <section className="on-pink bg-pink text-charcoal">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 py-24 md:px-8 lg:gap-16 lg:py-32">
-          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+          <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
+            <Sparkles />
             <p className="eyebrow">Meet the founder</p>
-            <blockquote className="font-heading text-4xl leading-[1.05] italic md:text-6xl">
+            <blockquote className="font-heading text-4xl leading-[1.05] text-balance italic md:text-5xl">
               &ldquo;{founder.quote}&rdquo;
             </blockquote>
           </div>
@@ -310,8 +315,10 @@ export default function AboutPage() {
       <Section>
         <SectionIntro eyebrow="Meet the team" title="The people behind every walk">
           <p>
-            No Girl Walks Alone is run entirely by volunteers: a board of directors, walk leaders who show up every
-            Wednesday, and a marketing committee that tells our story.
+            We&apos;re 100% volunteer-run, and it takes a lot of talent to make it look this easy. Our team brings
+            together board members, walk leaders, operations and admin pros, grant writers, fundraisers, event planners
+            and content creators: women with very different skill sets who all believe in this mission and give their
+            time to move it forward.
           </p>
         </SectionIntro>
 
@@ -412,9 +419,9 @@ export default function AboutPage() {
           </SectionIntro>
           <div className="grid grid-cols-2 gap-4">
             <Photo
-              src="/photos/about-volunteers-tent.jpg"
-              alt="Four volunteers smiling under the event tent"
-              position="center 40%"
+              src="/photos/volunteer-team-picnic.jpg"
+              alt="Volunteers sharing a picnic in the park"
+              position="center 60%"
               className="col-span-2 aspect-[16/9]"
             />
             <Photo
@@ -433,73 +440,66 @@ export default function AboutPage() {
         </div>
 
         <div className="flex flex-col gap-8">
-          {/* TBD (client): confirm the time commitment for each role; it goes beside this lead-in. */}
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h3 className="text-4xl leading-none md:text-5xl">Ways to volunteer</h3>
-            <p className="max-w-xl text-lg text-muted-foreground">Pick what fits your life.</p>
-          </div>
+          <h3 className="text-4xl leading-none md:text-5xl">Ways to volunteer</h3>
           <ul className="grid gap-5 md:grid-cols-3">
-            {roles.map(role => (
-              <li
-                key={role.name}
-                className="flex flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)]"
-              >
-                <Photo {...role.photo} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[4/3] rounded-none" />
-                <div className="flex flex-1 flex-col items-start gap-3 p-6">
-                  <h4 className="text-3xl leading-none">{role.name}</h4>
-                  <p className="leading-normal text-muted-foreground">{role.text}</p>
-                  <Badge variant="secondary" className="mt-auto h-auto px-3 py-1 font-mono tracking-wider uppercase">
-                    {role.chip}
-                  </Badge>
-                </div>
+            {volunteerRoles.map(role => (
+              <li key={role.name}>
+                <Link
+                  href="/volunteer#roles"
+                  className="group flex h-full flex-col gap-4 rounded-3xl bg-card p-3 pb-5 text-card-foreground shadow-[0_10px_30px_rgb(43_37_32/0.07)] ring-1 ring-transparent transition-shadow hover:ring-pink"
+                >
+                  <Photo
+                    {...role.photo}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="aspect-[3/2] w-full rounded-2xl"
+                  />
+                  <span className="flex flex-col gap-2 px-3">
+                    <span className="font-heading text-3xl leading-none">{role.name}</span>
+                    <span className="leading-snug text-muted-foreground">{role.short}</span>
+                    <span className="eyebrow text-berry dark:text-pink">{volunteerHours}</span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button
-              size="xl"
-              className="w-full sm:w-auto"
-              render={<Link href="/volunteer#apply" />}
-              nativeButton={false}
-            >
-              Submit your interest <ArrowRightIcon data-icon="inline-end" />
+            <Button size="xl" className="w-full sm:w-auto" render={<Link href="/volunteer" />} nativeButton={false}>
+              Meet the roles <ArrowRightIcon data-icon="inline-end" />
             </Button>
-            <p className="text-lg text-muted-foreground">
-              Tell us which role you&apos;re drawn to and we&apos;ll reach out.
-            </p>
+            <p className="text-lg text-muted-foreground">See what each role involves, then submit your interest.</p>
           </div>
         </div>
       </Section>
 
-      {/* More ways to plug in. */}
+      {/* Leadership team teaser. */}
       <section className="bg-berry text-cream">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div className="flex flex-col items-start gap-4">
             <p className={cn('text-3xl leading-none text-cream/80', handwriting.className)}>
               want to be even more involved?
             </p>
-            <h2 className="text-5xl leading-[0.98] md:text-6xl">There&apos;s a place for you on our team.</h2>
+            <h2 className="text-5xl leading-[0.98] md:text-6xl">Join our leadership team.</h2>
             <p className="text-lg leading-relaxed text-cream/85">
-              We&apos;re growing, and there are more ways to plug in than ever. Join our leadership team, lend your
-              expertise to a project, or share a resource we need. See everything No Girl Walks Alone needs right now.
+              We&apos;re growing, and we&apos;re opening officer roles for people ready to help run No Girl Walks Alone.
+              They&apos;re bigger roles, about 10+ hours a week.
             </p>
             <Button
               size="xl"
               variant="onCharcoal"
               className="mt-3 h-auto min-h-12 w-full py-3 whitespace-normal sm:w-auto"
-              render={<Link href={donateEntry.path} />}
+              render={<Link href="/volunteer#leadership" />}
               nativeButton={false}
             >
-              See how you can support us <ArrowRightIcon data-icon="inline-end" />
+              See the leadership roles <ArrowRightIcon data-icon="inline-end" />
             </Button>
           </div>
           <ol className="flex flex-col gap-3">
-            {moreWays.map((way, i) => (
-              <li key={way} className="flex items-baseline gap-4 border-b border-cream/20 pb-3 text-lg">
+            {officerRoles.map((role, i) => (
+              <li key={role.name} className="flex items-baseline gap-4 border-b border-cream/20 pb-3 text-lg">
                 <span aria-hidden className={cn('min-w-7 text-2xl text-cream/80', handwriting.className)}>
                   0{i + 1}
                 </span>
-                {way}
+                {role.name}
               </li>
             ))}
           </ol>

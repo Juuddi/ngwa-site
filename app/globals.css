@@ -11,6 +11,7 @@
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
   --font-heading: var(--font-hawkins), Georgia, serif;
   /* Brand colors, fixed across light and dark. */
+  --animate-twinkle: twinkle 3.4s ease-in-out infinite;
   --color-pink: #fe64c2;
   --color-berry: #b8338f;
   --color-cream: #f5efe6;
@@ -196,6 +197,18 @@
     stroke-dashoffset: 0;
   }
 }
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 0.9;
+    scale: 1.1;
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
