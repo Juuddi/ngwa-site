@@ -1,19 +1,18 @@
-import { ArrowDownIcon } from 'lucide-react';
+import { ArrowDownIcon, ArrowRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BrandInquiryForm } from '@/components/brand-inquiry-form';
 import { Faq } from '@/components/faq';
 import { Marquee } from '@/components/marquee';
 import { PageHero } from '@/components/page-hero';
-import { PartnerShowcase } from '@/components/partner-showcase';
+import { PartnerShowcase, Scale } from '@/components/partner-showcase';
 import { PhoneFrame } from '@/components/phone-frame';
 import { Photo } from '@/components/photo';
 import { Section, SectionIntro } from '@/components/section';
 import { Button } from '@/components/ui/button';
 import { navEntry, navMetadata } from '@/lib/nav';
-import { cn } from '@/lib/utils';
 import type { FaqItem } from '@/lib/walks';
-import { partnerships } from './partnerships';
+import { partnershipGroups } from './partnerships';
 
 // Built from NGWA's Brand Partnerships page brief. Language rule from the brief: never "sponsor" on this
 // page; say partner, partnership, brand presence, or activation.
@@ -29,23 +28,12 @@ const tbd = {
 
 const brands = ['NOBULL', 'San Antonio Spurs', 'The Farmer’s Dog', 'Pepsi', 'Aston Martin F1'];
 
+// The quick facts a brand needs: who our walkers are, in a glance.
+// Same pattern as the social stats below: big number, small label.
 const audience = [
-  {
-    title: '25–35',
-    body: 'The age range most of our walkers fall into, with women of all ages walking with us every week',
-  },
-  {
-    title: 'New to Austin',
-    body: 'Many of our weekly walkers recently moved here and are building their routines, favorite spots and go-to brands from scratch',
-  },
-  {
-    title: 'Wellness-minded',
-    body: 'They’re looking for healthy ways to get their steps in, feel good and try something new',
-  },
-  {
-    title: 'Craving connection',
-    body: 'Every one of them came looking for authentic connection, and they find it here',
-  },
+  { value: '25–35', label: 'Core age range' },
+  { value: '45–75+', label: 'Walkers every week' },
+  { value: '100–250+', label: 'At special events' },
 ];
 
 const social = [
@@ -75,7 +63,8 @@ const tiers = [
     level: 3,
     title: 'Brand-Hosted Walk',
     body: 'A walk built around your brand, from the branded experience and on-site moments to the content that comes after.',
-    photo: '/photos/ways-hosted.jpg',
+    photo: '/photos/ways-hosted-brand-tent.jpg',
+    position: 'center 68%',
   },
   {
     tier: 'Custom',
@@ -101,17 +90,6 @@ const extras = [
     photo: '/photos/ways-multi-walk.jpg',
   },
 ];
-
-// How involved a partnership is, as four short bars. The tier name beside it says the same in words.
-function Scale({ level }: { level: number }) {
-  return (
-    <span aria-hidden className="flex gap-1">
-      {[1, 2, 3, 4].map(step => (
-        <span key={step} className={cn('h-1.5 w-5 rounded-full', step <= level ? 'bg-pink' : 'bg-border')} />
-      ))}
-    </span>
-  );
-}
 
 const steps = [
   { title: 'Tell us your goals', body: 'Fill out the form below with as much or as little detail as you have.' },
@@ -152,7 +130,7 @@ export default function BrandPartnershipsPage() {
         image={{ src: '/photos/hero-sponsors.jpg', position: 'center 40%' }}
       >
         <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
-          No Girl Walks Alone brings <strong className="text-cream">hundreds of women together every week</strong> to
+          No Girl Walks Alone brings <strong className="text-cream">hundreds of women together each month</strong> to
           walk, talk and put their phones down. For brands, that means something rare:{' '}
           <strong className="text-cream">real, face-to-face moments with a community that genuinely shows up</strong>,
           and the digital reach to carry those moments even further.
@@ -190,33 +168,41 @@ export default function BrandPartnershipsPage() {
         />
       </Section>
 
-      <Section className="on-pink bg-pink text-charcoal">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="flex flex-col gap-5">
-            <p className="eyebrow">Who you&apos;ll reach</p>
-            <h2 className="text-5xl leading-[0.98] md:text-6xl">Women who show up.</h2>
-            <p className="max-w-xl text-lg leading-relaxed">
-              Our walkers are women of all ages, and they share something special: the courage to step out of their
-              comfort zone and <strong>show up to something new, often completely alone.</strong>
-            </p>
-          </div>
+      {/* Photo-led: the headline sits in the sky above the crowd, with the numbers in the pink beneath. */}
+      <Section className="on-pink bg-pink text-charcoal" innerClassName="gap-10 lg:gap-14 lg:py-20">
+        <div className="relative overflow-hidden rounded-3xl text-cream">
           <Photo
-            src="/photos/brand-reach.jpg"
-            alt="Walkers smiling around a table at a community event"
-            className="aspect-[3/2] shadow-[0_30px_60px_-30px_rgb(43_37_32/0.6)]"
+            src="/photos/donate-free-to-walk.jpg"
+            alt="More than a hundred walkers sit together on the grass with the Austin skyline behind them"
+            sizes="(min-width: 1280px) 76rem, (min-width: 640px) 100vw, 200vw"
+            position="center 60%"
+            className="aspect-[4/5] rounded-none sm:aspect-[16/10] lg:aspect-[2/1]"
           />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-linear-to-b from-charcoal/80 via-charcoal/45 via-35% to-transparent to-65%"
+          />
+          <div className="absolute inset-x-0 top-0 flex flex-col gap-4 p-6 md:gap-5 md:p-10 lg:p-14">
+            <p className="eyebrow">Who you&apos;ll reach</p>
+            <h2 className="text-5xl leading-[0.98] sm:text-6xl md:text-7xl xl:text-8xl">Women who show up.</h2>
+          </div>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {audience.map(item => (
-            <li key={item.title} className="flex flex-col gap-2 rounded-3xl bg-cream/40 p-6 md:p-7">
-              <h3 className="text-3xl leading-tight">{item.title}</h3>
-              <p className="leading-relaxed text-charcoal/80">{item.body}</p>
-            </li>
+        <dl className="grid divide-y divide-charcoal/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {audience.map(stat => (
+            <div
+              key={stat.label}
+              className="flex flex-row-reverse items-center justify-between gap-4 py-4 md:flex-col-reverse md:items-start md:justify-end md:gap-2 md:px-6 md:py-1 md:first:pl-0 md:last:pr-0 lg:px-10"
+            >
+              <dt className="eyebrow text-right md:text-left">{stat.label}</dt>
+              <dd className="font-heading text-4xl leading-none whitespace-nowrap lg:text-6xl xl:text-7xl">
+                {stat.value}
+              </dd>
+            </div>
           ))}
-        </ul>
-        <p className="max-w-5xl font-heading text-3xl leading-tight md:text-4xl">
-          10,000+ women have walked with us, and they&apos;re exactly the kind of women who try something new and tell
-          their friends about it.
+        </dl>
+        <p className="max-w-3xl text-lg leading-relaxed md:text-xl">
+          Many are <strong>new to Austin</strong> and building their routines from scratch. They&apos;re
+          wellness-minded, craving connection and <strong>open to trying new things.</strong>
         </p>
       </Section>
 
@@ -250,17 +236,22 @@ export default function BrandPartnershipsPage() {
             </p>
           </div>
         </div>
-        <div className="flex justify-center gap-4 sm:gap-8">
+        <div className="flex items-start justify-center gap-4 sm:gap-8">
           <PhoneFrame
             src="/photos/social-instagram-profile.jpg"
             alt="The No Girl Walks Alone Instagram profile: 12.9K followers"
-            island={false}
-            className="w-[44%] max-w-64 -rotate-3"
+            // The screenshot is cut off above Instagram's tab bar, so its own background fills in below.
+            position="top"
+            screen="#0c1013"
+            className="-rotate-3 [zoom:0.36] sm:[zoom:0.56]"
           />
           <PhoneFrame
             src="/photos/social-tiktok-profile.jpg"
             alt="The No Girl Walks Alone TikTok profile: 33.7K followers"
-            className="mt-16 w-[44%] max-w-64 rotate-3"
+            // This one starts below the status bar.
+            position="bottom"
+            screen="#fff"
+            className="mt-32 rotate-3 [zoom:0.36] sm:[zoom:0.56]"
           />
         </div>
       </Section>
@@ -280,6 +271,7 @@ export default function BrandPartnershipsPage() {
                   src={way.photo}
                   alt=""
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  position={'position' in way ? way.position : undefined}
                   className="aspect-[4/3] rounded-none"
                 />
                 <div className="flex flex-1 flex-col gap-3 p-6 md:p-7">
@@ -316,44 +308,75 @@ export default function BrandPartnershipsPage() {
             delivering the outcomes your campaign is built around.
           </p>
         </SectionIntro>
-        <PartnerShowcase items={partnerships} />
+        <PartnerShowcase groups={partnershipGroups} />
       </Section>
 
-      <Section className="bg-charcoal text-cream" innerClassName="items-center text-center">
-        <h2 className="max-w-4xl text-5xl leading-[0.98] md:text-7xl">
-          Have something bigger in mind? We&apos;re <em>dreamers</em> too.
-        </h2>
-        <div className="flex max-w-2xl flex-col gap-4 text-lg leading-relaxed text-cream/75">
-          <p>
-            Some of our favorite partnerships started with &ldquo;what if?&rdquo; If you have a vision that doesn&apos;t
-            fit in a box, <strong className="text-cream">let&apos;s get on a call and build it together.</strong>
-          </p>
-          <p>
-            We love partnering with brands that fit naturally into the lives of the women in our community,{' '}
-            <strong className="text-cream">especially brands that help them feel healthy, well and connected.</strong>
-          </p>
+      <Section className="bg-charcoal text-cream" innerClassName="gap-16 md:gap-20">
+        <div className="flex flex-col gap-8">
+          <p className="eyebrow text-pink">How it works</p>
+          {/* A small flow chart: each step points to the next, across on desktop and down on mobile. */}
+          <ol className="grid gap-10 lg:grid-cols-4 lg:gap-12">
+            {steps.map((step, i) => (
+              <li
+                key={step.title}
+                className="relative flex gap-4 rounded-3xl bg-cream/[0.06] p-5 ring-1 ring-cream/15 md:p-6"
+              >
+                <span className="font-heading text-4xl leading-none text-pink">{i + 1}</span>
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-xl leading-tight">{step.title}</h3>
+                  <p className="text-sm leading-relaxed text-cream/65">{step.body}</p>
+                </div>
+                {i < steps.length - 1 && (
+                  <>
+                    <ArrowRightIcon
+                      aria-hidden
+                      className="absolute top-1/2 -right-10 hidden size-8 -translate-y-1/2 text-pink lg:block"
+                    />
+                    <ArrowDownIcon
+                      aria-hidden
+                      className="absolute -bottom-9 left-1/2 size-7 -translate-x-1/2 text-pink lg:hidden"
+                    />
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="flex flex-col items-center gap-6 border-t border-cream/15 pt-16 text-center md:pt-20">
+          <h2 className="text-4xl leading-[1.02] md:text-5xl xl:whitespace-nowrap">
+            Have something bigger in mind? We&apos;re <em>dreamers</em> too.
+          </h2>
+          <div className="flex max-w-4xl flex-col gap-4 text-lg leading-relaxed text-cream/75">
+            <p>
+              Some of our favorite partnerships started with &ldquo;what if?&rdquo; If you have a vision that
+              doesn&apos;t fit in a box,{' '}
+              <strong className="text-cream">let&apos;s get on a call and build it together.</strong> We love partnering
+              with brands that fit naturally into the lives of the women in our community,{' '}
+              <strong className="text-cream">especially brands that help them feel healthy, well and connected.</strong>
+            </p>
+          </div>
+          <Button size="xl" className="mt-2" render={<a href="#inquiry" />} nativeButton={false}>
+            Tell us your idea
+            <ArrowDownIcon data-icon="inline-end" className="motion-safe:animate-bounce" />
+          </Button>
         </div>
       </Section>
 
-      <Section>
-        <SectionIntro eyebrow="The process" title="How it works" />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-4 rounded-3xl bg-muted p-6 md:p-8">
-              <span className="font-heading text-6xl text-berry dark:text-pink">{i + 1}</span>
-              <h3 className="text-2xl leading-tight">{step.title}</h3>
-              <p className="leading-relaxed text-muted-foreground">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
       <Section id="inquiry" className="bg-muted" innerClassName="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <SectionIntro eyebrow="Partner with us" title="Let’s build something together.">
-          <p>
-            Tell us a little about your brand and what you&apos;re imagining. We&apos;ll be in touch to set up a call.
-          </p>
-        </SectionIntro>
+        <div className="flex flex-col gap-10 lg:sticky lg:top-28 lg:self-start">
+          <SectionIntro eyebrow="Partner with us" title="Let’s build something together.">
+            <p>
+              Tell us a little about your brand and what you&apos;re imagining. We&apos;ll be in touch to set up a call.
+            </p>
+          </SectionIntro>
+          {/* Product in hand: the moment a partnership is for. Desktop only, so the form stays close on phones. */}
+          <Photo
+            src="/photos/brand-product-in-hand-v2.jpg"
+            alt="Two smiling walkers hold up cans of Saps after a walk"
+            sizes="(min-width: 1024px) 30rem, 0px"
+            className="hidden aspect-[4/5] max-w-md lg:block"
+          />
+        </div>
         <div className="flex flex-col gap-6">
           <BrandInquiryForm />
           <p>

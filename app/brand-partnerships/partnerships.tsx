@@ -1,14 +1,14 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import { InstagramEmbed } from '@/components/instagram-embed';
 import { CountUp } from '@/components/count-up';
-import type { Showcase } from '@/components/partner-showcase';
+import type { Showcase, ShowcaseGroup } from '@/components/partner-showcase';
 import { PhoneFrame } from '@/components/phone-frame';
 import { Photo } from '@/components/photo';
 import { Badge } from '@/components/ui/badge';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
 
-// The case studies on Brand Partnerships, one accordion row each. Copy is from Maddie's walkthrough of the page.
+// The case studies on Brand Partnerships, one accordion row each, grouped by way to partner. Copy is from Maddie's walkthrough of the page.
 
 // The opening of a case study. The accordion row above it already shows the brand and its tag, so a title is only
 // given when it says more than the brand's name.
@@ -73,9 +73,11 @@ const astonPhotos = [
 
 const aston: Showcase = {
   id: 'aston-martin',
-  name: 'Aston Martin F1',
-  tag: 'Custom event',
-  thumb: { src: '/photos/partner-aston-martin-car.jpg' },
+  name: 'Aston Martin Aramco Formula One Team',
+  logo: '/logos/aston-martin-wide.png',
+  headline: 'A race-week event activation, built together with the F1 team',
+  highlights: ['250+ women', 'Co-branded event', 'F1 car on display'],
+  photo: { src: '/photos/partner-aston-martin-car.jpg' },
   content: (
     <>
       <Intro title="Aston Martin Aramco Formula One Team">
@@ -91,7 +93,7 @@ const aston: Showcase = {
         <PhoneFrame
           src="/photos/partner-aston-martin-01.jpg"
           alt="The co-branded walk announcement: Let's Walk, Tuesday Oct 20, Mattina, 6:30pm, Austin Race Week"
-          className="hidden w-60 md:block"
+          className="hidden [zoom:0.56] md:block"
         />
       </div>
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
@@ -156,8 +158,10 @@ const aston: Showcase = {
 const pepsi: Showcase = {
   id: 'pepsi',
   name: 'Pepsi',
-  tag: 'Product launch + content',
-  thumb: { src: '/photos/partner-pepsi-walker.jpg' },
+  logo: '/logos/pepsi.png',
+  headline: 'Pepsi Prebiotic Cola in hundreds of hands',
+  highlights: ['On-site sampling', '12K+ story views', 'Content for their channels'],
+  photo: { src: '/photos/partner-pepsi-cooler.jpg', position: 'center 80%' },
   content: (
     <>
       <Intro>Introducing Pepsi Prebiotic Cola to hundreds of women, then carrying it online.</Intro>
@@ -171,7 +175,7 @@ const pepsi: Showcase = {
         <PhoneFrame
           src="/photos/partner-pepsi-story.jpg"
           alt="Our Instagram story: NGWA x Pepsi, Wed June 10, join the fun, with a can of Pepsi Prebiotic Cola"
-          className="hidden w-52 md:block lg:w-60"
+          className="hidden [zoom:0.48] md:block lg:[zoom:0.56]"
         />
         <div className="relative">
           <Photo
@@ -212,8 +216,10 @@ function ViewsBadge({ views }: { views: number }) {
 const chewy: Showcase = {
   id: 'chewy',
   name: 'Chewy Vet Care',
-  tag: 'Multi-month partnership',
-  thumb: { src: '/logos/chewy-vet-care.png', logo: true },
+  logo: '/logos/chewy-vet-care.png',
+  headline: 'A multi-month partnership supporting a new Austin clinic opening',
+  highlights: ['Walk after walk', 'Tabling + swag bags', 'Social promotion'],
+  photo: { src: '/photos/partner-chewy-pup-cup.jpg', position: 'center 60%' },
   content: (
     <>
       <Intro title="Amplifying a new clinic’s reach.">
@@ -242,11 +248,13 @@ const chewy: Showcase = {
 const k18: Showcase = {
   id: 'k18',
   name: 'K18',
-  tag: 'Product launch + social',
-  thumb: { src: '/photos/partner-k18-clip.jpg' },
+  logo: '/logos/k18.png',
+  headline: 'K18’s new dry shampoo, clipped onto hundreds of bags',
+  highlights: ['Product launch', 'Handed out on-site', 'Social posts'],
+  photo: { src: '/photos/partner-k18-keychain.jpg', position: 'center 72%' },
   content: (
     <>
-      <Intro>Launching AirWash dry shampoo right where it&apos;s needed most: on a walk.</Intro>
+      <Intro>K18 launched AirWash, their new dry shampoo, with hundreds of women on the move.</Intro>
       <div className="grid grid-cols-2 items-stretch gap-4 md:grid-cols-[1fr_1fr_auto]">
         <Photo
           src="/photos/partner-k18-clip.jpg"
@@ -264,8 +272,7 @@ const k18: Showcase = {
         <PhoneFrame
           src="/photos/partner-k18-tiktok.jpg"
           alt="Our TikTok of a walker laughing as she shows off her AirWash"
-          island={false}
-          className="hidden w-52 md:block lg:w-60"
+          className="hidden [zoom:0.48] md:block lg:[zoom:0.56]"
         />
       </div>
       <Body>
@@ -282,11 +289,16 @@ const k18: Showcase = {
 const graceStella: Showcase = {
   id: 'grace-stella',
   name: 'Grace & Stella',
-  tag: 'Brand-hosted walk',
-  thumb: { src: '/photos/partner-grace-stella-patches.jpg' },
+  logo: '/logos/grace-stella.png',
+  headline: '“Make Mornings Brighter”: a Saturday walk co-created for their launch',
+  highlights: ['Eye patch launch', 'Branded totes', 'Morning drinks'],
+  photo: { src: '/photos/partner-grace-stella-patches.jpg', position: 'center 60%' },
   content: (
     <>
-      <Intro>A Saturday morning walk built entirely around their brand.</Intro>
+      <Intro>
+        Their new eye patches were all about bright mornings, so together we created a special Saturday morning walk to
+        launch them.
+      </Intro>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:grid-rows-2">
         <Photo
           src="/photos/partner-grace-stella-crowd.jpg"
@@ -332,4 +344,10 @@ const graceStella: Showcase = {
   ),
 };
 
-export const partnerships: readonly Showcase[] = [aston, pepsi, chewy, k18, graceStella];
+// Most custom first, matching the "Ways to partner" options above.
+export const partnershipGroups: readonly ShowcaseGroup[] = [
+  { title: 'Custom Event & Activation', level: 4, items: [aston] },
+  { title: 'Brand-Hosted Walk', level: 3, items: [graceStella] },
+  { title: 'Brand Presence at a Weekly Walk', level: 2, items: [chewy] },
+  { title: 'Product Sampling', level: 1, items: [pepsi, k18] },
+];

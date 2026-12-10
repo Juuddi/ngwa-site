@@ -209,16 +209,16 @@ export default function VolunteerPage() {
             src="/photos/volunteer-chelliece.jpg"
             alt="Chelliece talking to the camera on the trail by the lake"
             sizes="14rem"
-            island={false}
-            className="w-52 -rotate-2 md:w-56"
+            fit="cover"
+            className="-rotate-2 [zoom:0.5]"
           >
-            <div aria-hidden className="absolute inset-x-0 top-3 flex justify-center">
+            <div aria-hidden className="absolute inset-x-0 top-8 flex justify-center [zoom:2]">
               <span className="flex items-center gap-1.5 rounded-md bg-charcoal/60 px-2 py-0.5 font-mono text-xs text-cream">
                 <span className="size-2 animate-pulse rounded-full bg-destructive motion-reduce:animate-none" />
                 00:42
               </span>
             </div>
-            <div aria-hidden className="absolute inset-x-0 bottom-4 flex justify-center">
+            <div aria-hidden className="absolute inset-x-0 bottom-4 flex justify-center [zoom:2]">
               <span className="flex size-12 items-center justify-center rounded-full ring-4 ring-cream">
                 <span className="size-5 rounded-md bg-destructive" />
               </span>
