@@ -6,14 +6,14 @@ import { cn } from '@/lib/utils';
 export type Showcase = {
   id: string;
   name: string;
-  // The brand's logo, shown on a white tile. Without one, the brand name is shown in type until a file is added.
-  logo?: string;
+  // The brand's logo, on a transparent background.
+  logo: string;
   // What we did, in a few words. The logo already says who it was with.
   headline: string;
   // Two or three quick facts under the headline, to give a reason to open the row.
   highlights: readonly string[];
   // A photo from the partnership.
-  photo?: { src: string; position?: string };
+  photo: { src: string; position?: string };
   content: React.ReactNode;
 };
 
@@ -31,51 +31,59 @@ export function Scale({ level }: { level: number }) {
   );
 }
 
+// One partnership. Closed, it reads like a card: photo, whose it was, what we did, then the cue to open it. The photo
+// steps aside once the row is open, since the story has its own.
 function Row({ item }: { item: Showcase }) {
   return (
     <details
       id={item.id}
-      className="group scroll-mt-24 rounded-3xl bg-card ring-1 ring-border transition-shadow open:ring-2 open:ring-pink hover:shadow-[0_24px_50px_-30px_rgb(43_37_32/0.45)]"
+      className="group scroll-mt-24 overflow-hidden rounded-3xl bg-card ring-1 ring-border transition-shadow open:ring-2 open:ring-pink hover:shadow-[0_24px_50px_-30px_rgb(43_37_32/0.45)]"
     >
-      <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-4 rounded-3xl p-2.5 pr-5 transition-colors hover:bg-pink/10 md:grid-cols-[11rem_1fr_15rem_auto] md:gap-7 md:pr-8 [&::-webkit-details-marker]:hidden">
-        <span className="relative flex aspect-[16/10] w-32 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-black/5 md:w-44">
-          {item.logo ? (
-            <Image src={item.logo} alt={item.name} fill sizes="11rem" className="object-contain p-3 md:p-5" />
-          ) : (
-            <span className="px-2 text-center font-heading text-lg leading-none text-charcoal md:text-3xl">
-              {item.name}
+      <summary className="flex cursor-pointer list-none flex-col rounded-3xl -outline-offset-4 transition-colors hover:bg-pink/10 md:flex-row [&::-webkit-details-marker]:hidden">
+        <Photo
+          src={item.photo.src}
+          alt=""
+          sizes="(min-width: 1024px) 20rem, (min-width: 768px) 15rem, 100vw"
+          position={item.photo.position}
+          className="aspect-[2/1] shrink-0 rounded-none group-open:hidden md:aspect-auto md:min-h-52 md:w-60 lg:w-80"
+        />
+        <span className="grid flex-1 grid-cols-[1fr_auto] content-center items-center gap-x-6 gap-y-4 p-5 md:px-8 md:py-7">
+          <span className="relative block h-10 w-36 dark:rounded-xl dark:bg-white">
+            <Image
+              src={item.logo}
+              alt={item.name}
+              fill
+              sizes="9rem"
+              className="object-contain object-left dark:object-center dark:p-2"
+            />
+          </span>
+          <span className="col-span-2 flex flex-col gap-2 md:col-span-1 md:col-start-1">
+            <span className="font-heading text-2xl leading-tight text-balance lg:text-3xl">{item.headline}</span>
+            <span className="text-sm leading-relaxed text-muted-foreground">
+              {item.highlights.map((fact, i) => (
+                <span key={fact}>
+                  <span className="whitespace-nowrap">
+                    {fact}
+                    {i < item.highlights.length - 1 && (
+                      <span aria-hidden className="px-2 text-pink">
+                        &bull;
+                      </span>
+                    )}
+                  </span>{' '}
+                </span>
+              ))}
             </span>
-          )}
-        </span>
-        <span className="col-span-2 flex flex-col gap-2 px-2.5 pb-3 md:col-span-1 md:p-0">
-          <span className="font-heading text-xl leading-tight md:text-3xl">{item.headline}</span>
-          <span className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            {item.highlights.map((fact, i) => (
-              <span key={fact} className="flex items-center gap-3">
-                {i > 0 && <span aria-hidden className="size-1 rounded-full bg-pink" />}
-                {fact}
-              </span>
-            ))}
+          </span>
+          <span className="col-start-2 row-start-1 flex items-center gap-3 text-sm font-semibold whitespace-nowrap md:row-end-3">
+            <span className="group-open:hidden md:max-lg:sr-only">See the story</span>
+            <span className="hidden group-open:inline md:max-lg:sr-only">Close</span>
+            <span className="flex size-10 items-center justify-center rounded-full bg-pink text-charcoal">
+              <PlusIcon className="size-5 transition-transform duration-300 group-open:rotate-45" />
+            </span>
           </span>
         </span>
-        {item.photo ? (
-          <Photo
-            src={item.photo.src}
-            alt=""
-            sizes="15rem"
-            position={item.photo.position}
-            className="hidden aspect-[16/10] rounded-2xl md:block"
-          />
-        ) : (
-          <span className="hidden md:block" />
-        )}
-        <span className="col-start-2 row-start-1 flex items-center gap-2 text-sm font-semibold md:col-start-4">
-          <span className="hidden lg:inline group-open:lg:hidden">See the story</span>
-          <span className="hidden group-open:lg:inline">Close</span>
-          <PlusIcon className="size-6 shrink-0 text-pink transition-transform duration-300 group-open:rotate-45" />
-        </span>
       </summary>
-      <div className="flex flex-col gap-12 px-5 pt-8 pb-8 md:px-8 md:pb-10">{item.content}</div>
+      <div className="flex flex-col gap-12 border-t border-border px-5 pt-8 pb-8 md:px-8 md:pb-10">{item.content}</div>
     </details>
   );
 }

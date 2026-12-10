@@ -168,34 +168,42 @@ export default function BrandPartnershipsPage() {
         />
       </Section>
 
-      <Section
-        className="on-pink bg-pink text-charcoal"
-        innerClassName="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16"
-      >
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-5">
+      {/* Photo-led: the headline sits in the sky above the crowd, with the numbers in the pink beneath. */}
+      <Section className="on-pink bg-pink text-charcoal" innerClassName="gap-10 lg:gap-14 lg:py-20">
+        <div className="relative overflow-hidden rounded-3xl text-cream">
+          <Photo
+            src="/photos/donate-free-to-walk.jpg"
+            alt="More than a hundred walkers sit together on the grass with the Austin skyline behind them"
+            sizes="(min-width: 1280px) 76rem, (min-width: 640px) 100vw, 200vw"
+            position="center 60%"
+            className="aspect-[4/5] rounded-none sm:aspect-[16/10] lg:aspect-[2/1]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-linear-to-b from-charcoal/80 via-charcoal/45 via-35% to-transparent to-65%"
+          />
+          <div className="absolute inset-x-0 top-0 flex flex-col gap-4 p-6 md:gap-5 md:p-10 lg:p-14">
             <p className="eyebrow">Who you&apos;ll reach</p>
-            <h2 className="text-5xl leading-[0.98] md:text-6xl">Women who show up.</h2>
+            <h2 className="text-5xl leading-[0.98] sm:text-6xl md:text-7xl xl:text-8xl">Women who show up.</h2>
           </div>
-          <dl className="grid gap-6 sm:grid-cols-[repeat(3,max-content)] sm:gap-x-8 xl:gap-x-12">
-            {audience.map(stat => (
-              <div key={stat.label} className="flex flex-col-reverse gap-1">
-                <dt className="eyebrow text-charcoal/70">{stat.label}</dt>
-                <dd className="font-heading text-5xl whitespace-nowrap sm:text-4xl xl:text-5xl">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="max-w-xl text-lg leading-relaxed text-charcoal/80">
-            Many are <strong className="text-charcoal">new to Austin</strong> and building their routines from scratch.
-            They&apos;re wellness-minded, craving connection and{' '}
-            <strong className="text-charcoal">open to trying new things.</strong>
-          </p>
         </div>
-        <Photo
-          src="/photos/brand-reach.jpg"
-          alt="Walkers smiling around a table at a community event"
-          className="aspect-[4/3] shadow-[0_30px_60px_-30px_rgb(43_37_32/0.6)]"
-        />
+        <dl className="grid divide-y divide-charcoal/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {audience.map(stat => (
+            <div
+              key={stat.label}
+              className="flex flex-row-reverse items-center justify-between gap-4 py-4 md:flex-col-reverse md:items-start md:justify-end md:gap-2 md:px-6 md:py-1 md:first:pl-0 md:last:pr-0 lg:px-10"
+            >
+              <dt className="eyebrow text-right md:text-left">{stat.label}</dt>
+              <dd className="font-heading text-4xl leading-none whitespace-nowrap lg:text-6xl xl:text-7xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="max-w-3xl text-lg leading-relaxed md:text-xl">
+          Many are <strong>new to Austin</strong> and building their routines from scratch. They&apos;re
+          wellness-minded, craving connection and <strong>open to trying new things.</strong>
+        </p>
       </Section>
 
       <Section
@@ -228,17 +236,22 @@ export default function BrandPartnershipsPage() {
             </p>
           </div>
         </div>
-        <div className="flex justify-center gap-4 sm:gap-8">
+        <div className="flex items-start justify-center gap-4 sm:gap-8">
           <PhoneFrame
             src="/photos/social-instagram-profile.jpg"
             alt="The No Girl Walks Alone Instagram profile: 12.9K followers"
-            island={false}
-            className="w-[44%] max-w-64 -rotate-3"
+            // The screenshot is cut off above Instagram's tab bar, so its own background fills in below.
+            position="top"
+            screen="#0c1013"
+            className="-rotate-3 [zoom:0.36] sm:[zoom:0.56]"
           />
           <PhoneFrame
             src="/photos/social-tiktok-profile.jpg"
             alt="The No Girl Walks Alone TikTok profile: 33.7K followers"
-            className="mt-16 w-[44%] max-w-64 rotate-3"
+            // This one starts below the status bar.
+            position="bottom"
+            screen="#fff"
+            className="mt-32 rotate-3 [zoom:0.36] sm:[zoom:0.56]"
           />
         </div>
       </Section>

@@ -93,7 +93,7 @@ const aston: Showcase = {
         <PhoneFrame
           src="/photos/partner-aston-martin-01.jpg"
           alt="The co-branded walk announcement: Let's Walk, Tuesday Oct 20, Mattina, 6:30pm, Austin Race Week"
-          className="hidden w-60 md:block"
+          className="hidden [zoom:0.56] md:block"
         />
       </div>
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
@@ -175,7 +175,7 @@ const pepsi: Showcase = {
         <PhoneFrame
           src="/photos/partner-pepsi-story.jpg"
           alt="Our Instagram story: NGWA x Pepsi, Wed June 10, join the fun, with a can of Pepsi Prebiotic Cola"
-          className="hidden w-52 md:block lg:w-60"
+          className="hidden [zoom:0.48] md:block lg:[zoom:0.56]"
         />
         <div className="relative">
           <Photo
@@ -272,8 +272,7 @@ const k18: Showcase = {
         <PhoneFrame
           src="/photos/partner-k18-tiktok.jpg"
           alt="Our TikTok of a walker laughing as she shows off her AirWash"
-          island={false}
-          className="hidden w-52 md:block lg:w-60"
+          className="hidden [zoom:0.48] md:block lg:[zoom:0.56]"
         />
       </div>
       <Body>
@@ -290,6 +289,7 @@ const k18: Showcase = {
 const graceStella: Showcase = {
   id: 'grace-stella',
   name: 'Grace & Stella',
+  logo: '/logos/grace-stella.png',
   headline: '“Make Mornings Brighter”: a Saturday walk co-created for their launch',
   highlights: ['Eye patch launch', 'Branded totes', 'Morning drinks'],
   photo: { src: '/photos/partner-grace-stella-patches.jpg', position: 'center 60%' },

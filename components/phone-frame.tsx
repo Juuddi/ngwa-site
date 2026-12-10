@@ -1,39 +1,49 @@
+'use client';
+
 import Image from 'next/image';
+import { MockFrame } from 'react-mockframe';
+import 'react-mockframe/styles/mockframe-iphones.css';
 import { cn } from '@/lib/utils';
 
-// A phone with a screenshot on its screen: a story, a profile, a TikTok. Pass the width in className; the frame
-// keeps an iPhone's proportions and the screenshot covers it from the top.
+// An iPhone 18 Pro with a screenshot on its screen: a story, a profile, a TikTok. The device is drawn at its real
+// size, about 430px wide, so set its size with a zoom in className: `[zoom:0.5]`.
 export function PhoneFrame({
   src,
   alt,
   sizes = '16rem',
-  island = true,
+  fit = 'contain',
+  position = 'center 37%',
+  screen = '#000',
   className,
   children,
 }: {
   src: string;
   alt: string;
   sizes?: string;
-  // Draw the camera island. Leave it off for screenshots that already show the status bar.
-  island?: boolean;
+  // Most screenshots are a little shorter than the screen. `contain` shows all of one, with `screen` as the color
+  // around it and `position` placing it; the default leaves room for the status bar, as Instagram does with a story.
+  fit?: 'contain' | 'cover';
+  position?: string;
+  screen?: string;
   className?: string;
   // Drawn over the screenshot, inside the screen: a camera UI, a caption.
   children?: React.ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        'relative aspect-[9/19] shrink-0 rounded-[2.75rem] bg-charcoal p-2 shadow-[0_30px_60px_-30px_rgb(43_37_32/0.7)] ring-1 ring-white/10',
-        className
-      )}
-    >
-      <div className="relative size-full overflow-hidden rounded-[2.25rem] bg-clay">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
-        {island ? (
-          <span aria-hidden className="absolute top-2.5 left-1/2 h-5 w-1/3 -translate-x-1/2 rounded-full bg-charcoal" />
-        ) : null}
-        {children}
-      </div>
+    <div className={cn('shrink-0', className)}>
+      <MockFrame device="iPhone 18 Pro" color="silver">
+        <div className="relative size-full" style={{ backgroundColor: screen }}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            className={fit === 'contain' ? 'object-contain' : 'object-cover'}
+            style={{ objectPosition: position }}
+          />
+          {children}
+        </div>
+      </MockFrame>
     </div>
   );
 }
