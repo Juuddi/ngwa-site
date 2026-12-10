@@ -13,6 +13,8 @@ export type NavEntry = {
   description: string;
   changeFrequency?: MetadataRoute.Sitemap[number]['changeFrequency'];
   priority?: number;
+  /** Set when the page opens on a light hero: the header then starts with dark type (see HeaderFrame). */
+  heroTone?: 'light';
 };
 
 /** A header dropdown: a label that opens a list of pages. It is not a page itself. */
@@ -58,7 +60,7 @@ export const navItems: readonly NavItem[] = [
         path: '/volunteer',
         label: 'Volunteer',
         title: 'Volunteer',
-        description: 'Lead walks, plan events, or tell our story. No Girl Walks Alone is run entirely by volunteers.',
+        description: 'Lead walks, plan events or tell our story. No Girl Walks Alone is run entirely by volunteers.',
         changeFrequency: 'monthly',
         priority: 0.7,
       },
@@ -91,6 +93,7 @@ export const donateEntry: NavEntry = {
   description: 'Help us keep walking. Every gift keeps our walks free for every woman who needs them.',
   changeFrequency: 'monthly',
   priority: 0.8,
+  heroTone: 'light',
 };
 
 // Unlisted pages: live at their URLs (and in the sitemap) but deliberately not linked from the header or footer.

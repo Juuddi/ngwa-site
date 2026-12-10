@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CheckboxField, FormCard, RadioField, TextAreaField, TextField } from '@/components/inquiry-form';
-import { firstName, sendInquiry } from '@/lib/inquiry';
+import { firstName, SEND_FAILED, sendInquiry } from '@/lib/inquiry';
 
 const DIRECT = 'The brand directly';
 const AGENCY = 'An agency, on behalf of a brand';
@@ -24,15 +24,16 @@ export function BrandInquiryForm() {
   const [from, setFrom] = useState('');
   const [error, setError] = useState('');
   const [done, setDone] = useState('');
+  const [mailApp, setMailApp] = useState(false);
 
-  function onSubmit(data: FormData) {
+  async function onSubmit(data: FormData) {
     const get = (key: string) => String(data.get(key) ?? '').trim();
     const picked = data.getAll('imagining').map(String);
     if (!from) return setError('Let us know who you’re reaching out from.');
     if (!picked.length) return setError('Pick at least one thing you’re imagining.');
 
     const agency = from === AGENCY;
-    sendInquiry(
+    const result = await sendInquiry(
       `New brand inquiry: ${firstName(get('name'))} from ${get('brand')}${agency ? ' (Agency)' : ''} | ${picked.map(p => interests[p]).join(', ')}`,
       [
         ['Name', get('name')],
@@ -44,15 +45,18 @@ export function BrandInquiryForm() {
         ['Imagining', picked.join('; ')],
         ['Ideal timing', get('timing')],
         ['Campaign details', get('details')],
-      ]
+      ],
+      data
     );
+    if (result === 'failed') return setError(SEND_FAILED);
+    setMailApp(result === 'mail-app');
     setDone(
       `Thank you, ${firstName(get('name'))}! We’ve received your inquiry and we’re excited to learn more. Someone from our team will be in touch soon to set up a call.`
     );
   }
 
   return (
-    <FormCard onSubmit={onSubmit} submit="Send inquiry" done={done} error={error}>
+    <FormCard onSubmit={onSubmit} submit="Send inquiry" done={done} mailApp={mailApp} error={error}>
       <TextField id="name" label="Name" required autoComplete="name" />
       <TextField id="email" label="Email" type="email" required autoComplete="email" />
       <TextField id="role" label="Title / Role" hint="optional" autoComplete="organization-title" />

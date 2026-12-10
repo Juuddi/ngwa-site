@@ -1,17 +1,17 @@
-import { CheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { DonationForm, type Gift } from '@/components/donation-form';
-import { JournalEntry } from '@/components/journal-entry';
+import { handwriting, JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
-import { Section, SectionIntro } from '@/components/section';
-import { StatBar } from '@/components/stat-bar';
+import { Section } from '@/components/section';
 import { StoryGlobe } from '@/components/story-globe';
 import { Button } from '@/components/ui/button';
 import { campaign, getCampaignRaised } from '@/lib/donations';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { siteEmail, siteName } from '@/lib/site';
 import { founder } from '@/lib/team';
+import { cn } from '@/lib/utils';
 
 // Built from NGWA's Donate page brief and the client's walkthrough: The Next Mile, the 2027 campaign.
 
@@ -25,13 +25,6 @@ const ein = '39-3310169';
 const tbd = {
   majorGiftsLink: `mailto:${siteEmail}`, // "Let's Talk": an email address or a calendar booking link
 };
-
-const stats = [
-  { value: '4+ years', label: 'of weekly walks' },
-  { value: '200+', label: 'Wednesday walks' },
-  { value: '10,000+', label: 'women reached' },
-  { value: '∞', label: 'connections made' },
-];
 
 // The two founding gift levels. A bullet set to null is still bracketed in the client's copy and stays hidden.
 const founding = [
@@ -73,14 +66,32 @@ const founding = [
   },
 ];
 
+// From the Support Us draft's milestone strip, left to right.
+const milestones = [
+  { when: 'Aug 2022', text: 'Our first walk, and a group of brave strangers showed up' },
+  { when: '4 years', text: 'of free walks, every single Wednesday' },
+  { when: '2025', text: 'Became an official 501(c)(3) nonprofit', done: true },
+  { when: '2026', text: 'Secured full ownership of the NGWA trademark', done: true }, // TBD (client): confirm the year
+  { when: 'Next', text: 'Our first paid roles and fully funded operations', next: true },
+];
+
+// Where we are: three quick facts between the volunteer photos.
+const facts = [
+  { value: '4+ years', label: 'of Wednesday walks' },
+  { value: '100%', label: 'volunteer-led' },
+  { value: '501(c)(3)', label: 'nonprofit since 2025' },
+];
+
 const goals = [
   {
     title: 'A Team to Grow With',
+    photo: { src: '/photos/donate-goal-team.jpg', alt: 'Volunteers at the NGWA tent' },
     body: 'Supporting the people who make every walk happen.',
     items: ['Walk leader stipends', 'Our first paid team roles', 'Safety and first-aid training'],
   },
   {
     title: 'Walks Done Right',
+    photo: { src: '/photos/walk-check-in.jpg', alt: 'Walkers gathering at check-in' },
     body: 'Keeping every walk safe, legal and covered.',
     items: [
       'Legal, accounting and compliance',
@@ -91,18 +102,14 @@ const goals = [
   },
   {
     title: 'Room to Grow',
+    photo: {
+      src: '/photos/donate-goal-table.jpg',
+      alt: 'Three women talking around a café table, NGWA pink bags in front of them',
+    },
     body: 'The space and tools to reach more women.',
     items: ['Our first office or workspace', 'Technology and website', 'Community outreach'],
   },
 ];
-
-const costs = [
-  ['City permits', ' for group gatherings in public spaces'],
-  ['Liability insurance', ' for every event'],
-  ['Legal and accounting fees', ' to stay a compliant nonprofit'],
-  ['Software subscriptions', ' to email you, manage RSVPs and process donations'],
-  ['Website hosting and development', ' to keep everything running'],
-] as const;
 
 // TBD (client): impact descriptions will be matched to final real costs. These are the form's preset amounts.
 const gifts: Gift[] = [
@@ -123,6 +130,7 @@ const note = {
   signoff: 'xo, Maddie',
 };
 
+// Adapted from walkers' Instagram responses (Testimonials sheet). Shortened, first names only.
 const quotes = [
   {
     quote:
@@ -131,13 +139,51 @@ const quotes = [
   },
   {
     quote:
-      'I’m very shy when it comes to making friends. For as long as I’d lived here, I felt very alone. Honestly, now I don’t.',
+      'I almost turned around and went home. I’m shy, and for as long as I’d lived here I felt very alone. Honestly, now I don’t.',
     by: 'Ams, 24',
   },
   {
     quote:
-      'I went alone, and it was so fun to just start chatting and meet people from all different walks of life, from all over the country and the world.',
-    by: 'Maddie, 23',
+      'I work remotely, just moved here and felt lonely. I came to my first walk alone and nervous. It’s been the best thing I’ve found in Austin.',
+    by: 'Samantha, 22',
+  },
+  {
+    quote:
+      'I moved across the country knowing no one. The women I met here are my go-tos now, people I can be myself around. A home away from home.',
+    by: 'Carissa, 24',
+  },
+  {
+    quote:
+      'I came my very first week in Austin, feeling lonely and isolated. So many friendly faces and kind smiles greeted me. I felt welcomed right away.',
+    by: 'Natalie',
+  },
+  {
+    quote:
+      'Walking in alone was intimidating, but it’s so fun to just start chatting with women from all different walks of life, from all over the world.',
+    by: 'Lauren, 23',
+  },
+  {
+    quote:
+      'I brought a friend who was visiting Austin. She had so much fun that she’s now looking for walks like this in her own city.',
+    by: 'Jules, 26',
+  },
+  {
+    quote:
+      'Everyone introduced themselves and shared something about who they are. It felt empowering. I could have walked up to anyone and started talking.',
+    by: 'Jess, 22',
+  },
+  {
+    quote:
+      'This was the number one thing I wanted to do when I moved to Austin. Everyone made an effort to get to know each other.',
+    by: 'Abbie, 23',
+  },
+  {
+    quote: 'My first walk, my friend and I met a girl we still hang out with today. I love how welcoming everyone is.',
+    by: 'Gabby, 26',
+  },
+  {
+    quote: 'I’ve only been here a year and a half. These walks made me feel like part of the local community.',
+    by: 'Paige, 26',
   },
 ];
 
@@ -150,214 +196,310 @@ export default async function DonatePage() {
     <>
       <PageHero
         eyebrow="The Next Mile · Our 2027 campaign"
-        title="Thousands of women found their people here. We’re just getting started."
-        image={{ src: '/photos/hero-donate.jpg' }}
+        title={<span className="block text-[clamp(3rem,6.5vw,5.75rem)]">We’re just getting started.</span>}
+        tone={page.heroTone}
         aside={
           <div id="give" className="flex scroll-mt-24 flex-col gap-4">
             <DonationForm gifts={gifts} />
-            <p className="text-sm text-cream/60">
+            <p className="text-sm text-charcoal/60">
               {siteName} is a registered 501(c)(3) nonprofit. EIN: {ein}. Your gift is tax-deductible to the extent
               allowed by law.
             </p>
           </div>
         }
       >
-        <p className="max-w-2xl text-xl leading-relaxed text-cream/75">
-          Since 2022, {siteName} has brought <strong className="text-cream">more than 10,000 women</strong> together,
+        <p className="max-w-2xl text-xl leading-relaxed text-charcoal/75">
+          Since 2022, {siteName} has brought <strong className="text-charcoal">more than 10,000 women</strong> together,
           every single Wednesday, led entirely by volunteers. In 2027, we&apos;re raising{' '}
-          <strong className="text-cream">{usd(campaign.goal)}</strong> to build the team and support that will carry
+          <strong className="text-charcoal">{usd(campaign.goal)}</strong> to build the team and support that will carry
           this community into its next chapter.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Button size="xl" variant="onDark" render={<a href="#founding" />} nativeButton={false}>
-            Become a Founding Partner
-          </Button>
-        </div>
       </PageHero>
 
-      <section className="on-pink bg-pink text-charcoal">
-        <StatBar stats={stats} className="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-16" />
+      <section className="overflow-hidden bg-cream text-charcoal">
+        <figure className="mx-auto grid w-full max-w-7xl items-center justify-items-center gap-10 px-5 py-14 text-center md:px-8 lg:grid-cols-2 lg:gap-16 lg:py-20">
+          <div className="relative w-full max-w-[18rem] sm:max-w-sm lg:max-w-md">
+            <StoryGlobe connections className="relative w-full" />
+            {stars.map(([left, top, size, delay]) => (
+              <svg
+                key={`${left}-${top}`}
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="absolute fill-[#ffd23f] drop-shadow-[0_0_6px_rgb(255_210_63/0.7)] motion-safe:animate-[guide-twinkle_2.4s_ease-in-out_infinite]"
+                style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDelay: `${delay}s` }}
+              >
+                <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" />
+              </svg>
+            ))}
+          </div>
+          <div className="flex flex-col items-center gap-5">
+            <figcaption className="font-heading text-2xl leading-tight text-charcoal/55 md:text-3xl">
+              We&apos;re working towards
+              <span className="block text-charcoal">
+                a world where no girl walks <em>alone</em>.
+              </span>
+            </figcaption>
+            <div
+              className={cn(
+                'relative max-w-xl -rotate-1 bg-[#fff3b0] px-6 pt-5 pb-4 text-left text-base leading-snug text-charcoal shadow-[0_18px_30px_-18px_rgb(43_37_32/0.55)]',
+                handwriting.className
+              )}
+            >
+              <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 bg-pink/40" />
+              <p>
+                Women come to walk with us from all over the world. Some just moved to Austin, some are visiting from
+                abroad, and some relocated from across the States. Women building a brand-new life far from home find a
+                safe landing place with us.
+              </p>
+            </div>
+          </div>
+        </figure>
       </section>
 
-      <Section innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-10">
-          <SectionIntro eyebrow="Where we are" title="Built by volunteers. Ready for more." />
-          <figure className="flex flex-col gap-4">
-            <div className="grid grid-cols-2 gap-3">
-              <Photo
-                src="/photos/alumni-06.jpg"
-                alt="Five volunteers smiling together before a walk"
-                sizes="(min-width: 1024px) 22vw, 50vw"
-                className="aspect-[4/5]"
-              />
-              <Photo
-                src="/photos/donate-volunteers-night.jpg"
-                alt="Volunteers cheering on a night walk"
-                sizes="(min-width: 1024px) 22vw, 50vw"
-                className="aspect-[4/5]"
-              />
+      <Section innerClassName="gap-8 py-12 lg:gap-10 lg:py-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow text-berry dark:text-pink">Where we are</p>
+            <h2 className="text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.98]">Big dreams ahead.</h2>
+            <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              We&apos;ve seen what happens when women find their people here. Now we&apos;re building toward the same{' '}
+              <strong className="text-foreground">connection, belonging and safety</strong> in cities across the country
+              and around the world.
+            </p>
+            <dl className="mt-2 grid grid-cols-3 gap-4 border-t border-border pt-5">
+              {facts.map(f => (
+                <div key={f.label} className="flex flex-col gap-1">
+                  <dt className="order-2 text-sm leading-snug text-muted-foreground">{f.label}</dt>
+                  <dd className="order-1 font-heading text-2xl leading-none whitespace-nowrap text-berry sm:text-4xl dark:text-pink">
+                    {f.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className="flex flex-col items-center gap-3">
+            <div className="flex w-full max-w-[16rem] justify-center sm:max-w-sm">
+              <div className="w-[52%] -rotate-4 bg-card p-1.5 pb-2.5 shadow-[0_14px_24px_-14px_rgb(43_37_32/0.45)] ring-1 ring-border">
+                <Photo
+                  src="/photos/alumni-06.jpg"
+                  alt="Five volunteers smiling together before a walk"
+                  sizes="(min-width: 1024px) 12vw, 45vw"
+                  className="aspect-[4/5] w-full rounded-none"
+                />
+              </div>
+              <div className="relative mt-8 -ml-[12%] w-[52%] rotate-3 bg-card p-1.5 pb-2.5 shadow-[0_14px_24px_-14px_rgb(43_37_32/0.45)] ring-1 ring-border">
+                <Photo
+                  src="/photos/donate-volunteers-night.jpg"
+                  alt="Volunteers cheering on a night walk"
+                  sizes="(min-width: 1024px) 12vw, 45vw"
+                  className="aspect-[4/5] w-full rounded-none"
+                />
+              </div>
             </div>
-            <figcaption className="eyebrow text-muted-foreground">
-              Some of the volunteers who make every walk happen.
+            <figcaption className={cn('text-lg text-charcoal/80 dark:text-cream/80', handwriting.className)}>
+              the volunteers behind every walk ♡
             </figcaption>
           </figure>
         </div>
-        <div className="flex flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
-          <p>
-            Every weekly walk, every event and every friendship that&apos;s started here has been made possible by a{' '}
-            <strong className="text-foreground">volunteer team</strong>, without a full-time staff or an office of our
-            own. In 2025, we became an official <strong className="text-foreground">501(c)(3) nonprofit</strong>.
-          </p>
-          <p>
-            And the community keeps growing.{' '}
-            <strong className="text-foreground">
-              New walkers, new followers and new supporters find us every single week.
-            </strong>{' '}
-            To keep up with that growth, and to keep these walks going strong, we need support.
-          </p>
-          <p className="mt-2 font-heading text-3xl leading-tight text-foreground md:text-4xl">
-            Your gift helps a <span className="text-berry dark:text-pink">movement</span> built by volunteers become an
-            organization{' '}
-            <span className="underline decoration-pink decoration-4 underline-offset-8">built to last.</span>
-          </p>
-        </div>
+        <p className="max-w-5xl font-heading text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[1.1] text-foreground">
+          Your gift helps a <span className="text-berry dark:text-pink">movement</span> built by volunteers become an
+          organization <span className="underline decoration-pink decoration-4 underline-offset-8">built to last.</span>
+        </p>
       </Section>
 
-      <Section
-        id="founding"
-        className="bg-charcoal text-cream"
-        innerClassName="grid items-start gap-12 lg:grid-cols-2 lg:gap-20"
-      >
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-6">
+      <section id="founding" className="scroll-mt-24 bg-charcoal text-cream">
+        <div className="relative isolate flex min-h-[32rem] items-end overflow-hidden md:min-h-[36rem]">
+          <Image
+            src="/photos/donate-founding.jpg"
+            alt="A crowd of walkers crossing the bridge at sunset"
+            fill
+            sizes="100vw"
+            className="-z-20 object-cover"
+            style={{ objectPosition: '50% 66%' }}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/75 to-charcoal/50 md:via-charcoal/60 md:to-charcoal/20"
+          />
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pt-28 pb-40 md:px-8 md:pb-48">
             <p className="eyebrow text-pink">Founding opportunities</p>
-            <h2 className="text-5xl leading-[0.98] md:text-7xl">
+            <h2 className="max-w-4xl text-5xl leading-[0.98] md:text-7xl">
               Be the reason we <span className="text-pink">take off.</span>
             </h2>
-            <p className="max-w-xl text-lg leading-relaxed text-cream/75">
+            <p className="max-w-2xl text-lg leading-relaxed text-cream/85">
               This is a rare opportunity to be part of {siteName}&apos;s story from the very beginning, and to{' '}
               <strong className="text-cream">help shape where it goes next</strong>. Our founding supporters will be the
               people and partners who helped a weekly walk in Austin grow into something much bigger.
             </p>
           </div>
-          <Photo
-            src="/photos/donate-founding.jpg"
-            alt="A crowd of walkers crossing the bridge at sunset"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            position="50% 70%"
-            className="aspect-[4/3] w-full"
-          />
         </div>
-        <div className="flex flex-col gap-6 rounded-[2rem] bg-cream/5 p-5 md:p-8">
-          {founding.map(level => (
-            <div key={level.title} className="flex flex-col gap-4 rounded-3xl p-6 ring-1 ring-cream/15 md:p-8">
-              <p className="text-4xl font-medium text-pink md:text-5xl">{level.amount}</p>
-              <h3 className="text-3xl">{level.title}</h3>
-              <p className="leading-relaxed text-cream/70">{level.summary}</p>
-              <ul className="flex list-disc flex-col gap-3 pl-5 leading-relaxed text-cream/80">
-                {level.perks.filter(Boolean).map((perk, i) => (
-                  <li key={i}>{perk}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <p className="px-1 text-lg font-semibold">
-            Interested in a founding gift, a corporate partnership, stock, or giving through a Donor-Advised Fund?
-          </p>
-          <div className="px-1">
+        <div className="relative z-10 mx-auto -mt-28 flex w-full max-w-7xl flex-col gap-8 px-5 pb-20 md:-mt-32 md:px-8 lg:pb-28">
+          <div className="grid gap-5 md:grid-cols-2">
+            {founding.map(level => (
+              <div
+                key={level.title}
+                className="flex flex-col gap-4 rounded-3xl bg-charcoal p-6 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] ring-1 ring-cream/15 md:p-8"
+              >
+                <p className="text-4xl font-medium text-pink md:text-5xl">{level.amount}</p>
+                <h3 className="text-3xl">{level.title}</h3>
+                <p className="leading-relaxed text-cream/70">{level.summary}</p>
+                <ul className="flex list-disc flex-col gap-3 pl-5 leading-relaxed text-cream/80">
+                  {level.perks.filter(Boolean).map((perk, i) => (
+                    <li key={i}>{perk}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col items-start gap-4 rounded-3xl bg-cream/5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <p className="max-w-2xl text-lg font-semibold">
+              Interested in a founding gift, a corporate partnership, stock, or giving through a Donor-Advised Fund?
+            </p>
             <Button size="xl" render={<a href={tbd.majorGiftsLink} />} nativeButton={false}>
               Let&apos;s talk
             </Button>
           </div>
         </div>
-      </Section>
+      </section>
 
-      <Section innerClassName="items-center text-center">
-        <div className="flex flex-col items-center gap-4">
-          <p className="eyebrow text-berry dark:text-pink">Where your gift goes</p>
-          <h2 className="text-7xl leading-none text-berry md:text-9xl dark:text-pink">{usd(campaign.goal)}</h2>
-          <p className="text-lg text-muted-foreground">Our 2027 goal. Here&apos;s what it makes possible:</p>
-        </div>
-        {raised !== null && (
-          <div className="flex w-full max-w-2xl flex-col gap-3">
-            <p className="font-heading text-2xl md:text-3xl">
-              {usd(raised)} <span className="text-muted-foreground">raised of {usd(campaign.goal)}</span>
-            </p>
-            <div
-              role="progressbar"
-              aria-label="Raised toward the 2027 goal"
-              aria-valuemin={0}
-              aria-valuemax={campaign.goal}
-              aria-valuenow={raised}
-              className="h-4 overflow-hidden rounded-full bg-muted"
-            >
-              <div
-                className="h-full rounded-full bg-pink"
-                style={{ width: `${Math.min(100, (raised / campaign.goal) * 100)}%` }}
+      <Section innerClassName="gap-10 pt-12 lg:gap-12 lg:pt-16">
+        {/* A vertical line of stops on phones, a horizontal strip from sm up. */}
+        <ol aria-label="The journey so far" className="relative flex flex-col gap-5 sm:grid sm:grid-cols-5 sm:gap-4">
+          <span
+            aria-hidden
+            className="absolute top-1 bottom-6 left-[0.28rem] w-px bg-gradient-to-b from-berry/60 via-pink/60 to-pink/20 sm:hidden"
+          />
+          <span
+            aria-hidden
+            className="absolute top-[0.3rem] right-0 left-0 hidden h-px bg-gradient-to-r from-berry/60 via-pink/60 to-pink/20 sm:block"
+          />
+          {milestones.map(m => (
+            <li key={m.text} className="relative flex flex-col gap-1.5 pl-7 sm:pl-0">
+              <span
+                aria-hidden
+                className={cn(
+                  'absolute top-1 left-0 size-2.5 rounded-full sm:relative sm:top-0',
+                  m.next ? 'border border-dashed border-pink bg-background' : 'bg-berry dark:bg-pink'
+                )}
               />
-            </div>
+              <p
+                className={cn('font-heading text-lg leading-none', m.next ? 'text-pink' : 'text-berry dark:text-pink')}
+              >
+                {m.when}
+              </p>
+              <p className="text-sm leading-snug text-muted-foreground">{m.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow text-berry dark:text-pink">Where your gift goes</p>
+            <h2 className="text-4xl leading-[1.05] md:text-5xl">
+              We&apos;re committed to building an organization capable of bringing our vision to life.
+            </h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              And we&apos;d love for you to be part of it. Here&apos;s what our 2027 goal makes possible.
+            </p>
           </div>
-        )}
+          <div className="flex flex-col gap-4 rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
+            <p className="eyebrow text-berry dark:text-pink">Our 2027 goal</p>
+            <p className="font-heading text-5xl leading-none text-berry md:text-6xl dark:text-pink">
+              {usd(campaign.goal)}
+            </p>
+            {raised !== null && (
+              <div className="flex flex-col gap-2">
+                <div
+                  role="progressbar"
+                  aria-label="Raised toward the 2027 goal"
+                  aria-valuemin={0}
+                  aria-valuemax={campaign.goal}
+                  aria-valuenow={raised}
+                  className="h-3 overflow-hidden rounded-full bg-muted"
+                >
+                  <div
+                    className="h-full rounded-full bg-pink"
+                    style={{
+                      width: `${raised > 0 ? Math.min(100, Math.max(6, (raised / campaign.goal) * 100)) : 0}%`,
+                    }}
+                  />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  <strong className="text-foreground">{usd(raised)}</strong> raised so far
+                </p>
+              </div>
+            )}
+            <Button size="xl" className="w-full" render={<a href="#give" />} nativeButton={false}>
+              Walk the next mile with us
+            </Button>
+          </div>
+        </div>
+
         <ul className="grid w-full gap-5 text-left md:grid-cols-3">
           {goals.map(goal => (
             <li
               key={goal.title}
-              className="flex flex-col gap-3 rounded-3xl border-t-4 border-berry bg-card p-7 ring-1 ring-border dark:border-pink"
+              className="flex flex-col overflow-hidden rounded-3xl border-t-4 border-berry bg-card ring-1 ring-border dark:border-pink"
             >
-              <h3 className="text-3xl">{goal.title}</h3>
-              <p className="leading-relaxed text-muted-foreground">{goal.body}</p>
-              <ul className="flex list-disc flex-col gap-2 pl-5 text-lg">
-                {goal.items.map(item => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <Photo
+                src={goal.photo.src}
+                alt={goal.photo.alt}
+                sizes="(min-width: 768px) 30vw, 100vw"
+                className="aspect-[16/10] w-full rounded-none"
+              />
+              <div className="flex flex-col gap-3 p-7">
+                <h3 className="text-3xl">{goal.title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{goal.body}</p>
+                <ul className="flex list-disc flex-col gap-2 pl-5 text-lg">
+                  {goal.items.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ul>
-        <div>
-          <Button size="xl" render={<a href="#give" />} nativeButton={false}>
-            Walk the next mile with us
-          </Button>
-        </div>
       </Section>
 
-      <Section className="bg-muted">
-        <div className="flex flex-col gap-8 rounded-[2rem] bg-card p-5 ring-1 ring-border md:p-10">
-          <Photo
-            src="/photos/donate-free-to-walk.jpg"
-            alt="Hundreds of women waving in a park under the Austin skyline"
-            sizes="(min-width: 1280px) 76rem, 100vw"
-            position="50% 70%"
-            className="aspect-[2/1] w-full md:aspect-[21/9]"
-          />
-          <div className="flex flex-col gap-8 md:px-4 md:pb-4">
-            <SectionIntro title="Free to walk. Always.">
-              <p>
-                It&apos;s important to us that our walks stay free, so{' '}
-                <strong className="text-foreground">cost is never a barrier</strong> for any woman who wants to show up.
-                But keeping them free takes real resources. Most people are surprised to learn that a free walk
-                requires:
-              </p>
-            </SectionIntro>
-            <ul className="flex flex-col gap-4 text-lg">
-              {costs.map(([lead, rest]) => (
-                <li key={lead} className="flex gap-3">
-                  <CheckIcon aria-hidden className="mt-1 size-5 shrink-0 text-berry dark:text-pink" />
-                  <span>
-                    <strong>{lead}</strong>
-                    {rest}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="font-heading text-3xl md:text-4xl">
+      <section className="relative isolate overflow-hidden bg-charcoal text-cream">
+        <Image
+          src="/photos/donate-free-to-walk.jpg"
+          alt="Hundreds of women waving in a park under the Austin skyline"
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+          style={{ objectPosition: '50% 70%' }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/75 to-charcoal/30 lg:bg-gradient-to-r lg:from-charcoal/90 lg:via-charcoal/70 lg:to-charcoal/40"
+        />
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 pt-40 pb-16 md:px-8 md:pt-56 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16 lg:pt-28 lg:pb-24">
+          <h2 className="flex flex-col">
+            <span className="text-[clamp(9rem,24vw,19rem)] leading-[0.8] text-pink">$0</span>
+            <span className="mt-4 text-4xl leading-[1.02] md:text-5xl">
+              The cost to walk with us.
+              <br />
+              Always.
+            </span>
+          </h2>
+          <div className="flex flex-col gap-5 lg:pb-2">
+            <p className="text-lg leading-relaxed text-cream/85">
+              It&apos;s important to us that <strong className="text-cream">cost is never a barrier</strong> for any
+              woman who wants to show up. No sign-up fee, no membership, no catch.
+            </p>
+            <p className="font-heading text-2xl leading-tight md:text-3xl">
               Your gift keeps our walks free for every woman who needs them.
             </p>
+            <p className="text-lg leading-relaxed text-cream/85">
+              Since 2022, more than 10,000 women have chosen to put their phones down and show up for each other.
+            </p>
+            <p className="font-heading text-2xl text-pink md:text-3xl">Thank you for showing up for them.</p>
           </div>
         </div>
-      </Section>
+      </section>
 
-      <Section className="bg-muted" innerClassName="grid items-center gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      <Section innerClassName="grid items-center gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <Photo
           src="/photos/donate-founder.jpg"
           alt={`${founder.name} on a walk along the trail`}
@@ -373,61 +515,59 @@ export default async function DonatePage() {
         </figure>
       </Section>
 
-      <Section className="on-pink bg-pink text-charcoal" innerClassName="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-10">
-          <h2 className="text-5xl leading-[0.98] md:text-7xl">A world where no girl walks alone.</h2>
-          <figure className="flex flex-col gap-6">
-            <StoryGlobe connections className="mx-auto w-full max-w-md" />
-            <figcaption className="eyebrow">Women from all over the world, finding their people in Austin.</figcaption>
-          </figure>
+      <section className="on-pink overflow-hidden bg-pink py-16 text-charcoal md:py-20">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 md:flex-row md:items-center md:justify-between md:gap-12 md:px-8">
+          <div className="flex items-center gap-6 md:gap-8">
+            <figure className="relative w-32 shrink-0 -rotate-6 bg-cream p-2 pb-1 shadow-[0_18px_30px_-16px_rgb(43_37_32/0.6)] md:w-44">
+              <Photo
+                src="/photos/donate-walkers.jpg"
+                alt="Walkers laughing together on a sunset walk downtown"
+                sizes="11rem"
+                position="50% 66%"
+                className="aspect-square w-full rounded-none"
+              />
+              <figcaption
+                className={cn(
+                  'py-1 text-center text-xs whitespace-nowrap text-charcoal md:text-base',
+                  handwriting.className
+                )}
+              >
+                Wednesday crew ♡
+              </figcaption>
+            </figure>
+            <div className="relative">
+              <span
+                aria-hidden
+                className="absolute -top-14 -left-2 font-heading text-[7rem] leading-none text-cream/60 md:-top-20 md:text-[10rem]"
+              >
+                &ldquo;
+              </span>
+              <h2 className="relative text-4xl leading-none md:text-6xl">In their words.</h2>
+              <p className={cn('relative mt-2 text-lg text-charcoal/80 md:text-xl', handwriting.className)}>
+                real messages from real walkers
+              </p>
+            </div>
+          </div>
+          <p className="max-w-md text-lg leading-relaxed">
+            Every week, we welcome new women into our community. These are a few of the messages they&apos;ve sent us.
+          </p>
         </div>
-        <div className="flex flex-col gap-6 text-lg leading-relaxed">
-          <p>
-            Every week, we welcome new women into our community. We watch friendships form, hear stories of women
-            finding their people, and receive messages from those whose lives have changed because of this space.
-          </p>
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {quotes.map(q => (
-              <li key={q.by}>
-                <figure className="flex h-full flex-col justify-between gap-4 rounded-3xl bg-cream/40 p-5">
-                  <blockquote className="text-base leading-relaxed italic">&ldquo;{q.quote}&rdquo;</blockquote>
-                  <figcaption className="eyebrow">{q.by}</figcaption>
-                </figure>
-              </li>
+        <div className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:overflow-x-auto">
+          <div className="flex w-max animate-[marquee_90s_linear_infinite] hover:[animation-play-state:paused]">
+            {[false, true].map(copy => (
+              <ul key={String(copy)} aria-hidden={copy || undefined} className="flex gap-4 pr-4">
+                {quotes.map(q => (
+                  <li key={q.by} className="w-72 shrink-0 md:w-80">
+                    <figure className="flex h-full flex-col justify-between gap-5 rounded-3xl bg-cream p-6 shadow-[0_18px_40px_-28px_rgb(43_37_32/0.6)]">
+                      <blockquote className="text-lg leading-snug">&ldquo;{q.quote}&rdquo;</blockquote>
+                      <figcaption className="eyebrow text-berry">{q.by}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
-          <p>
-            It&apos;s a constant reminder of why this work matters and why we&apos;re so intentional about the future of
-            this organization.
-          </p>
-          <p>
-            <strong>We already bring together women from all over the world</strong>: women who just moved to Austin
-            from across the country, from abroad, or who are building a brand-new life far from home.
-          </p>
-          <p>
-            Our hope is to create opportunities for women to experience this same sense of connection and belonging{' '}
-            <strong>far beyond Austin</strong>. In cities across the country and, one day,{' '}
-            <strong>around the world</strong>.
-          </p>
-          <p className="font-heading text-3xl leading-tight md:text-4xl">
-            We&apos;re committed to building an organization capable of bringing that vision to life, and we&apos;d love
-            for you to be part of it.
-          </p>
-          <div>
-            <Button size="xl" variant="onPink" render={<a href="#give" />} nativeButton={false}>
-              Walk the next mile with us
-            </Button>
           </div>
         </div>
-      </Section>
-
-      <section className="px-5 py-16 text-center md:py-20">
-        <p className="mx-auto max-w-3xl font-heading text-2xl leading-snug md:text-3xl">
-          Every Wednesday, 10,000 women and counting have chosen to put their phones down and show up for each other.
-        </p>
-        <p className="mt-4 font-heading text-2xl text-berry md:text-3xl dark:text-pink">
-          Thank you for showing up for them.
-        </p>
       </section>
 
       {/* Mobile: keep a Donate button in reach at every scroll position (the header button covers desktop). */}
@@ -439,3 +579,15 @@ export default async function DonatePage() {
     </>
   );
 }
+
+// Twinkling stars floating around the globe and its dream bubble: [left %, top %, size px, delay s].
+const stars = [
+  [-4, 18, 26, 0],
+  [96, -14, 20, 0.6],
+  [102, 46, 28, 1.2],
+  [2, 72, 18, 1.8],
+  [84, 90, 22, 0.9],
+  [60, -18, 14, 1.5],
+  [-8, 46, 14, 2.1],
+  [112, 10, 16, 0.3],
+] as const;

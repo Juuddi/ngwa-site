@@ -38,9 +38,10 @@ function NavigationMenuItem({ className, ...props }: React.ComponentPropsWithRef
 }
 
 // The `header` look, shared by top-level links and dropdown triggers: the site header sits on a photo or a
-// frosted bar, so there is no hover background, only pink text and a pink underline on the current page.
+// frosted bar, so there is no hover background, only pink text and a pink underline on the current page. No
+// color transition: the header changes its type color between pages and on scroll, and that should be instant.
 const headerItem =
-  'rounded-sm text-[0.95rem] underline-offset-[6px] transition-colors hover:text-pink focus-visible:ring-3 focus-visible:ring-ring/50 data-active:underline data-active:decoration-pink data-active:decoration-2';
+  'rounded-sm text-[0.95rem] underline-offset-[6px] hover:text-pink focus-visible:ring-3 focus-visible:ring-ring/50 data-active:underline data-active:decoration-pink data-active:decoration-2';
 
 const navigationMenuTriggerStyle = cva(
   'group/navigation-menu-trigger inline-flex w-max items-center justify-center font-medium outline-none disabled:pointer-events-none disabled:opacity-50',
@@ -70,7 +71,7 @@ function NavigationMenuTrigger({
     >
       {children}{' '}
       <ChevronDownIcon
-        className="relative top-px ml-1 size-3 transition duration-300 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
+        className="relative top-px ml-1 size-3 transition-transform duration-300 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>

@@ -7,7 +7,7 @@ export const campaign = {
   tag: 'foundation-2027',
   goal: 100_000,
   // Gifts that never touch Stripe (checks, direct mail, DAF grants), in whole dollars. Update by hand.
-  raisedOffline: 0,
+  raisedOffline: 535,
 } as const;
 
 // "Add 3% to cover processing fees": a flat 3% per the brief. It slightly under-covers small gifts (Stripe
