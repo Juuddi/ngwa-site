@@ -420,7 +420,7 @@ export default async function DonatePage() {
                   <div
                     className="h-full rounded-full bg-pink"
                     style={{
-                      width: `${raised > 0 ? Math.min(100, Math.max(2, (raised / campaign.goal) * 100)) : 0}%`,
+                      width: `${raised > 0 ? Math.min(100, Math.max(6, (raised / campaign.goal) * 100)) : 0}%`,
                     }}
                   />
                 </div>
@@ -492,8 +492,7 @@ export default async function DonatePage() {
               Your gift keeps our walks free for every woman who needs them.
             </p>
             <p className="text-lg leading-relaxed text-cream/85">
-              Every Wednesday, 10,000 women and counting have chosen to put their phones down and show up for each
-              other.
+              Since 2022, more than 10,000 women have chosen to put their phones down and show up for each other.
             </p>
             <p className="font-heading text-2xl text-pink md:text-3xl">Thank you for showing up for them.</p>
           </div>

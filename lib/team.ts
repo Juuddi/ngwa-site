@@ -74,10 +74,9 @@ export const walkLeaders: readonly Person[] = [
   },
   { name: 'Kierra Brie', href: ig('kierrabrie'), photo: '/photos/team-kierra-brie.jpg' },
   { name: 'Chelsea Pendleton' },
-  { name: 'Mukta Valluru' },
   { name: 'Srividya Prakhya' },
   { name: 'Jordan Brown', href: ig('jo_brown23'), photo: '/photos/about-jordan-brown.jpg' },
-  { name: 'Salwa Awan', photo: '/photos/team-salwa-awan.jpg' }, // TBD (client): Instagram handle
+  { name: 'Salwa Awan', href: ig('smolsulli'), photo: '/photos/team-salwa-awan.jpg' },
 ];
 
 export const marketingCommittee: readonly Person[] = [
