@@ -39,7 +39,7 @@ const audience = [
 const social = [
   { value: '12.9K', label: 'Instagram followers' },
   { value: '33.7K', label: 'TikTok followers' },
-  { value: '150K+', label: 'Monthly reach' },
+  { value: '145K+', label: 'Monthly reach' },
 ];
 
 // The four core ways, from simplest to most custom. `level` fills the little scale on each card.
