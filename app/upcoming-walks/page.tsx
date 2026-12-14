@@ -1,9 +1,10 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/page-hero';
 import { Button } from '@/components/ui/button';
-import { navEntry, navMetadata } from '@/lib/nav';
+import { isHidden, navEntry, navMetadata } from '@/lib/nav';
 import { siteEmail, siteLinks } from '@/lib/site';
 import { getUpcomingWalks } from '@/lib/upcoming-walks';
 import { announcement, sweatpalsUrl } from '@/lib/walks';
@@ -14,6 +15,8 @@ export const metadata: Metadata = navMetadata(page);
 
 // The link-in-bio page. Dates come from Sweatpals (lib/upcoming-walks.ts), so there is nothing to update each week.
 export default async function UpcomingWalksPage() {
+  if (isHidden(page)) notFound();
+
   const upcomingWalks = await getUpcomingWalks();
 
   return (

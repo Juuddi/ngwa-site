@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { posts } from '@/lib/journal';
-import { allEntries } from '@/lib/nav';
+import { allEntries, isHidden, navEntry } from '@/lib/nav';
 import { siteUrl } from '@/lib/site';
 
 // Every NavEntry is a sitemap row, plus journal posts with their real dates. `lastModified` is left off the
@@ -8,12 +8,14 @@ import { siteUrl } from '@/lib/site';
 // Components.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...allEntries.map(entry => ({
-      url: `${siteUrl}${entry.path === '/' ? '' : entry.path}`,
-      changeFrequency: entry.changeFrequency,
-      priority: entry.priority,
-    })),
-    ...posts.map(post => ({
+    ...allEntries
+      .filter(entry => !isHidden(entry))
+      .map(entry => ({
+        url: `${siteUrl}${entry.path === '/' ? '' : entry.path}`,
+        changeFrequency: entry.changeFrequency,
+        priority: entry.priority,
+      })),
+    ...(isHidden(navEntry('/journal')) ? [] : posts).map(post => ({
       url: `${siteUrl}/journal/${post.slug}`,
       lastModified: post.date,
       changeFrequency: 'yearly' as const,

@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { allEntries, listedEntries } from '@/lib/nav';
+import { allEntries, isHidden, listedEntries } from '@/lib/nav';
 import { getUpcomingWalks } from '@/lib/upcoming-walks';
 import { sweatpalsUrl, weeklyWalk } from '@/lib/walks';
 import { siteDescription, siteEmail, siteLinks, siteName, siteUrl } from '@/lib/site';
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
     request.nextUrl.pathname === '/plain'
       ? (request.nextUrl.searchParams.get('path') ?? '/')
       : request.nextUrl.pathname;
-  const entry = allEntries.find(e => e.path === path);
+  const entry = allEntries.find(e => e.path === path && !isHidden(e));
 
   const lines = entry
     ? [

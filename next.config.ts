@@ -1,6 +1,16 @@
 import type { NextConfig } from 'next';
 import { posts } from './lib/journal';
 
+/**
+ * A redirect to /events or /journal. On the live site those pages are hidden (`hidden` in lib/nav.ts), so the old
+ * URL goes to `fallback` instead, as a temporary redirect that browsers won't remember once the pages come back.
+ */
+function toHiddenPage(source: string, destination: string, fallback: string) {
+  return process.env.VERCEL_ENV === 'production'
+    ? { source, destination: fallback, permanent: false }
+    : { source, destination, permanent: true };
+}
+
 const nextConfig: NextConfig = {
   // Cache Components: data is dynamic by default and you opt into caching with `use cache` + cacheLife().
   // Route segment configs (`revalidate`, `dynamic`, `runtime`) are not available. See docs/recipes/cached-data.md.
@@ -26,13 +36,13 @@ const nextConfig: NextConfig = {
       { source: '/walk-faq', destination: '/walk-with-us#faq', permanent: true },
       { source: '/sponsors', destination: '/brand-partnerships', permanent: true },
       { source: '/sponsoring-faq', destination: '/brand-partnerships#faq', permanent: true },
-      { source: '/walking-education-series', destination: '/events', permanent: true },
-      { source: '/blog', destination: '/journal', permanent: true },
+      toHiddenPage('/walking-education-series', '/events', '/walk-with-us'),
+      toHiddenPage('/blog', '/journal', '/'),
       { source: '/testimonials', destination: '/about', permanent: true },
       { source: '/testimonial/:slug*', destination: '/about', permanent: true },
       { source: '/community-guide', destination: '/local-guide', permanent: true },
       { source: '/team/:slug*', destination: '/about', permanent: true },
-      ...posts.map(post => ({ source: post.legacyPath, destination: `/journal/${post.slug}`, permanent: true })),
+      ...posts.map(post => toHiddenPage(post.legacyPath, `/journal/${post.slug}`, '/')),
     ];
   },
   images: {
