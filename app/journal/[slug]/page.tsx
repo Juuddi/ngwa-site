@@ -6,6 +6,7 @@ import { Suspense } from 'react';
 import { PageHero } from '@/components/page-hero';
 import { Button } from '@/components/ui/button';
 import { getPost, posts } from '@/lib/journal';
+import { isHidden, navEntry } from '@/lib/nav';
 import { siteLocale, siteName } from '@/lib/site';
 
 export function generateStaticParams() {
@@ -35,6 +36,8 @@ export async function generateMetadata({ params }: PageProps<'/journal/[slug]'>)
 // Reading params inside <Suspense> keeps client navigation instant under Cache Components; every slug is in
 // generateStaticParams, so the whole post is still prerendered at build time.
 export default function PostPage({ params }: PageProps<'/journal/[slug]'>) {
+  if (isHidden(navEntry('/journal'))) notFound();
+
   return (
     <Suspense>
       <Post params={params} />

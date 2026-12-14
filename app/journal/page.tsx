@@ -1,16 +1,19 @@
 import { ArrowRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/page-hero';
 import { Section } from '@/components/section';
 import { posts } from '@/lib/journal';
-import { navEntry, navMetadata } from '@/lib/nav';
+import { isHidden, navEntry, navMetadata } from '@/lib/nav';
 
 const page = navEntry('/journal');
 
 export const metadata: Metadata = navMetadata(page);
 
 export default function JournalPage() {
+  if (isHidden(page)) notFound();
+
   return (
     <>
       <PageHero eyebrow="Notes from the trail" title={page.title}>

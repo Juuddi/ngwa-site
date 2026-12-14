@@ -1,10 +1,11 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Faq } from '@/components/faq';
 import { PageHero } from '@/components/page-hero';
 import { Section, SectionIntro } from '@/components/section';
 import { Button } from '@/components/ui/button';
-import { navEntry, navMetadata } from '@/lib/nav';
+import { isHidden, navEntry, navMetadata } from '@/lib/nav';
 import { siteEmail } from '@/lib/site';
 import { educationFaq, educationWalks, sweatpalsUrl } from '@/lib/walks';
 
@@ -13,6 +14,8 @@ const page = navEntry('/events');
 export const metadata: Metadata = navMetadata(page);
 
 export default function EventsPage() {
+  if (isHidden(page)) notFound();
+
   return (
     <>
       <PageHero

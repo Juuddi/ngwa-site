@@ -15,6 +15,8 @@ export type NavEntry = {
   priority?: number;
   /** Set when the page opens on a light hero: the header then starts with dark type (see HeaderFrame). */
   heroTone?: 'light';
+  /** Taken off the live site: the page returns 404 in production but still renders on previews and locally. */
+  hidden?: boolean;
 };
 
 /** A header dropdown: a label that opens a list of pages. It is not a page itself. */
@@ -116,6 +118,7 @@ export const unlistedEntries: readonly NavEntry[] = [
     description: 'Guest speaker walks on women’s health, safety, and mental wellbeing, on our usual Wednesday route.',
     changeFrequency: 'monthly',
     priority: 0.6,
+    hidden: true,
   },
   {
     path: '/upcoming-walks',
@@ -124,6 +127,7 @@ export const unlistedEntries: readonly NavEntry[] = [
     description: 'The next No Girl Walks Alone walks, with RSVP links. Please RSVP so we can plan for the group.',
     changeFrequency: 'weekly',
     priority: 0.8,
+    hidden: true,
   },
   {
     path: '/journal',
@@ -132,6 +136,7 @@ export const unlistedEntries: readonly NavEntry[] = [
     description: 'Walk recaps and notes from the No Girl Walks Alone community.',
     changeFrequency: 'monthly',
     priority: 0.5,
+    hidden: true,
   },
 ];
 
@@ -142,6 +147,11 @@ export const listedEntries: readonly NavEntry[] = [
 ];
 
 export const allEntries: readonly NavEntry[] = [...listedEntries, ...unlistedEntries];
+
+/** True when the entry is hidden and this is the live site, so the page should 404. */
+export function isHidden(entry: NavEntry): boolean {
+  return Boolean(entry.hidden) && process.env.VERCEL_ENV === 'production';
+}
 
 export function navEntry(path: string): NavEntry {
   const entry = allEntries.find(e => e.path === path);
