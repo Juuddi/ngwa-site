@@ -84,9 +84,9 @@ const foundingLevels = [
   },
 ];
 
-// TBD (client): the PDF brochure of in-kind needs (tech, space, gear, pro bono projects). Until it is added to
-// public/, its card offers to email the list instead.
-const wishListPdf: string | null = null;
+// The "More than money" PDF of in-kind needs (leadership roles, projects, training, gear, space, introductions).
+// Its source is docs/drafts/ways-to-help/ways-to-help.html, printed to PDF from Chrome.
+const wishListPdf: string | null = '/ways-to-help.pdf';
 
 const moreWays = [
   {
@@ -106,8 +106,8 @@ const moreWays = [
   {
     eyebrow: 'Give what you have',
     title: 'Skills, gear and space',
-    body: 'From a spare camera or laptop to pro bono design, accounting or a meeting room, our wish list has plenty of ways to help that aren’t money.',
-    cta: wishListPdf ? 'Download our wish list' : 'Ask for our wish list',
+    body: 'From a spare camera or laptop to pro bono design, accounting or a meeting room, our ways-to-help guide has plenty of ways to help that aren’t money.',
+    cta: wishListPdf ? 'See all the ways to help' : 'Ask for our wish list',
     href: wishListPdf ?? mail('Your wish list'),
   },
 ];
