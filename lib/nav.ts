@@ -17,6 +17,8 @@ export type NavEntry = {
   heroTone?: 'light';
   /** Taken off the live site: the page returns 404 in production but still renders on previews and locally. */
   hidden?: boolean;
+  /** Kept out of search engines and the sitemap, for pages reached only from a link we hand out (like a QR code). */
+  noIndex?: boolean;
 };
 
 /** A header dropdown: a label that opens a list of pages. It is not a page itself. */
@@ -104,6 +106,16 @@ export const donateEntry: NavEntry = {
 // TBD (client): whether /local-guide gets a header or footer link.
 export const unlistedEntries: readonly NavEntry[] = [
   {
+    // The landing page for the handwritten donor mail campaign; the card's QR code points here.
+    path: '/welcome',
+    label: 'Welcome',
+    title: 'We’re so glad you’re here',
+    description:
+      'No Girl Walks Alone is a free weekly walk where women in Austin meet and make friends. See where we are and how to be part of what’s next.',
+    heroTone: 'light',
+    noIndex: true,
+  },
+  {
     path: '/local-guide',
     label: 'Local Guide',
     title: 'Austin Local Guide',
@@ -168,6 +180,7 @@ export function navMetadata(entry: NavEntry): Metadata {
     alternates: { canonical: entry.path },
     openGraph: { type: 'website', siteName, url: entry.path, locale: siteLocale, ...card },
     twitter: { card: 'summary_large_image', ...card },
+    ...(entry.noIndex && { robots: { index: false, follow: false } }),
   };
 }
 

@@ -9,7 +9,7 @@ import { siteUrl } from '@/lib/site';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...allEntries
-      .filter(entry => !isHidden(entry))
+      .filter(entry => !isHidden(entry) && !entry.noIndex)
       .map(entry => ({
         url: `${siteUrl}${entry.path === '/' ? '' : entry.path}`,
         changeFrequency: entry.changeFrequency,
