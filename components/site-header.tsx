@@ -19,7 +19,7 @@ export function SiteHeader() {
             width={56}
             height={56}
             priority
-            className="size-12 rounded-full bg-white transition-transform duration-700 hover:rotate-[360deg] md:size-14"
+            className="size-12 rounded-full bg-white md:size-14"
           />
         </Link>
         <MainNav />
