@@ -8,17 +8,28 @@ export function Photo({
   alt,
   sizes = '(min-width: 768px) 50vw, 100vw',
   position,
+  priority,
   className,
 }: {
   src: string;
   alt: string;
   sizes?: string;
   position?: string;
+  /** Load right away instead of lazily, for a photo that shows above the fold. */
+  priority?: boolean;
   className?: string;
 }) {
   return (
     <div className={cn('relative overflow-hidden rounded-3xl bg-clay', className)}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: position }} />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={priority}
+        sizes={sizes}
+        className="object-cover"
+        style={{ objectPosition: position }}
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { cacheLife } from 'next/cache';
 import Stripe from 'stripe';
+import type { Gift } from '@/components/donation-form';
 
 // The 2027 Foundation campaign. Every donation made through the site is tagged with `campaign.tag` in Stripe
 // metadata, which is how the progress bar finds them again.
@@ -13,6 +14,16 @@ export const campaign = {
 // "Add 3% to cover processing fees": a flat 3% per the brief. It slightly under-covers small gifts (Stripe
 // takes 2.9% + 30¢), which NGWA accepted in exchange for the simpler wording.
 export const FEE_RATE = 0.03;
+
+// TBD (client): impact descriptions will be matched to final real costs. These are the donation form's preset amounts, shared by /donate and /welcome.
+export const gifts: Gift[] = [
+  { amount: 52, impact: '$1 for every Wednesday walk of 2027' },
+  { amount: 100, impact: 'Helps keep a month of walks free' },
+  { amount: 250, impact: 'Provides first-aid kits and gear for our walk leaders' },
+  { amount: 500, impact: 'Funds a walk leader’s stipend for a season' },
+  { amount: 1000, impact: 'Covers a full year of essential software' },
+  { amount: 5000, impact: 'Covers our legal and compliance needs for the year' },
+];
 
 export const MIN_DONATION = 1;
 export const MAX_DONATION = 100_000;

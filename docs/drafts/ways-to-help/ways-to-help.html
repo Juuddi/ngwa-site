@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>More than money: ways to help No Girl Walks Alone</title>
+<style>
+@font-face { font-family: Hawkins; src: url('file:///Users/maddiescales/Downloads/ngwa-site/app/fonts/hawkins-regular.woff2'); }
+@font-face { font-family: DMMono; src: url('file:///Users/maddiescales/Downloads/ngwa-site/app/fonts/dm-mono-500.woff2'); }
+@page { size: letter; margin: 0; }
+:root {
+  --bg: #f5efe6; --card: #fffdf9; --ink: #2b2520; --muted: #6f6257; --line: #ddd2c0;
+  --pink: #fe64c2; --berry: #b8338f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.7in 0.55in; background: var(--bg); position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 13pt; }
+.page:last-child { page-break-after: auto; }
+
+h1, h2 { font-family: Hawkins, Georgia, serif; font-weight: normal; color: var(--ink); letter-spacing: -0.01em; }
+h1 { font-size: 34pt; line-height: 1.02; }
+h1 span, h2 span { color: var(--berry); }
+h2 { font-size: 20pt; line-height: 1.05; }
+.eyebrow { font-family: DMMono, monospace; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--berry); }
+.intro { font-size: 11pt; color: var(--muted); max-width: 6in; }
+b, strong { font-weight: 700; color: var(--ink); }
+
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top img { height: 40pt; }
+.photo { flex-shrink: 0; height: 2.0in; border-radius: 16pt; background: url('file:///Users/maddiescales/Downloads/ngwa-site/public/photos/hero-about.jpg') center 33%/cover; }
+
+.section { display: flex; flex-direction: column; gap: 6pt; }
+.section > .rows { margin-top: 3pt; }
+
+/* One row style everywhere: bold name on the left, plain sentence on the right. */
+.rows { border-top: 1pt solid var(--line); }
+.row { display: grid; grid-template-columns: 2.25in 1fr; gap: 16pt; padding: 5.5pt 0; border-bottom: 1pt solid var(--line); }
+.row .name { font-weight: 700; }
+.row .name small { display: block; font-weight: 400; font-size: 8.5pt; color: var(--muted); margin-top: 1pt; }
+.row.num { grid-template-columns: 0.42in 1.75in 1fr; align-items: center; }
+.row.num .ic { width: 0.34in; height: 0.34in; border-radius: 50%; background: #fde3f2; display: flex; align-items: center; justify-content: center; font-size: 13pt; line-height: 1; }
+.row.num .n { font-family: Hawkins, serif; font-size: 16pt; line-height: 1; color: var(--pink); }
+
+.bullets { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 20pt; margin-top: 5pt; }
+.bullets.one { grid-template-columns: 1fr; }
+.bullets li { padding-left: 13pt; position: relative; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 5.5pt; width: 5pt; height: 5pt; border-radius: 50%; background: var(--pink); }
+
+.callout { background: var(--card); border-radius: 14pt; padding: 14pt 18pt; border-left: 4pt solid var(--pink); }
+.callout p + p { margin-top: 4pt; }
+
+.footer { margin-top: auto; background: var(--ink); color: var(--bg); border-radius: 16pt; padding: 13pt 20pt; display: flex; flex-direction: column; gap: 6pt; }
+.footer h2 { color: var(--bg); font-size: 20pt; }
+.footer h2 span { color: var(--pink); }
+.footer .contact { font-size: 12pt; font-weight: 700; color: #fff; }
+.footer .legal { font-size: 8pt; color: rgba(245,239,230,0.7); margin-top: 4pt; }
+
+.pgnum { position: absolute; bottom: 0.2in; right: 0.7in; font-family: DMMono, monospace; font-size: 7pt; letter-spacing: 0.15em; color: var(--muted); }
+.pgname { position: absolute; bottom: 0.2in; left: 0.7in; font-family: DMMono, monospace; font-size: 7pt; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page" style="gap:14pt">
+  <div class="top">
+    <img src="file:///Users/maddiescales/Downloads/ngwa-site/public/ngwa-logo.png" alt="No Girl Walks Alone">
+    <p class="eyebrow">More than money</p>
+  </div>
+
+  <div class="section">
+    <p class="eyebrow">Ways to help</p>
+    <h1>Give your time, your talent <span>or your space.</span></h1>
+    <p class="intro" style="margin-top:6pt">We’re a boots-on-the-ground organization. <b>Funding is our biggest need</b>, and people, hours, expertise and resources keep us moving too. Find the way of giving that fits you.</p>
+  </div>
+
+  <div class="photo" role="img" aria-label="A group of smiling women with pink bags before a walk"></div>
+
+  <div class="section">
+    <p class="eyebrow">Four ways to help</p>
+    <h2>Pick what fits your time.</h2>
+    <div class="rows">
+      <div class="row num"><span class="ic">👟</span><span class="name">1 · Lead with us<small>1 year · up to 10 hrs a week</small></span><span>Join our volunteer leadership team in one of our open roles.</span></div>
+      <div class="row num"><span class="ic">💼</span><span class="name">2 · Drop in on a project<small>A few weeks</small></span><span>Lend your professional expertise to a defined project.</span></div>
+      <div class="row num"><span class="ic">🎁</span><span class="name">3 · Share a resource<small>One time or ongoing</small></span><span>Training, space, gear or a grand prize.</span></div>
+      <div class="row num"><span class="ic">🤝</span><span class="name">4 · Introduce us<small>5 minutes</small></span><span>Connect us with someone we should know.</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><b>We love giving credit where it’s due.</b> Everyone who supports us with their time, talent or resources gets a thank-you on our website and across our channels.</p>
+  </div>
+
+  <div class="callout">
+    <p><b>Prefer to give financially?</b> Give online, set up company matching, give stock or through a donor-advised fund, or give in someone’s honor at <b>nogirlwalksalone.com/donate</b>.</p>
+  </div>
+  <p class="pgname">No Girl Walks Alone</p>
+  <p class="pgnum">1 / 3</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="section">
+    <p class="eyebrow">1 · Lead with us</p>
+    <h2>Join our <span>leadership team.</span></h2>
+    <p class="intro">These are volunteer roles that start <b>January 1, 2027</b>, for a one-year term. <b>Most are up to 10 hours a week.</b></p>
+    <div class="rows">
+      <div class="row"><span class="name">Impact and data lead</span><span>Builds a monthly dashboard of our core numbers and prepares reports for our board, sponsors and grant funders.</span></div>
+      <div class="row"><span class="name">Marketing project manager</span><span>Turns our marketing strategy into a monthly content calendar and leads our social and email coordinators. Two people can share it.</span></div>
+      <div class="row"><span class="name">Events project manager</span><span>Plans and runs our four signature walks and brand partnership events, from first plan to final invoice.</span></div>
+      <div class="row"><span class="name">Local partnerships project manager</span><span>Signs Austin businesses to 6- to 12-month partnerships, with a goal of 6 partners in 2027.</span></div>
+      <div class="row"><span class="name">Development and fundraising project manager</span><span>Tracks every dollar coming in and keeps each revenue stream on track to its 2027 goal.</span></div>
+      <div class="row"><span class="name">Grants</span><span>Finds, writes and submits grants on a deadline calendar, using the grant-matching platform our volunteer developers built.</span></div>
+      <div class="row"><span class="name">Volunteer experience coordinator</span><span>Keeps our volunteers excited, recognized and active with celebrations, team socials and perks.</span></div>
+      <div class="row"><span class="name">Treasurer</span><span>Oversees budgeting, reporting and our financial health.</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="eyebrow">2 · Drop in on a project</p>
+    <h2>Got expertise? <span>We have a project for it.</span></h2>
+    <p class="intro">Each project has a clear finish line. Pick one that matches what you’re great at, and we’ll work alongside you to get it done.</p>
+    <div class="rows">
+      <div class="row"><span class="name">CRM setup</span><span>Bring every walker, volunteer, donor and partner into one system, including our SweatPals RSVPs.</span></div>
+      <div class="row"><span class="name">Google Ad Grants</span><span>We have up to <b>$10,000 a month in free Google search ads</b>. Help us put it to work.</span></div>
+      <div class="row"><span class="name">Nonprofit insurance</span><span>Help us understand the coverage a walking community needs and get set up.</span></div>
+      <div class="row"><span class="name">Accounting</span><span>Bookkeeping setup, monthly reconciliation and our annual nonprofit tax filing.</span></div>
+      <div class="row"><span class="name">Photo, video and design</span><span>Event photography, reels and recaps, and templates for social, email and apparel.</span></div>
+    </div>
+  </div>
+
+  <p class="pgname">No Girl Walks Alone</p>
+  <p class="pgnum">2 / 3</p>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="section">
+    <p class="eyebrow">3 · Share a resource</p>
+    <h2>Training, space, gear <span>or a grand prize.</span></h2>
+    <div class="rows">
+      <div class="row"><span class="name">Train our walk leaders</span><span>We’re looking for trainers, organizations and professionals to prepare the women who lead our walks:
+        <ul class="bullets">
+          <li>Public speaking</li>
+          <li>Emergency action &amp; CPR</li>
+          <li>Recognizing &amp; reporting human trafficking</li>
+          <li>Mental health first aid</li>
+          <li>De-escalation &amp; situational awareness</li>
+          <li>Leadership &amp; facilitation</li>
+          <li>Career development</li>
+        </ul></span></div>
+      <div class="row"><span class="name">Tech and gear</span><span>Laptops for our leadership team, cameras and lenses, tripods, gimbals, mics and lighting, and other content and event equipment. <b>Gently used is great</b>, and we’ll send a written acknowledgment for your records.</span></div>
+      <div class="row"><span class="name">Space</span><span>An office for our team, coworking memberships, storage for tents, banners and event supplies, a regular meeting room, and event venues like rooftops, restaurants, studios and showrooms.</span></div>
+      <div class="row"><span class="name">Grand prizes</span><span>Gift cards, spa and wellness services, memberships and class packs, and experiences for our raffles and giveaways. Smaller prizes help us thank our volunteers.</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="eyebrow">4 · Introduce us</p>
+    <h2>Know someone we <span>should talk to?</span></h2>
+    <p class="intro">Some of the most valuable support we’ve ever received started with an introduction. We’d love to meet:</p>
+    <ul class="bullets">
+      <li>Professionals who’ve spent years in their industry</li>
+      <li>Women soaring in their careers, with perspective to share</li>
+      <li>Nonprofits that have been where we are</li>
+      <li>Companies that would make great partners</li>
+    </ul>
+    <div class="callout" style="margin-top:8pt">
+      <p><b>We’re forming an advisory board in 2027.</b> We’re looking for people with years of experience in nonprofits, marketing, brand and fundraising to advise us on board development, major donors, our first paid roles, partnership structure, measuring impact and growing to new cities.</p>
+      <p><b>Is that you, or do you know someone who would be a great fit?</b></p>
+    </div>
+  </div>
+
+
+  <div class="footer">
+    <h2>Tell us how you’d <span>like to help.</span></h2>
+    <p class="contact">fundraising@nogirlwalksalone.com · nogirlwalksalone.com</p>
+    <p class="legal">No Girl Walks Alone is an Austin, Texas 501(c)(3) nonprofit. EIN 39-3310169.</p>
+  </div>
+
+</section>
+
+</body>
+</html>

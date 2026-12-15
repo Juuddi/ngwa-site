@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { DonationForm, type Gift } from '@/components/donation-form';
+import { DonationForm } from '@/components/donation-form';
 import { handwriting, JournalEntry } from '@/components/journal-entry';
 import { PageHero } from '@/components/page-hero';
 import { Photo } from '@/components/photo';
 import { Section } from '@/components/section';
 import { StoryGlobe } from '@/components/story-globe';
 import { Button } from '@/components/ui/button';
-import { campaign, getCampaignRaised } from '@/lib/donations';
+import { campaign, getCampaignRaised, gifts } from '@/lib/donations';
 import { navEntry, navMetadata } from '@/lib/nav';
-import { siteEmail, siteName } from '@/lib/site';
+import { founderEmail, siteName } from '@/lib/site';
 import { founder } from '@/lib/team';
 import { cn } from '@/lib/utils';
 
@@ -23,7 +23,7 @@ const ein = '39-3310169';
 
 // TBD (client): values NGWA still has to confirm.
 const tbd = {
-  majorGiftsLink: `mailto:${siteEmail}`, // "Let's Talk": an email address or a calendar booking link
+  majorGiftsLink: `mailto:${founderEmail}`, // "Let's Talk": an email address or a calendar booking link
 };
 
 // The two founding gift levels. A bullet set to null is still bracketed in the client's copy and stays hidden.
@@ -111,16 +111,6 @@ const goals = [
   },
 ];
 
-// TBD (client): impact descriptions will be matched to final real costs. These are the form's preset amounts.
-const gifts: Gift[] = [
-  { amount: 52, impact: '$1 for every Wednesday walk of 2027' },
-  { amount: 100, impact: 'Covers permit fees for a month of walks' },
-  { amount: 250, impact: 'Provides first-aid kits and gear for our walk leaders' },
-  { amount: 500, impact: 'Funds a walk leader’s stipend for a season' },
-  { amount: 1000, impact: 'Covers a full year of essential software' },
-  { amount: 5000, impact: 'Covers our legal and compliance needs for the year' },
-];
-
 const note = {
   entries: [
     `I started ${siteName} because I wanted women to feel safe, seen and connected. I never expected more than 10,000 of them to show up.`,
@@ -140,7 +130,7 @@ const quotes = [
   {
     quote:
       'I almost turned around and went home. I’m shy, and for as long as I’d lived here I felt very alone. Honestly, now I don’t.',
-    by: 'Ams, 24',
+    by: 'Amy, 28',
   },
   {
     quote:

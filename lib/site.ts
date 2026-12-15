@@ -8,6 +8,9 @@ export const siteDescription =
   'A free weekly walking community bringing women together from all walks of life. An Austin, TX based 501(c)(3) nonprofit.';
 export const siteAuthor = 'No Girl Walks Alone';
 export const siteEmail = 'nogirlwalksalone@gmail.com';
+// Fundraising questions, and the founder's direct address for donor meetings.
+export const fundraisingEmail = 'fundraising@nogirlwalksalone.com';
+export const founderEmail = 'maddie@nogirlwalksalone.com';
 export const siteLocale = 'en_US';
 export const siteLanguage = 'en';
 
