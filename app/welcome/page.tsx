@@ -97,7 +97,7 @@ const moreWays = [
     eyebrow: 'Share your experience',
     title: 'Join our advisory board',
     body: 'Have you spent years in nonprofits, business, health or community work? We’re forming an advisory board of people who can help us grow well.',
-    cta: 'See the open seats',
+    cta: 'Learn more',
     href: advisoryPdf,
   },
   {
