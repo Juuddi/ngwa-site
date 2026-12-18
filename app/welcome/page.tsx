@@ -35,6 +35,7 @@ const howItWorks = [
   ['About two miles', ' around Lady Bird Lake in downtown Austin'],
   ['Always free', '. No membership, no sign-up fee, no catch'],
   ['Women of every age', ' and from every walk of life. Most come alone the first time'],
+  ['We walk together as a group', ', with volunteer walk leaders at the front and back'],
 ] as const;
 
 const quotes = [
@@ -88,13 +89,16 @@ const foundingLevels = [
 // Its source is docs/drafts/ways-to-help/ways-to-help.html, printed to PDF from Chrome.
 const wishListPdf: string | null = '/ways-to-help.pdf';
 
+// The one-page advisory board guide (the five seats we're filling). Source: docs/drafts/advisory-board/advisory-board.html.
+const advisoryPdf = '/advisory-board.pdf';
+
 const moreWays = [
   {
     eyebrow: 'Share your experience',
     title: 'Join our advisory board',
     body: 'Have you spent years in nonprofits, business, health or community work? We’re forming an advisory board of people who can help us grow well.',
-    cta: 'Share your interest',
-    href: mail('Advisory board interest'),
+    cta: 'Learn more',
+    href: advisoryPdf,
   },
   {
     eyebrow: 'Lead with us',
@@ -157,8 +161,15 @@ export default function WelcomePage() {
           />
         }
       >
+        <p className="flex max-w-xl items-center gap-3 rounded-2xl bg-card/70 px-4 py-3 text-base leading-snug text-charcoal ring-1 ring-border">
+          <span aria-hidden className="shrink-0 text-3xl leading-none">
+            💌
+          </span>
+          <span>Thank you for taking a moment to learn about what we do.</span>
+        </p>
         <p className="max-w-xl text-2xl leading-snug text-charcoal md:text-3xl">
-          {siteName} is a free weekly walking women&apos;s community in Austin where women come to walk and connect.
+          {siteName} hosts free weekly walks in Austin, a safe and approachable way for women to get outside and connect
+          through movement.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button size="xl" render={<a href="#how" />} nativeButton={false}>
