@@ -4,6 +4,10 @@
 export const sweatpalsUrl = 'https://www.sweatpals.com/host/nogirlwalksalone';
 export const volunteerFormUrl =
   'https://docs.google.com/forms/d/e/1FAIpQLSeY-xaqCQhjpKf5WUsrgOFS2dsUcvrxDAYPXBYHmb8oEnBK6g/viewform';
+// The "Get Involved" form for the mail campaign: /welcome and the advisory board PDF. Kept apart from volunteerFormUrl so
+// we can tell where responses come from.
+export const welcomeFormUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdeoN42RcLJuBNziEAo7oq6whs2ZnJif_Mirrt-eqquF95fig/viewform';
 
 export const weeklyWalk = {
   day: 'Wednesday',

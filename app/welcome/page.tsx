@@ -10,6 +10,7 @@ import { campaign, gifts } from '@/lib/donations';
 import { navEntry, navMetadata } from '@/lib/nav';
 import { founderEmail, fundraisingEmail, siteName } from '@/lib/site';
 import { founder } from '@/lib/team';
+import { welcomeFormUrl } from '@/lib/walks';
 
 // The landing page for the handwritten mail campaign: the card's QR code and short link point here. Readers are
 // Austin households, most 45 or older, who have likely never heard of NGWA. So the copy explains from zero, the
@@ -103,9 +104,9 @@ const moreWays = [
   {
     eyebrow: 'Lead with us',
     title: 'Volunteer on our leadership team',
-    body: 'Know someone, maybe yourself, who would love to help run a growing nonprofit? See the open roles on our leadership team.',
-    cta: 'See open roles',
-    href: '/volunteer#leadership',
+    body: 'Know someone, maybe yourself, who would love to help run a growing nonprofit? Positions open in 2027, about 10 hours a week.',
+    cta: 'Submit your interest',
+    href: welcomeFormUrl,
   },
   {
     eyebrow: 'Give what you have',
