@@ -33,7 +33,7 @@ const ways = [
   {
     title: 'Give',
     body: 'Funding is our biggest need for 2027. Any amount helps, one time or monthly.',
-    photo: { src: '/photos/donate-walkers.jpg', alt: 'Three walkers smiling in the evening sun', position: '50% 55%' },
+    photo: { src: '/photos/support-give.jpg', alt: 'Two walkers laughing with an arm in the air', position: '45% 50%' },
     action: (
       <Button size="xl" variant="onPink" render={<Link href="/donate#give" />} nativeButton={false}>
         Donate
@@ -44,9 +44,9 @@ const ways = [
     title: 'Share',
     body: 'Tell a friend, your group chat or your boss about us.',
     photo: {
-      src: '/photos/walk-stay-connected.jpg',
-      alt: 'Two walkers laughing over a phone together',
-      position: '50% 25%',
+      src: '/photos/volunteer-role-content-creator.jpg',
+      alt: 'A phone filming two walkers with pink tote bags',
+      position: '5% 50%',
     },
     action: (
       <ShareButton text="Check out No Girl Walks Alone, a weekly walking community for women in Austin." url={siteUrl}>
@@ -58,9 +58,9 @@ const ways = [
     title: 'Volunteer',
     body: 'Join the team, from walk leaders to leadership positions opening in 2027.',
     photo: {
-      src: '/photos/volunteer-welcome.jpg',
-      alt: 'A volunteer hugging a walker at check-in',
-      position: '50% 30%',
+      src: '/photos/support-volunteer.jpg',
+      alt: 'Team members laughing together on the bridge',
+      position: '35% 50%',
     },
     action: (
       <Button size="xl" variant="onPink" render={<Link href="/volunteer" />} nativeButton={false}>
