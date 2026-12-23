@@ -106,6 +106,16 @@ export const donateEntry: NavEntry = {
 // TBD (client): whether /local-guide gets a header or footer link.
 export const unlistedEntries: readonly NavEntry[] = [
   {
+    // The landing page for our own walkers; Instagram stories and email link here.
+    path: '/support',
+    label: 'Support',
+    title: 'Three ways to help',
+    description:
+      'What started as a simple walk has grown into something so much bigger. See what’s next for No Girl Walks Alone and how to be part of it.',
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  },
+  {
     // The landing page for the handwritten donor mail campaign; the card's QR code points here.
     path: '/welcome',
     label: 'Welcome',
