@@ -5,18 +5,21 @@ import { useEffect, useState } from 'react';
 import { Photo } from '@/components/photo';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { SEND_FAILED, TRAP_FIELD } from '@/lib/inquiry';
+import { joinNewsletter } from '@/lib/newsletter-action';
 
 const STORAGE_KEY = 'ngwa-newsletter-seen';
 const OPEN_DELAY_MS = 1500;
 
 // "Join our newsletter" pop-up for a visitor's first time on the home page. Once shown it is remembered in
-// localStorage and never opens again in that browser. The form is a stub: no newsletter provider is wired up
-// yet, so submitting only swaps in the thank-you state. Replace `onSubmit` with a server action when one is.
+// localStorage and never opens again in that browser. New subscribers go to Mailchimp through a server action.
 export function NewsletterModal() {
   const [open, setOpen] = useState(false);
   const [joined, setJoined] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (localStorage.getItem(STORAGE_KEY)) return;
@@ -27,9 +30,15 @@ export function NewsletterModal() {
     return () => clearTimeout(timer);
   }, []);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setJoined(true);
+    const data = new FormData(e.currentTarget);
+    setSending(true);
+    setFailed(false);
+    const ok = await joinNewsletter(String(data.get('email')), String(data.get(TRAP_FIELD))).catch(() => false);
+    setSending(false);
+    setJoined(ok);
+    setFailed(!ok);
   }
 
   return (
@@ -51,7 +60,7 @@ export function NewsletterModal() {
             <DialogTitle className="text-5xl leading-[0.95] md:text-6xl">
               Join our <em>newsletter</em>
             </DialogTitle>
-            <DialogDescription className="text-base leading-relaxed">
+            <DialogDescription aria-live="polite" className="text-base leading-relaxed">
               {joined
                 ? 'Thank you for joining. ✨ We’ll see you in your inbox, and on the trail.'
                 : 'Upcoming walks, events, and community news, sent straight to your inbox.'}
@@ -62,7 +71,7 @@ export function NewsletterModal() {
           ) : (
             <form onSubmit={onSubmit}>
               <FieldGroup className="gap-4">
-                <Field>
+                <Field data-invalid={failed || undefined}>
                   <FieldLabel htmlFor="newsletter-email" className="eyebrow">
                     Email
                   </FieldLabel>
@@ -73,11 +82,15 @@ export function NewsletterModal() {
                     required
                     autoComplete="email"
                     placeholder="you@example.com"
+                    aria-invalid={failed || undefined}
                     className="h-12 rounded-full px-5 md:text-base"
                   />
+                  {failed && <FieldError>{SEND_FAILED}</FieldError>}
                 </Field>
-                <Button type="submit" size="xl">
-                  Sign me up
+                {/* Bot trap, as in the inquiry forms. */}
+                <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+                <Button type="submit" size="xl" disabled={sending}>
+                  {sending ? 'Signing up…' : 'Sign me up'}
                 </Button>
                 <DialogClose render={<Button variant="link" className="text-muted-foreground" />}>
                   No thanks

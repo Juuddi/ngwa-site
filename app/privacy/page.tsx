@@ -78,6 +78,10 @@ export default function PrivacyPage() {
               submit.
             </li>
             <li>
+              <strong>Newsletter.</strong> If you sign up, we collect your email address. Mailchimp sends our emails and
+              tells us which ones are opened and which links are clicked. Every email has an unsubscribe link.
+            </li>
+            <li>
               <strong>Messages.</strong> If you email us or message us on social media, we receive what you send.
             </li>
           </PolicyList>
@@ -150,7 +154,8 @@ export default function PrivacyPage() {
               (donations), <PolicyLink href="https://www.sweatpals.com/">SweatPals</PolicyLink> (RSVPs),{' '}
               <PolicyLink href="https://policies.google.com/privacy">Google</PolicyLink> (email, forms, analytics and
               ads), <PolicyLink href="https://resend.com/legal/privacy-policy">Resend</PolicyLink> (delivering form
-              messages) and <PolicyLink href="https://vercel.com/legal/privacy-policy">Vercel</PolicyLink> (website
+              messages), <PolicyLink href="https://www.intuit.com/privacy/statement/">Mailchimp</PolicyLink>{' '}
+              (newsletter) and <PolicyLink href="https://vercel.com/legal/privacy-policy">Vercel</PolicyLink> (website
               hosting).
             </li>
             <li>When the law requires it, or to protect someone’s safety or rights.</li>
