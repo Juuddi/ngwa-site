@@ -35,7 +35,10 @@ export function NewsletterModal() {
     const data = new FormData(e.currentTarget);
     setSending(true);
     setFailed(false);
-    const ok = await joinNewsletter(String(data.get('email')), String(data.get(TRAP_FIELD))).catch(() => false);
+    const field = (name: string) => String(data.get(name) ?? '');
+    const ok = await joinNewsletter(field('email'), field('first-name'), field('last-name'), field(TRAP_FIELD)).catch(
+      () => false
+    );
     setSending(false);
     setJoined(ok);
     setFailed(!ok);
@@ -71,6 +74,34 @@ export function NewsletterModal() {
           ) : (
             <form onSubmit={onSubmit}>
               <FieldGroup className="gap-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <Field>
+                    <FieldLabel htmlFor="newsletter-first-name" className="eyebrow">
+                      First name
+                    </FieldLabel>
+                    <Input
+                      id="newsletter-first-name"
+                      name="first-name"
+                      required
+                      maxLength={100}
+                      autoComplete="given-name"
+                      className="h-12 rounded-full px-5 md:text-base"
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="newsletter-last-name" className="eyebrow">
+                      Last name
+                    </FieldLabel>
+                    <Input
+                      id="newsletter-last-name"
+                      name="last-name"
+                      required
+                      maxLength={100}
+                      autoComplete="family-name"
+                      className="h-12 rounded-full px-5 md:text-base"
+                    />
+                  </Field>
+                </div>
                 <Field data-invalid={failed || undefined}>
                   <FieldLabel htmlFor="newsletter-email" className="eyebrow">
                     Email

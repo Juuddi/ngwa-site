@@ -78,8 +78,9 @@ export default function PrivacyPage() {
               submit.
             </li>
             <li>
-              <strong>Newsletter.</strong> If you sign up, we collect your email address. Mailchimp sends our emails and
-              tells us which ones are opened and which links are clicked. Every email has an unsubscribe link.
+              <strong>Newsletter.</strong> If you sign up, we collect your name and email address. Mailchimp sends our
+              emails and tells us which ones are opened and which links are clicked. Every email has an unsubscribe
+              link.
             </li>
             <li>
               <strong>Messages.</strong> If you email us or message us on social media, we receive what you send.
