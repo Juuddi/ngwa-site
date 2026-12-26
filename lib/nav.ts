@@ -160,6 +160,15 @@ export const unlistedEntries: readonly NavEntry[] = [
     priority: 0.5,
     hidden: true,
   },
+  {
+    // Linked from the footer's bottom line, beside the copyright notice.
+    path: '/privacy',
+    label: 'Privacy Policy',
+    title: 'Privacy policy',
+    description: 'What we collect when you visit, donate or walk with us, how we use it, and the choices you have.',
+    changeFrequency: 'yearly',
+    priority: 0.3,
+  },
 ];
 
 // Every page linked from the site's navigation.

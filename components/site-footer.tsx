@@ -2,10 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { donateEntry, isNavGroup, navItems, type NavEntry, type NavGroup } from '@/lib/nav';
+import { donateEntry, isNavGroup, navEntry, navItems, type NavEntry, type NavGroup } from '@/lib/nav';
 import { siteEmail, siteLinks, siteName } from '@/lib/site';
 
 const linkClass = 'transition-colors hover:text-pink';
+const privacyEntry = navEntry('/privacy');
 
 // "Site" holds the top-level pages; each nav dropdown gets a column of its own.
 const columns: readonly NavGroup[] = [
@@ -73,7 +74,12 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs tracking-widest text-cream/50 uppercase">
           <span>© 2026 {siteName} · Austin, TX · 501(c)(3) nonprofit</span>
-          <ThemeToggle />
+          <div className="flex items-center gap-4">
+            <Link href={privacyEntry.path} className={linkClass}>
+              {privacyEntry.label}
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </footer>
