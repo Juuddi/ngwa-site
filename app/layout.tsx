@@ -1,3 +1,4 @@
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { SiteFooter } from '@/components/site-footer';
@@ -25,6 +26,11 @@ const dmMono = localFont({
   variable: '--font-dm-mono',
   display: 'swap',
 });
+
+// Unset (local dev, previews) means the script is not rendered at all. The Tag Manager container holds the
+// Google Ads tag only; Analytics loads directly, so don't add a GA4 tag to the container or views count twice.
+const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -112,6 +118,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />
         </ThemeProvider>
+        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gtmId && <GoogleTagManager gtmId={gtmId} />}
       </body>
     </html>
   );
