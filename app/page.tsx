@@ -3,8 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CountUp } from '@/components/count-up';
 import { Marquee } from '@/components/marquee';
-// Newsletter pop-up is paused; restore this import and <NewsletterModal /> below to bring it back.
-// import { NewsletterModal } from '@/components/newsletter-modal';
+import { NewsletterModal } from '@/components/newsletter-modal';
 import { Photo } from '@/components/photo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -481,7 +480,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* <NewsletterModal /> */}
+      {/* Only once Mailchimp is connected, so nobody gets a form that can't sign them up. */}
+      {process.env.MAILCHIMP_API_KEY && <NewsletterModal />}
     </>
   );
 }
