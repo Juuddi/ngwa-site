@@ -342,9 +342,15 @@ export default async function DonatePage() {
             ))}
           </div>
           <div className="flex flex-col items-start gap-4 rounded-3xl bg-cream/5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-            <p className="max-w-2xl text-lg font-semibold">
-              Interested in a founding gift, a corporate partnership, stock, or giving through a Donor-Advised Fund?
-            </p>
+            <div className="flex max-w-2xl flex-col gap-2">
+              <p className="text-lg font-semibold">
+                Interested in a founding gift, a corporate partnership, stock, or giving through a Donor-Advised Fund?
+              </p>
+              {/* Shown as text too: the email button does nothing for visitors without a mail app. */}
+              <p className="text-cream/75">
+                Email Maddie at <span className="font-medium break-words text-cream select-all">{founderEmail}</span>
+              </p>
+            </div>
             <Button size="xl" render={<a href={tbd.majorGiftsLink} />} nativeButton={false}>
               Let&apos;s talk
             </Button>
